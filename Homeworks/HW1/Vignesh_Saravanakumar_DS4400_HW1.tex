@@ -1,175 +1,257 @@
 \documentclass[11pt]{article}
-
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath, amssymb}
-\usepackage{enumitem}
 \usepackage{parskip}
 
-\setlist[enumerate]{itemsep=0.75em}
-
-\title{\vspace{-2em}Homework \#1}
-\author{Vignesh Saravanakumar \ DS 4400: Machine Learning \ Northeastern University}
+\title{\textbf{DS 4400: Machine Learning -- Homework \#1}}
+\author{\textbf{Name:} Vignesh Saravanakumar \quad $|$ \quad \textbf{Course:} DS 4400 \quad $|$ \quad \textbf{Assignment:} Homework \#1}
 \date{Fall 2026}
 
 \begin{document}
-
 \maketitle
+
 \hrule
-\vspace{1.5em}
+\vspace{1em}
 
-%======================================================================
-\section*{Problem 1 --- Transpose (10 points)}
+% ==========================================
+% PROBLEM 1
+% ==========================================
+\section*{1. Transpose}
 
-Find the transpose for each of the following matrices and vectors by hand.
-
-\subsection*{(a)}
+\textbf{(a)} 
 \[
-\begin{bmatrix}
-a & -3 & -2 & -1 \
-3 & b & 1 & 0 \
-1 & 1 & c & -1
-\end{bmatrix}^{\!\top}
-=
+\begin{bmatrix} a & -3 & -2 & -1 \\ 3 & b & 1 & 0 \\ 1 & 1 & c & -1 \end{bmatrix}^T 
+= \begin{bmatrix} a & 3 & 1 \\ -3 & b & 1 \\ -2 & 1 & c \\ -1 & 0 & -1 \end{bmatrix}
 \]
 
-\subsection*{(b)}
+\textbf{(b)} 
 \[
-\begin{bmatrix}
-1 & -2 \
-2 & 1 \
--1 & -2
-\end{bmatrix}^{\!\top}
-=
+\begin{bmatrix} 1 & -2 \\ 2 & 1 \\ -1 & -2 \end{bmatrix}^T 
+= \begin{bmatrix} 1 & 2 & -1 \\ -2 & 1 & -2 \end{bmatrix}
 \]
 
-\subsection*{(c)}
+\textbf{(c)} 
 \[
-\begin{bmatrix} x_1 & x_2 & x_3 \end{bmatrix}^{\!\top}
-=
+\begin{bmatrix} x_1 & x_2 & x_3 \end{bmatrix}^T 
+= \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
 \]
 
-\subsection*{(d)}
+\textbf{(d)} 
 \[
-\begin{bmatrix}
--2 & 3 & 1 \
-3 & 4 & 6 \
-1 & 6 & -8
-\end{bmatrix}^{\!\top}
-=
+\begin{bmatrix} -2 & 3 & 1 \\ 3 & 4 & 6 \\ 1 & 6 & -8 \end{bmatrix}^T 
+= \begin{bmatrix} -2 & 3 & 1 \\ 3 & 4 & 6 \\ 1 & 6 & -8 \end{bmatrix}
 \]
 
 \vspace{1em}
-%======================================================================
-\section*{Problem 2 --- Vector Addition (15 points)}
+\hrule
+\vspace{1em}
 
-Perform the following operations by hand. If the operation is not possible, indicate the reason.
+% ==========================================
+% PROBLEM 2
+% ==========================================
+\section*{2. Vector Addition}
 
-\subsection*{(a)}
+\textbf{(a)} 
 \[
-\begin{bmatrix} -7 \ 4 \end{bmatrix}
--
-\begin{bmatrix} -7 \ 13 \end{bmatrix}
-=
+\begin{bmatrix} -7 \\ 4 \end{bmatrix} - \begin{bmatrix} -7 \\ 13 \end{bmatrix} 
+= \begin{bmatrix} -7 - (-7) \\ 4 - 13 \end{bmatrix} 
+= \begin{bmatrix} 0 \\ -9 \end{bmatrix}
 \]
 
-\subsection*{(b)}
+\textbf{(b)} 
 \[
-\begin{bmatrix} a \ 1 \ 2 \end{bmatrix}
--
-\begin{bmatrix} -2 \ b \ 0 \end{bmatrix}
-=
+\begin{bmatrix} a \\ 1 \\ 2 \end{bmatrix} + \begin{bmatrix} -2 \\ b \\ 0 \end{bmatrix} 
+= \begin{bmatrix} a - 2 \\ b + 1 \\ 2 \end{bmatrix}
 \]
 
-\subsection*{(c)}
+\textbf{(c)} 
 \[
-\begin{bmatrix} -2 & 5 \end{bmatrix}
-+
-\begin{bmatrix} 8 & -2 \end{bmatrix}
-=
+\begin{bmatrix} -2 & 5 \end{bmatrix} + \begin{bmatrix} 8 & -2 \end{bmatrix} 
+= \begin{bmatrix} -2 + 8 & 5 - 2 \end{bmatrix} 
+= \begin{bmatrix} 6 & 3 \end{bmatrix}
 \]
 
 \vspace{1em}
-%======================================================================
-\section*{Problem 3 --- Matrix Operations I (20 points)}
+\hrule
+\vspace{1em}
 
-Perform these operations by hand. If the operation is not possible, indicate the reason. Given:
+% ==========================================
+% PROBLEM 3
+% ==========================================
+\section*{3. Matrix Operations I}
+
+Given:
 \[
-w = \begin{bmatrix} w_1 \ w_2 \ w_3 \end{bmatrix},\quad
-X = \begin{bmatrix}
-x_{11} & x_{12} & x_{13} \
-x_{21} & x_{22} & x_{23} \
-x_{31} & x_{32} & x_{33}
-\end{bmatrix},\quad
-Y = \begin{bmatrix}
-6 & 3 & 1 \
-0 & 0 & 4 \
--1 & 4 & 8
-\end{bmatrix},\quad
-Z = \begin{bmatrix}
-1 & 1 & 1 \
-2 & 6 & 11
+w = \begin{bmatrix} w_1 \\ w_2 \\ w_3 \end{bmatrix}, \quad
+X = \begin{bmatrix} x_{11} & x_{12} & x_{13} \\ x_{21} & x_{22} & x_{23} \\ x_{31} & x_{32} & x_{33} \end{bmatrix}, \quad
+Y = \begin{bmatrix} 6 & 3 & 1 \\ 0 & 0 & 4 \\ -1 & 4 & 8 \end{bmatrix}, \quad
+Z = \begin{bmatrix} 1 & 1 & 1 \\ 2 & 6 & 11 \end{bmatrix}
+\]
+
+\textbf{(a) $Z^T Z w$:}
+\[
+Z^T Z = \begin{bmatrix} 1 & 2 \\ 1 & 6 \\ 1 & 11 \end{bmatrix} \begin{bmatrix} 1 & 1 & 1 \\ 2 & 6 & 11 \end{bmatrix}
+= \begin{bmatrix} 5 & 13 & 23 \\ 13 & 37 & 67 \\ 23 & 67 & 122 \end{bmatrix}
+\]
+\[
+Z^T Z w = \begin{bmatrix} 5 & 13 & 23 \\ 13 & 37 & 67 \\ 23 & 67 & 122 \end{bmatrix} \begin{bmatrix} w_1 \\ w_2 \\ w_3 \end{bmatrix}
+= \begin{bmatrix} 5w_1 + 13w_2 + 23w_3 \\ 13w_1 + 37w_2 + 67w_3 \\ 23w_1 + 67w_2 + 122w_3 \end{bmatrix}
+\]
+
+\textbf{(b) $w^T X Y$:}
+\[
+XY = \begin{bmatrix} 
+6x_{11} - x_{13} & 3x_{11} + 4x_{13} & x_{11} + 4x_{12} + 8x_{13} \\ 
+6x_{21} - x_{23} & 3x_{21} + 4x_{23} & x_{21} + 4x_{22} + 8x_{23} \\ 
+6x_{31} - x_{33} & 3x_{31} + 4x_{33} & x_{31} + 4x_{32} + 8x_{33} 
+\end{bmatrix}
+\]
+\[
+w^T X Y = \begin{bmatrix} 
+\sum_{i=1}^3 w_i(6x_{i1} - x_{i3}) & 
+\sum_{i=1}^3 w_i(3x_{i1} + 4x_{i3}) & 
+\sum_{i=1}^3 w_i(x_{i1} + 4x_{i2} + 8x_{i3}) 
 \end{bmatrix}
 \]
 
-\subsection*{(a) $Z^\top Z w$}
+\textbf{(c) $Y Z^T$:}
+\[
+Y Z^T = \begin{bmatrix} 6 & 3 & 1 \\ 0 & 0 & 4 \\ -1 & 4 & 8 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 1 & 6 \\ 1 & 11 \end{bmatrix}
+= \begin{bmatrix} 
+6(1)+3(1)+1(1) & 6(2)+3(6)+1(11) \\ 
+0(1)+0(1)+4(1) & 0(2)+0(6)+4(11) \\ 
+-1(1)+4(1)+8(1) & -1(2)+4(6)+8(11) 
+\end{bmatrix}
+= \begin{bmatrix} 10 & 41 \\ 4 & 44 \\ 11 & 110 \end{bmatrix}
+\]
 
-\subsection*{(b) $w^\top X Y$}
-
-\subsection*{(c) $Y Z^\top$}
-
-\subsection*{(d) $2X - Z + X^\top Y$}
+\textbf{(d) $2X - Z + X^T Y$:} \\
+Not possible. $X$ and $X^T Y$ have size $3 \times 3$, while $Z$ has size $2 \times 3$. Matrix addition and subtraction require matching dimensions.
 
 \vspace{1em}
-%======================================================================
-\section*{Problem 4 --- Matrix Operations II (35 points)}
+\hrule
+\vspace{1em}
 
-Perform the following operations both by hand and using NumPy. If the operation is not possible, indicate the reason. Given:
+% ==========================================
+% PROBLEM 4
+% ==========================================
+\section*{4. Matrix Operations II}
+
+Given:
 \[
-X = \begin{bmatrix} 0 & 5 \ -6 & 2 \ 3 & 1 \end{bmatrix},\quad
-Y = \begin{bmatrix}
-0 & -3 & 7 \
-1 & 6 & 11 \
--8 & 7 & 8 \
-0 & -1 & 5
-\end{bmatrix},\quad
-Z = \begin{bmatrix} -4 & 1 & 7 \ 0 & -3 & 5 \end{bmatrix}
+Z = \begin{bmatrix} -4 & 1 & 7 \\ 0 & -3 & 5 \end{bmatrix}, \quad
+X = \begin{bmatrix} 0 & 5 \\ -6 & 2 \\ 3 & 1 \end{bmatrix}, \quad
+A = \begin{bmatrix} -2 & -4 \\ 3 & 8 \end{bmatrix}, \quad
+b = \begin{bmatrix} -11 & 6 & -3 \end{bmatrix},
 \]
 \[
-A = \begin{bmatrix} -2 & -4 \ 3 & 8 \end{bmatrix},\quad
-b = \begin{bmatrix} -11 & 6 & -3 \end{bmatrix},\quad
-c = \begin{bmatrix} 100 \ 0 \ -25 \end{bmatrix}
+c = \begin{bmatrix} 100 \\ 0 \\ -25 \end{bmatrix}, \quad
+x = \begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix}, \quad
+y = \begin{bmatrix} 1 & 0.5 & 2 \end{bmatrix}
+\]
+
+\textbf{(a) $x y y^T x^T$:}
+\[
+y y^T = (1)^2 + (0.5)^2 + (2)^2 = 5.25
 \]
 \[
-x = \begin{bmatrix} -3 \ 2 \ -1 \end{bmatrix},\quad
-y = \begin{bmatrix} 1 & .5 & 2 \end{bmatrix}
+x x^T = \begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix} \begin{bmatrix} -3 & 2 & -1 \end{bmatrix}
+= \begin{bmatrix} 9 & -6 & 3 \\ -6 & 4 & -2 \\ 3 & -2 & 1 \end{bmatrix}
+\]
+\[
+x y y^T x^T = 5.25 \begin{bmatrix} 9 & -6 & 3 \\ -6 & 4 & -2 \\ 3 & -2 & 1 \end{bmatrix}
+= \begin{bmatrix} 47.25 & -31.5 & 15.75 \\ -31.5 & 21 & -10.5 \\ 15.75 & -10.5 & 5.25 \end{bmatrix}
 \]
 
-\subsection*{(a) $x y y^\top x^\top$}
+\textbf{(b) $-2XZ$:}
+\[
+XZ = \begin{bmatrix} 0 & 5 \\ -6 & 2 \\ 3 & 1 \end{bmatrix} \begin{bmatrix} -4 & 1 & 7 \\ 0 & -3 & 5 \end{bmatrix}
+= \begin{bmatrix} 0 & -15 & 25 \\ 24 & -12 & -32 \\ -12 & 0 & 26 \end{bmatrix}
+\]
+\[
+-2XZ = \begin{bmatrix} 0 & 30 & -50 \\ -48 & 24 & 64 \\ 24 & 0 & -52 \end{bmatrix}
+\]
 
-\subsection*{(b) $-2XZ$}
+\textbf{(c) $c \odot y^T$:}
+\[
+c \odot y^T = \begin{bmatrix} 100 \\ 0 \\ -25 \end{bmatrix} \odot \begin{bmatrix} 1 \\ 0.5 \\ 2 \end{bmatrix}
+= \begin{bmatrix} 100(1) \\ 0(0.5) \\ -25(2) \end{bmatrix}
+= \begin{bmatrix} 100 \\ 0 \\ -50 \end{bmatrix}
+\]
 
-\subsection*{(c) $c \odot y^\top$}
+\textbf{(d) $\langle A, A \rangle \cdot A$:}
+\[
+\langle A, A \rangle = (-2)^2 + (-4)^2 + 3^2 + 8^2 = 4 + 16 + 9 + 64 = 93
+\]
+\[
+\langle A, A \rangle \cdot A = 93 \begin{bmatrix} -2 & -4 \\ 3 & 8 \end{bmatrix}
+= \begin{bmatrix} -186 & -372 \\ 279 & 744 \end{bmatrix}
+\]
 
-\subsection*{(d) $\langle A, A \rangle \cdot A$}
+\textbf{(e) $(bc)A$:}
+\[
+bc = (-11)(100) + (6)(0) + (-3)(-25) = -1100 + 75 = -1025
+\]
+\[
+(bc)A = -1025 \begin{bmatrix} -2 & -4 \\ 3 & 8 \end{bmatrix}
+= \begin{bmatrix} 2050 & 4100 \\ -3075 & -8200 \end{bmatrix}
+\]
 
-\subsection*{(e) $(bc)A$}
+\textbf{(f) $A X^T c$:}
+\[
+X^T c = \begin{bmatrix} 0 & -6 & 3 \\ 5 & 2 & 1 \end{bmatrix} \begin{bmatrix} 100 \\ 0 \\ -25 \end{bmatrix}
+= \begin{bmatrix} -75 \\ 475 \end{bmatrix}
+\]
+\[
+A(X^T c) = \begin{bmatrix} -2 & -4 \\ 3 & 8 \end{bmatrix} \begin{bmatrix} -75 \\ 475 \end{bmatrix}
+= \begin{bmatrix} -1750 \\ 3575 \end{bmatrix}
+\]
 
-\subsection*{(f) $A X^\top c$}
-
-\subsection*{(g) $c \otimes x$}
+\textbf{(g) $c \circ x$:}
+\[
+c \circ x = \begin{bmatrix} 100 \\ 0 \\ -25 \end{bmatrix} \circ \begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix}
+= \begin{bmatrix} -300 \\ 0 \\ 25 \end{bmatrix}
+\]
 
 \vspace{1em}
-%======================================================================
-\section*{Problem 5 --- Norms (20 points)}
+\hrule
+\vspace{1em}
 
-For each of the following vectors, calculate the cardinality ($L_0$-norm), $L_1$-norm, $L_2$-norm, and $L_\infty$-norm both by hand and using NumPy to verify the results.
+% ==========================================
+% PROBLEM 5
+% ==========================================
+\section*{5. Norms}
 
-\subsection*{(a) $a = \begin{bmatrix} -3 & 0 & 1 \end{bmatrix}^\top$}
+\textbf{(a) $a = \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}$:}
+\begin{itemize}
+    \item $\|a\|_0 = 2$
+    \item $\|a\|_1 = |-3| + |0| + |1| = 4$
+    \item $\|a\|_2 = \sqrt{(-3)^2 + 0^2 + 1^2} = \sqrt{10} \approx 3.1623$
+    \item $\|a\|_\infty = \max(|-3|, |0|, |1|) = 3$
+\end{itemize}
 
-\subsection*{(b) $b = \begin{bmatrix} -6 & 2 & 0 & -1 \end{bmatrix}^\top$}
+\textbf{(b) $b = \begin{bmatrix} -6 \\ 2 \\ 0 \\ -1 \end{bmatrix}$:}
+\begin{itemize}
+    \item $\|b\|_0 = 3$
+    \item $\|b\|_1 = |-6| + |2| + |0| + |-1| = 9$
+    \item $\|b\|_2 = \sqrt{(-6)^2 + 2^2 + 0^2 + (-1)^2} = \sqrt{41} \approx 6.4031$
+    \item $\|b\|_\infty = \max(|-6|, |2|, |0|, |-1|) = 6$
+\end{itemize}
 
-\subsection*{(c) $c = \begin{bmatrix} 4 & 0 & -1 & 0 \end{bmatrix}^\top$}
+\textbf{(c) $c = \begin{bmatrix} 4 \\ 0 \\ -1 \\ 0 \end{bmatrix}$:}
+\begin{itemize}
+    \item $\|c\|_0 = 2$
+    \item $\|c\|_1 = |4| + |0| + |-1| + |0| = 5$
+    \item $\|c\|_2 = \sqrt{4^2 + 0^2 + (-1)^2 + 0^2} = \sqrt{17} \approx 4.1231$
+    \item $\|c\|_\infty = \max(|4|, |0|, |-1|, |0|) = 4$
+\end{itemize}
 
-\subsection*{(d) $d = \begin{bmatrix} -12 & 86 \end{bmatrix}^\top$}
+\textbf{(d) $d = \begin{bmatrix} -12 \\ 86 \end{bmatrix}$:}
+\begin{itemize}
+    \item $\|d\|_0 = 2$
+    \item $\|d\|_1 = |-12| + |86| = 98$
+    \item $\|d\|_2 = \sqrt{(-12)^2 + 86^2} = \sqrt{7540} \approx 86.8332$
+    \item $\|d\|_\infty = \max(|-12|, |86|) = 86$
+\end{itemize}
 
 \end{document}
