@@ -1,0 +1,335 @@
+<title>Preprocessing and OLS, Condensed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; worked examples sit on "whiteboard" panels with marker-colored steps. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1a2230;
+  --muted: #5a6577;
+  --rule: #d9dee6;
+  --marker: #1d5bb8;
+  --red: #b8322a;
+  --tint: #eaf0fa;
+  --code-bg: #eef1f5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+    --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+  --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; }
+header { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; margin-top: 56px; margin-bottom: 12px; }
+h3 { font-size: 19px; font-weight: 500; margin-top: 28px; margin-bottom: 6px; }
+h2 .num { color: var(--marker); font-family: var(--mono); font-size: 16px; font-weight: 600; margin-right: 10px; vertical-align: 3px; }
+p { margin: 10px 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 18px; }
+a { color: var(--marker); }
+nav ol { columns: 2; column-gap: 32px; padding-left: 20px; margin: 16px 0 0; font-size: 15px; }
+@media (max-width: 560px) { nav ol { columns: 1; } }
+nav li { break-inside: avoid; padding: 2px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+mjx-container[display="true"] { margin: 10px 0 !important; }
+.board { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+.board .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marker); margin-bottom: 4px; }
+.board h3 { margin-top: 0; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.steps > li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--marker); border: 1.5px solid var(--marker); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; margin-top: 3px; }
+.steps > li > div { min-width: 0; }
+.result { color: var(--red); }
+.key { background: var(--tint); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.key strong { font-family: var(--display); font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+details { border: 1px solid var(--rule); border-radius: 8px; margin: 12px 0; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; font-family: var(--display); font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; border-radius: 6px; }
+details .inner { padding: 0 16px 14px; border-top: 1px dashed var(--rule); }
+.hint { color: var(--muted); font-size: 15px; font-style: italic; }
+code { font-family: var(--mono); font-size: .88em; }
+.small { font-size: 14px; color: var(--muted); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; min-width: 0; }
+.panel svg { width: 100%; height: auto; display: block; }
+.panel .cap { font-family: var(--display); font-weight: 500; font-size: 14px; margin-top: 6px; }
+.panel .sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.panel .axis { stroke: var(--rule); stroke-width: 1; }
+.panel .zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.panel .pt { fill: var(--marker); }
+.panel.bad .pt { fill: var(--red); }
+.panel text { fill: var(--muted); font-family: var(--mono); font-size: 9px; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">DS 4400 · Lecture 5 · Gerber</div>
+  <h1>Preprocessing and OLS, Condensed</h1>
+  <p class="lede">Data preprocessing, the closed-form regression solution, ethics vocabulary, and the Gauss-Markov assumptions. Notebook-only slides are left out. Practice solutions are folded away.</p>
+  <nav>
+    <ol>
+      <li><a href="#onehot">One-hot encoding</a></li>
+      <li><a href="#standardize">Standardization</a></li>
+      <li><a href="#minmax">Min-max scaling</a></li>
+      <li><a href="#closed">The closed-form solution</a></li>
+      <li><a href="#closedex">Closed form by hand</a></li>
+      <li><a href="#multi">Polynomial and multivariate Φ</a></li>
+      <li><a href="#ethics">Ethics vocabulary</a></li>
+      <li><a href="#gm">Gauss-Markov assumptions</a></li>
+      <li><a href="#cheat">Cheat sheet</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ol>
+  </nav>
+</header>
+
+<p>Recap: supervised learning means learning a model from labeled data so you can predict a target. Before fitting anything, the data has to be numeric and on comparable scales. The lecture covered two preprocessing steps in detail: <strong>one-hot encoding</strong> and <strong>scaling</strong>. Handling missing data and outliers were mentioned but not covered.</p>
+
+<h2 id="onehot"><span class="num">1</span>One-hot encoding</h2>
+<p>Models need numbers, so categorical columns have to be converted.</p>
+<ul>
+  <li><strong>Yes/No:</strong> one column, with Yes \(= 1\) and No \(= 0\).</li>
+  <li><strong>More than two categories:</strong> one 0/1 column per category. Each row has a single 1, in the column of its category.</li>
+</ul>
+<div class="board">
+  <div class="tag">Board example · slide 9</div>
+  <h3>Encoding <code>class</code> = Junior, Sophomore, Sophomore, Senior</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>class</th><th>jun</th><th>sen</th><th>sop</th></tr></thead>
+    <tbody>
+      <tr><td>Junior</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>Sophomore</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>Sophomore</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>Senior</td><td>0</td><td>1</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Why not code them 1, 2, 3?</strong> That would tell the model Senior is "3 times" Junior and that the categories are evenly spaced. Separate columns avoid inventing an order that isn't there.</p>
+  <p class="small">Bonus question from the slide: predicting whether a student did a co-op (Yes/No) is <strong>classification</strong>, since the target is a category. Predicting a number, like work hours, is <strong>regression</strong>.</p>
+</div>
+
+<h2 id="standardize"><span class="num">2</span>Standardization (center, then scale)</h2>
+<p>Features on bigger scales (square feet in the thousands vs. bedrooms from 1 to 4) look more important to the model than they are. Standardizing puts every feature at mean 0 and standard deviation 1:</p>
+<div class="math">$$x^*_{ji} = \frac{x_{ji} - \bar{x}_j}{s_j},\qquad s_j = \sqrt{\frac1n\sum_{i=1}^n (x_{ji} - \bar{x}_j)^2}$$</div>
+<p class="small">The lecture divides by \(n\), not \(n-1\).</p>
+
+<div class="board">
+  <div class="tag">Board example · slides 13–14</div>
+  <h3>Standardize \(x_1 = (1, 2, 2, 1, 4)\)</h3>
+  <ol class="steps">
+    <li><div>Mean: \(\bar{x}_1 = \frac{1+2+2+1+4}{5} = 2\).</div></li>
+    <li><div>Center by subtracting the mean: \((-1, 0, 0, -1, 2)\).</div></li>
+    <li><div>Standard deviation of the centered values: \(\sqrt{\frac{1 + 0 + 0 + 1 + 4}{5}} = \sqrt{6/5} \approx 1.095\).</div></li>
+    <li><div>Divide: \(\class{result}{(-0.913,\ 0,\ 0,\ -0.913,\ 1.826)}\). Exactly, that's \(-\sqrt{5/6},\ 0,\ 0,\ -\sqrt{5/6},\ 2\sqrt{5/6}\).</div></li>
+  </ol>
+</div>
+
+<div class="board">
+  <div class="tag">Worked example · baths column</div>
+  <h3>Standardize \(x_2 = (1, 2, 3, 1, 2)\)</h3>
+  <ol class="steps">
+    <li><div>Mean: \(9/5 = 1.8\). Centered: \((-0.8,\ 0.2,\ 1.2,\ -0.8,\ 0.2)\).</div></li>
+    <li><div>Squares: \(0.64 + 0.04 + 1.44 + 0.64 + 0.04 = 2.8\). Divide by 5 to get \(0.56\), so \(s = \sqrt{0.56} \approx 0.748\).</div></li>
+    <li><div>Divide: \(\class{result}{(-1.069,\ 0.267,\ 1.604,\ -1.069,\ 0.267)}\).</div></li>
+  </ol>
+</div>
+<p>In regression we usually scale the inputs but <strong>not</strong> the target \(y\), so predictions stay in real units. If you do scale \(y\), you can undo it afterward.</p>
+
+<h2 id="minmax"><span class="num">3</span>Min-max scaling</h2>
+<p>Squeezes a numeric feature into \([0, 1]\). It's handy when numeric columns sit next to 0/1 one-hot columns.</p>
+<div class="math">$$x^*_{ji} = \frac{x_{ji} - \min(x_j)}{\max(x_j) - \min(x_j)}$$</div>
+<div class="board">
+  <div class="tag">Worked example · sq feet column</div>
+  <h3>Min-max scale \((1000, 850, 1400, 800, 1050)\)</h3>
+  <ol class="steps">
+    <li><div>Min is 800, max is 1400, range is 600.</div></li>
+    <li><div>\(\frac{1000-800}{600},\ \frac{850-800}{600},\ \dots\) gives \(\class{result}{(0.333,\ 0.083,\ 1,\ 0,\ 0.417)}\).</div></li>
+  </ol>
+</div>
+
+<h2 id="closed"><span class="num">4</span>The closed-form solution (OLS)</h2>
+<p>For MSE regression you don't need gradient descent. There's an exact formula. You want predictions to equal labels: \(\phi(x_i)^Tw = y_i\) for every \(i\). Stacked, that's \(\Phi w = y\).</p>
+<p>\(\Phi\) usually isn't square, so you can't invert it directly. Multiply both sides by \(\Phi^T\) first, which gives a square \(m\times m\) matrix:</p>
+<div class="math">$$\Phi w = y \;\Rightarrow\; \Phi^T\Phi\, w = \Phi^Ty \;\Rightarrow\; \class{result}{w = (\Phi^T\Phi)^{-1}\Phi^Ty}$$</div>
+<div class="key"><strong>Link to Lecture 4.</strong> Set the MSE gradient to zero: \(\frac2n\Phi^T(\Phi w - y) = 0\), which gives \(\Phi^T\Phi w = \Phi^Ty\). It's the same equation. The closed form is exactly where gradient descent would end up.</div>
+<p>For hand calculations you need the \(2\times2\) inverse:</p>
+<div class="math">$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$</div>
+<p>Swap the diagonal, negate the off-diagonal, divide by the determinant.</p>
+
+<h2 id="closedex"><span class="num">5</span>Closed form by hand</h2>
+<div class="board">
+  <div class="tag">Board example · slides 23–24</div>
+  <h3># beds \(x = (1, 2, 4)\), price \(y = (9, 12, 20)\), linear model</h3>
+  <ol class="steps">
+    <li><div>Build \(\Phi\) with rows \([x_i,\ 1]\): \(\Phi = \begin{bmatrix}1&1\\2&1\\4&1\end{bmatrix}\).</div></li>
+    <li><div>\(\Phi^T\Phi\). Entry by entry: \(\sum x_i^2 = 1+4+16 = 21\), \(\sum x_i = 7\), \(\sum 1 = 3\):
+      <div class="math">$$\Phi^T\Phi = \begin{bmatrix}21&7\\7&3\end{bmatrix}$$</div></div></li>
+    <li><div>\(\Phi^Ty\): \(\sum x_iy_i = 9 + 24 + 80 = 113\), \(\sum y_i = 41\). So \(\Phi^Ty = (113, 41)\).</div></li>
+    <li><div>Inverse. The determinant is \(21\cdot3 - 7\cdot7 = 14\):
+      <div class="math">$$(\Phi^T\Phi)^{-1} = \frac{1}{14}\begin{bmatrix}3&-7\\-7&21\end{bmatrix}$$</div></div></li>
+    <li><div>Multiply:
+      <div class="math">$$w = \frac1{14}\begin{bmatrix}3(113) - 7(41)\\ -7(113) + 21(41)\end{bmatrix} = \frac{1}{14}\begin{bmatrix}52\\70\end{bmatrix} = \class{result}{\begin{bmatrix}3.714\\5\end{bmatrix}}$$</div>
+      So \(f(x) = 3.714x + 5\).</div></li>
+  </ol>
+  <p class="small">Shortcut for linear regression: \(\Phi^T\Phi = \begin{bmatrix}\sum x^2 & \sum x\\ \sum x & n\end{bmatrix}\) and \(\Phi^Ty = \begin{bmatrix}\sum xy\\ \sum y\end{bmatrix}\). Compute those sums and you're most of the way there.</p>
+</div>
+
+<h2 id="multi"><span class="num">6</span>Polynomial and multivariate \(\Phi\)</h2>
+<p>The formula \(w = (\Phi^T\Phi)^{-1}\Phi^Ty\) works for any feature map. Only \(\Phi\) changes.</p>
+<ul>
+  <li><strong>Quadratic:</strong> rows \([x_i^2,\ x_i,\ 1]\).</li>
+  <li><strong>Multivariate:</strong> one column per feature (scaled numerics, one-hot columns), plus a column of 1s for the intercept.</li>
+  <li><strong>Full quadratic in two features:</strong> \(\phi(x) = [x_1^2,\ x_2^2,\ x_1,\ x_2,\ x_1x_2,\ 1]\).</li>
+</ul>
+<div class="board">
+  <div class="tag">Worked example · same type as the in-class exercise, different data</div>
+  <h3>Build \(\Phi\) with \(\phi(x) = [1,\ x_1,\ x_2,\ x_1^2,\ x_1x_2,\ x_2^2]\)</h3>
+  <p>Data points \((x_1, x_2)\): \((1, 1)\), \((0, 3)\), \((2, -1)\).</p>
+  <ol class="steps">
+    <li><div>Plug each point into every basis function, in order. One row per point:
+      <div class="math">$$\Phi = \begin{bmatrix}1&1&1&1&1&1\\ 1&0&3&0&0&9\\ 1&2&-1&4&-2&1\end{bmatrix}$$</div></div></li>
+    <li><div>Check the shape: 3 samples by 6 basis functions, so \(\Phi\) is \(3\times6\).</div></li>
+  </ol>
+</div>
+<p><strong>Reading the weights:</strong> a numeric feature's weight is the change in prediction per unit increase in that feature, holding the others fixed. A one-hot column's weight is the shift in prediction for being in that category.</p>
+
+<h2 id="ethics"><span class="num">7</span>Ethics vocabulary</h2>
+<p>Always ask how a model will be used and whether that use raises ethical concerns: self-driving cars, facial recognition, hiring, government policy, healthcare, insurance.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Stereotype</strong></td><td>A generalization about a group based on a few examples or assumptions. It can be negative, neutral, or positive, and all of these can cause harm.</td><td>A model associates "nurse" with women</td></tr>
+    <tr><td><strong>Representational bias</strong></td><td>The system detracts from how certain groups and their identities are represented.</td><td>Image search for "CEO" returns almost only men</td></tr>
+    <tr><td><strong>Allocative bias</strong></td><td>The system unfairly allocates resources or opportunities to some groups over others.</td><td>A resume screener gives fewer interviews to one group</td></tr>
+  </tbody>
+</table></div>
+<p>Three questions to ask of any model (slide 38):</p>
+<ul>
+  <li><strong>Appropriateness:</strong> Does it match the domain theory? Is it computationally efficient?</li>
+  <li><strong>Interpretability:</strong> Do the results make sense? Can you explain them to a non-technical audience? Will they be used ethically?</li>
+  <li><strong>Performance:</strong> How accurate is it, and how does it compare to other models?</li>
+</ul>
+<p>"All models are wrong, but some are useful." — George Box</p>
+
+<h2 id="gm"><span class="num">8</span>Gauss-Markov assumptions</h2>
+<p>Use the <strong>residuals</strong> \(e = \hat{y} - y\) to check whether a regression is trustworthy. Plot \(\hat{y}\) against \(e\). A good fit looks like a structureless band around 0.</p>
+
+<div class="panels" id="panels"></div>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Assumption</th><th>Check</th><th>If it fails</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Linearity</strong></td><td>\(\hat{y}\) vs \(e\) shows no curved pattern</td><td>Change the feature map (add terms like \(x^2\)) to capture the shape</td></tr>
+    <tr><td><strong>2. Homoscedasticity</strong></td><td>Even spread of residuals across all \(\hat{y}\) (no funnel)</td><td>Use robust or weighted regression (weighting also helps with outliers)</td></tr>
+    <tr><td><strong>3. No autocorrelation</strong></td><td>Residuals sorted by time or location show no pattern</td><td>Account for time or space in the model</td></tr>
+    <tr><td><strong>Bonus: Normality</strong></td><td>Residual histogram is roughly a bell curve centered at 0</td><td>Apply a power transform to \(y\), such as Box-Cox</td></tr>
+  </tbody>
+</table></div>
+<p class="small">The slides call normality a "weak" fourth assumption. It isn't technically part of Gauss-Markov, but it helps you decide what to fix.</p>
+
+<h2 id="cheat"><span class="num">9</span>Cheat sheet</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Item</th><th>Formula or rule</th></tr></thead>
+  <tbody>
+    <tr><td>One-hot</td><td>One 0/1 column per category; Yes/No becomes 1/0</td></tr>
+    <tr><td>Standardize</td><td>\((x - \bar{x})/s\), with \(s = \sqrt{\frac1n\sum(x-\bar{x})^2}\)</td></tr>
+    <tr><td>Min-max</td><td>\((x - \min)/(\max - \min)\)</td></tr>
+    <tr><td>Closed form</td><td>\(w = (\Phi^T\Phi)^{-1}\Phi^Ty\)</td></tr>
+    <tr><td>Linear \(\Phi^T\Phi\), \(\Phi^Ty\)</td><td>\(\begin{bmatrix}\sum x^2&\sum x\\\sum x&n\end{bmatrix}\), \(\begin{bmatrix}\sum xy\\\sum y\end{bmatrix}\)</td></tr>
+    <tr><td>2×2 inverse</td><td>\(\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\)</td></tr>
+    <tr><td>Residual</td><td>\(e = \hat{y} - y\)</td></tr>
+    <tr><td>Gauss-Markov</td><td>Linearity, homoscedasticity, no autocorrelation (+ normality)</td></tr>
+    <tr><td>Bias types</td><td>Stereotype, representational, allocative</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="practice"><span class="num">10</span>Practice</h2>
+
+<details><summary>P1. One-hot encode <code>major</code> = CS, DS, Math, DS.</summary><div class="inner">
+  <p>Columns (CS, DS, Math): \((1,0,0),\ (0,1,0),\ (0,0,1),\ (0,1,0)\).</p>
+</div></details>
+
+<details><summary>P2. Standardize \((3, 5, 7)\).</summary><div class="inner">
+  <p>Mean 5, centered \((-2, 0, 2)\), \(s = \sqrt{8/3} \approx 1.633\). Result \((-1.225,\ 0,\ 1.225)\).</p>
+</div></details>
+
+<details><summary>P3. Min-max scale \((10, 15, 30)\).</summary><div class="inner">
+  <p>Range 20: \((0,\ 0.25,\ 1)\).</p>
+</div></details>
+
+<details><summary>P4. Closed-form linear regression on \(x = (0, 1, 2)\), \(y = (1, 3, 4)\).</summary><div class="inner">
+  <p class="hint">Hint: use the sums shortcut.</p>
+  <p>\(\sum x^2 = 5\), \(\sum x = 3\), \(n = 3\), so \(\Phi^T\Phi = \begin{bmatrix}5&3\\3&3\end{bmatrix}\) with determinant 6. \(\Phi^Ty = (\sum xy, \sum y) = (11, 8)\).</p>
+  <p>\(w = \frac16\begin{bmatrix}3&-3\\-3&5\end{bmatrix}\begin{bmatrix}11\\8\end{bmatrix} = \frac16\begin{bmatrix}9\\7\end{bmatrix} = (1.5,\ 1.167)\). So \(f(x) = 1.5x + 1.167\). Check: the residuals \((0.167, -0.333, 0.167)\) sum to 0, as they should with an intercept.</p>
+</div></details>
+
+<details><summary>P5. Residuals fan out wider as \(\hat{y}\) grows. Which assumption fails, and what do you do?</summary><div class="inner">
+  <p>Homoscedasticity. Use robust or weighted regression.</p>
+</div></details>
+
+<details><summary>P6. Residuals form a U shape against \(\hat{y}\). Which assumption, and the fix?</summary><div class="inner">
+  <p>Linearity. Update the feature map, for example by adding \(x^2\).</p>
+</div></details>
+
+<details><summary>P7. A loan model approves fewer applicants from one zip code at equal credit. Which bias type?</summary><div class="inner">
+  <p>Allocative bias, since it's unfairly distributing a resource (loans).</p>
+</div></details>
+</div>
+
+<script>
+(function () {
+  // Deterministic pseudo-random so the plots look the same on every load.
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function noise() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
+  var W = 160, H = 110, pad = 10, n = 28;
+  var panels = [
+    { cap: "Good fit", sub: "Random band around 0", bad: false, f: function (t) { return 0.35 * noise(); } },
+    { cap: "Linearity fails", sub: "Curved pattern", bad: true, f: function (t) { return 1.6 * (t - 0.5) * (t - 0.5) * 4 - 0.55 + 0.12 * noise(); } },
+    { cap: "Homoscedasticity fails", sub: "Funnel: spread grows", bad: true, f: function (t) { return (0.05 + 0.8 * t) * noise(); } },
+    { cap: "Autocorrelation", sub: "Sorted by time: waves", bad: true, f: function (t) { return 0.6 * Math.sin(t * 12) + 0.1 * noise(); } }
+  ];
+  var host = document.getElementById("panels");
+  panels.forEach(function (p) {
+    var pts = "";
+    for (var i = 0; i < n; i++) {
+      var t = (i + 0.5) / n;
+      var e = Math.max(-0.95, Math.min(0.95, p.f(t)));
+      var cx = pad + t * (W - 2 * pad);
+      var cy = H / 2 - e * (H / 2 - pad);
+      pts += '<circle class="pt" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="2.6"></circle>';
+    }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + p.cap + ' residual plot">' +
+      '<line class="axis" x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '"></line>' +
+      '<line class="axis" x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (H - pad) + '"></line>' +
+      '<line class="zero" x1="' + pad + '" y1="' + (H / 2) + '" x2="' + (W - pad) + '" y2="' + (H / 2) + '"></line>' +
+      '<text x="' + (W - pad) + '" y="' + (H / 2 - 4) + '" text-anchor="end">e = 0</text>' + pts + '</svg>';
+    var div = document.createElement("div");
+    div.className = "panel" + (p.bad ? " bad" : "");
+    div.innerHTML = svg + '<div class="cap">' + p.cap + '</div><div class="sub">' + p.sub + '</div>';
+    host.appendChild(div);
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>

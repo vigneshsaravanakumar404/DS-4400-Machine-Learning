@@ -1,0 +1,292 @@
+<title>Regularization, Condensed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; worked examples sit on "whiteboard" panels with marker-colored steps. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1a2230;
+  --muted: #5a6577;
+  --rule: #d9dee6;
+  --marker: #1d5bb8;
+  --red: #b8322a;
+  --tint: #eaf0fa;
+  --code-bg: #eef1f5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+    --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+  --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; }
+header { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; margin-top: 56px; margin-bottom: 12px; }
+h3 { font-size: 19px; font-weight: 500; margin-top: 28px; margin-bottom: 6px; }
+h2 .num { color: var(--marker); font-family: var(--mono); font-size: 16px; font-weight: 600; margin-right: 10px; vertical-align: 3px; }
+p { margin: 10px 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 18px; }
+a { color: var(--marker); }
+nav ol { columns: 2; column-gap: 32px; padding-left: 20px; margin: 16px 0 0; font-size: 15px; }
+@media (max-width: 560px) { nav ol { columns: 1; } }
+nav li { break-inside: avoid; padding: 2px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+mjx-container[display="true"] { margin: 10px 0 !important; }
+.board { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+.board .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marker); margin-bottom: 4px; }
+.board h3 { margin-top: 0; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.steps > li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--marker); border: 1.5px solid var(--marker); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; margin-top: 3px; }
+.steps > li > div { min-width: 0; }
+.result { color: var(--red); }
+.key { background: var(--tint); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.key strong { font-family: var(--display); font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+details { border: 1px solid var(--rule); border-radius: 8px; margin: 12px 0; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; font-family: var(--display); font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; border-radius: 6px; }
+details .inner { padding: 0 16px 14px; border-top: 1px dashed var(--rule); }
+.hint { color: var(--muted); font-size: 15px; font-style: italic; }
+code { font-family: var(--mono); font-size: .88em; }
+.small { font-size: 14px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">DS 4400 · Lecture 6 · Gerber</div>
+  <h1>Regularization, Condensed</h1>
+  <p class="lede">Bias-variance, cross validation, Lasso, Ridge, and Elastic Net, and what regularization does to the weights. The slides' Python-only gradient step (slides 28–31) is worked fully by hand here. Practice solutions are folded away.</p>
+  <nav>
+    <ol>
+      <li><a href="#bv">Bias-variance tradeoff</a></li>
+      <li><a href="#cv">Cross validation</a></li>
+      <li><a href="#leak">Data leakage</a></li>
+      <li><a href="#reg">Adding a penalty</a></li>
+      <li><a href="#grads">Gradients of the three objectives</a></li>
+      <li><a href="#step">One gradient step by hand</a></li>
+      <li><a href="#ridgecf">Ridge closed form</a></li>
+      <li><a href="#importance">Feature importance</a></li>
+      <li><a href="#cheat">Cheat sheet</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ol>
+  </nav>
+</header>
+
+<h2 id="bv"><span class="num">1</span>The bias-variance tradeoff</h2>
+<p>All models are wrong, so you choose how to balance two kinds of error:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Underfitting</th><th>Just right</th><th>Overfitting</th></tr></thead>
+  <tbody>
+    <tr><td>Model</td><td>Too simple (a line through curved data)</td><td>Follows the main trend</td><td>Too complex (a degree-10 polynomial through every point)</td></tr>
+    <tr><td>Bias</td><td>High</td><td>Low</td><td>Low</td></tr>
+    <tr><td>Variance</td><td>Low</td><td>Low</td><td>High</td></tr>
+    <tr><td>Training error</td><td>High</td><td>Low</td><td>Very low</td></tr>
+    <tr><td>Error on new data</td><td>High</td><td>Low</td><td>High</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Bias</strong> is error from wrong assumptions: the model can't bend enough to follow the data. <strong>Variance</strong> is sensitivity to the specific training sample: refit on slightly different data and the curve changes a lot. You want to capture the overall major trends, not the noise.</p>
+
+<h2 id="cv"><span class="num">2</span>Cross validation</h2>
+<p>Cross validation imitates testing on new data so you can choose between models.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Split</th><th>Typical share</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td>Training</td><td>60–80%</td><td>Fit every candidate model</td></tr>
+    <tr><td>Validation</td><td>10–20%</td><td>Compare the candidates and pick the best one</td></tr>
+    <tr><td>Test</td><td>10–20%</td><td>Report the final model's performance, once</td></tr>
+  </tbody>
+</table></div>
+<div class="board">
+  <div class="tag">Board example · slide 8</div>
+  <h3>1000 samples: a linear vs a quadratic model</h3>
+  <ol class="steps">
+    <li><div>Split 800 / 100 / 100.</div></li>
+    <li><div>Fit \(f(x) = w_1x + w_2\) and \(f(x) = w_1x^2 + w_2x + w_3\) on the 800 training points.</div></li>
+    <li><div>Compute each model's MSE on the 100 validation points. Keep the one with the lower validation MSE.</div></li>
+    <li><div>Report the chosen model's MSE on the 100 test points.</div></li>
+  </ol>
+  <p class="small">With small data sets, validation and test are sometimes merged. Repeating the split \(k\) times (k-fold) is common, but this class does it once.</p>
+</div>
+
+<h2 id="leak"><span class="num">3</span>Data leakage</h2>
+<div class="key"><strong>Standardize using the training set only.</strong> Compute the mean and standard deviation on training data, then apply those same numbers to the validation and test sets. If the validation or test data influences the scaling, information leaks from data the model shouldn't have seen. That's leakage.</div>
+<div class="board">
+  <div class="tag">Worked example</div>
+  <h3>Scaling a validation point correctly</h3>
+  <ol class="steps">
+    <li><div>Training \(x = (2, 4, 6)\): mean 4, \(s = \sqrt{(4 + 0 + 4)/3} = 1.633\).</div></li>
+    <li><div>A validation point \(x = 7\) gets the <em>training</em> numbers: \((7 - 4)/1.633 = \class{result}{1.837}\).</div></li>
+    <li><div>Don't recompute the mean using \((2, 4, 6, 7)\).</div></li>
+  </ol>
+</div>
+
+<h2 id="reg"><span class="num">4</span>Adding a penalty (regularization)</h2>
+<p>Regularization keeps a complex model but holds its variance down. You add a <strong>penalty on the weights</strong> to the MSE:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Objective</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Lasso</strong> (L1)</td><td>\(\frac1n\sum(w^T\phi(x_i) - y_i)^2 + \lambda\|w\|_1\)</td></tr>
+    <tr><td><strong>Ridge</strong> (L2)</td><td>\(\frac1n\sum(w^T\phi(x_i) - y_i)^2 + \lambda\|w\|_2^2\)</td></tr>
+    <tr><td><strong>Elastic Net</strong></td><td>\(\frac1n\sum(w^T\phi(x_i) - y_i)^2 + \lambda_1\|w\|_1 + \lambda_2\|w\|_2^2\)</td></tr>
+  </tbody>
+</table></div>
+<p>Read it as an "and": fit the data <em>and</em> keep the weights small. Large weights raise the objective, so the minimizer trades a bit of fit for smaller, smoother weights. In the slide 12 plot, the regularized 5th-order polynomial lands between the straight line and the wild unregularized curve.</p>
+<ul>
+  <li>\(\lambda\) is a <strong>hyperparameter</strong>, chosen before training.</li>
+  <li>Larger \(\lambda\) means a heavier penalty and smaller weights. \(\lambda = 0\) is plain regression.</li>
+  <li>"Constraint," "regularizer," and "penalty term" all mean the same thing.</li>
+</ul>
+<p>Why constraints matter (slide 15): an optimizer only does what the objective says. Minimize war with no constraints, and "kill all humans" technically works. Constraints steer the solution, but you can never list every one, so be careful how you specify objectives.</p>
+
+<h2 id="grads"><span class="num">5</span>Gradients of the three objectives</h2>
+<p>Each one is the MSE gradient (Lecture 4) plus the penalty's gradient (Lecture 3 norms): \(\nabla\|w\|_1 = \operatorname{sign}(w)\), and \(\nabla\|w\|_2^2 = \nabla w^Tw = 2w\).</p>
+<div class="math">$$\begin{aligned}
+\text{Lasso:}\quad & \frac2n\Phi^T(\Phi w - y) + \lambda\,\operatorname{sign}(w)\\
+\text{Ridge:}\quad & \frac2n\Phi^T(\Phi w - y) + 2\lambda w\\
+\text{Elastic Net:}\quad & \frac2n\Phi^T(\Phi w - y) + \lambda_1\operatorname{sign}(w) + 2\lambda_2 w
+\end{aligned}$$</div>
+<p class="small">Watch out: Ridge penalizes the <em>squared</em> L2 norm, so its gradient is \(2\lambda w\), not \(\lambda w/\|w\|_2\). \(\operatorname{sign}(0)\) is taken as 0 (a subgradient), which is why the Lasso step is called (sub)gradient descent.</p>
+<p>Why \(\frac2n\sum r_i\phi(x_i) = \frac2n\Phi^T r\) (slide 30): the columns of \(\Phi^T\) are the vectors \(\phi(x_i)\), so \(\Phi^T r = r_1\phi(x_1) + \dots + r_n\phi(x_n)\). It's the weighted sum done in one multiplication.</p>
+
+<h2 id="step"><span class="num">6</span>One gradient step by hand</h2>
+<div class="board">
+  <div class="tag">Board example · slides 28–31 (the slides used Python; here it is by hand)</div>
+  <h3>Lasso, \(\lambda = 2\), \(\eta = 0.0001\), \(\phi(x) = [x,\ x^2,\ x^3]\), \(w_0 = (1, 1, 1)\)</h3>
+  <p>Data: \(x = (0, 1, 2, 3)\), \(y = (0, 1, 1, 2)\), so \(n = 4\) and</p>
+  <div class="math">$$\Phi = \begin{bmatrix}0&0&0\\1&1&1\\2&4&8\\3&9&27\end{bmatrix}$$</div>
+  <ol class="steps">
+    <li><div>Predictions: \(\Phi w_0\) is each row summed: \((0, 3, 14, 39)\).</div></li>
+    <li><div>Residuals: \(r = \Phi w_0 - y = (0, 2, 13, 37)\).</div></li>
+    <li><div>\(\Phi^Tr\). Each entry dots one column of \(\Phi\) with \(r\):
+      <div class="math">$$\Phi^Tr = \begin{bmatrix}0 + 2 + 26 + 111\\ 0 + 2 + 52 + 333\\ 0 + 2 + 104 + 999\end{bmatrix} = \begin{bmatrix}139\\387\\1105\end{bmatrix}$$</div></div></li>
+    <li><div>Scale by \(\frac2n = \frac12\): \((69.5,\ 193.5,\ 552.5)\).</div></li>
+    <li><div>Add the penalty gradient: \(\lambda\,\operatorname{sign}(w_0) = 2\cdot(1,1,1)\). Total: \((71.5,\ 195.5,\ 554.5)\).</div></li>
+    <li><div>Step: \(w_1 = (1,1,1) - 0.0001\cdot(71.5,\ 195.5,\ 554.5) = \class{result}{(0.993,\ 0.980,\ 0.945)}\). This matches slide 31.</div></li>
+  </ol>
+  <p>Same data, same \(\eta\), other penalties. Only step 5 changes:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Objective</th><th>Penalty gradient at \(w_0\)</th><th>Total gradient</th><th>\(w_1\)</th></tr></thead>
+    <tbody>
+      <tr><td>Lasso, \(\lambda = 2\)</td><td>\(2\operatorname{sign}(w) = (2,2,2)\)</td><td>\((71.5,\ 195.5,\ 554.5)\)</td><td>\((0.99285,\ 0.98045,\ 0.94455)\)</td></tr>
+      <tr><td>Ridge, \(\lambda = 2\)</td><td>\(2\lambda w = (4,4,4)\)</td><td>\((73.5,\ 197.5,\ 556.5)\)</td><td>\((0.99265,\ 0.98025,\ 0.94435)\)</td></tr>
+      <tr><td>Elastic Net, \(\lambda_1 = \lambda_2 = 1\)</td><td>\(1\cdot(1,1,1) + 2\cdot1\cdot(1,1,1) = (3,3,3)\)</td><td>\((72.5,\ 196.5,\ 555.5)\)</td><td>\((0.99275,\ 0.98035,\ 0.94445)\)</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<h2 id="ridgecf"><span class="num">7</span>Ridge has a closed form, Lasso doesn't</h2>
+<p>Write Ridge in matrix form, \((\Phi w - y)^T(\Phi w - y) + \lambda w^Tw\), and set the gradient to zero:</p>
+<div class="math">$$2\Phi^T(\Phi w - y) + 2\lambda w = 0 \;\Rightarrow\; (\Phi^T\Phi + \lambda I)\,w = \Phi^Ty \;\Rightarrow\; \class{result}{w = (\Phi^T\Phi + \lambda I)^{-1}\Phi^Ty}$$</div>
+<p>It's the OLS formula from Lecture 5 with \(\lambda I\) added. \(I\) is the identity matrix, the same size as \(\Phi^T\Phi\).</p>
+<div class="board">
+  <div class="tag">Worked example · shrinkage in one number</div>
+  <h3>One feature, no intercept: \(x = (1, 2, 4)\), \(y = (9, 12, 20)\)</h3>
+  <ol class="steps">
+    <li><div>\(\Phi\) is the single column \(x\), so \(\Phi^T\Phi = \sum x^2 = 21\) and \(\Phi^Ty = \sum xy = 113\).</div></li>
+    <li><div>OLS: \(w = 113/21 = 5.381\).</div></li>
+    <li><div>Ridge with \(\lambda = 7\): \(w = 113/(21 + 7) = \class{result}{4.036}\). The penalty pulls the weight toward 0.</div></li>
+  </ol>
+</div>
+<p><strong>Caveats from slide 20:</strong></p>
+<ul>
+  <li>Lasso and Elastic Net have no closed form. You have to optimize them, for example with (sub)gradient descent.</li>
+  <li>The Ridge closed form assumes \(\Phi\) has <strong>no intercept column</strong>. Shrinkage models shouldn't penalize the intercept. Libraries like scikit-learn center the data and recover it as \(w_0 = \bar{y} - w^T\overline{\phi(x)}\).</li>
+</ul>
+
+<h2 id="importance"><span class="num">8</span>Feature importance</h2>
+<p>After the features are <strong>properly scaled</strong>, larger weights mean larger contributions to the prediction. Reading importance off the weights is a kind of <strong>inference</strong>. Without scaling, a weight's size mostly reflects its feature's units.</p>
+<p>Slide 22 example: weights \(5.11\) (beds), \(2.49\) (baths), \(4.56\) (sq ft), \(0.01\) (wall color white). So bedrooms matter most, then square footage, then baths, and wall color barely matters.</p>
+<p>Weights alone can mislead when:</p>
+<ul>
+  <li>There are more features than samples (\(p \gg n\)). The model isn't identifiable.</li>
+  <li>Features are related to each other (multicollinearity), which confounds the weights.</li>
+</ul>
+<h3>How each penalty changes the weights (slide 25)</h3>
+<p>True weights \((3, 2, 0)\):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Method</th><th>Fitted \(w\)</th><th>Behavior</th></tr></thead>
+  <tbody>
+    <tr><td>OLS</td><td>\((3.1,\ 2.0,\ -0.03)\)</td><td>Most accurate, but can overfit</td></tr>
+    <tr><td>Lasso</td><td>\((2.1,\ 1.0,\ 0.0)\)</td><td>Least accurate. Sets unimportant weights to <strong>exactly 0</strong>, which is a form of feature selection</td></tr>
+    <tr><td>Ridge</td><td>\((2.7,\ 1.8,\ 0.25)\)</td><td>Shrinks all weights a little, but rarely to exactly 0</td></tr>
+  </tbody>
+</table></div>
+<p>Regularized models are less accurate than OLS on the training data, but they have lower variance and weights that better reflect each feature's importance.</p>
+<h3>Choosing \(\lambda\)</h3>
+<p>Treat each \(\lambda\) value as a separate candidate model. Fit each one on the training set, pick the \(\lambda\) with the lowest validation MSE, and report that model on the test set.</p>
+
+<h2 id="cheat"><span class="num">9</span>Cheat sheet</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Item</th><th>Formula or rule</th></tr></thead>
+  <tbody>
+    <tr><td>Underfit / overfit</td><td>High bias, low variance / low bias, high variance</td></tr>
+    <tr><td>Splits</td><td>Train 60–80%, validation 10–20%, test 10–20%</td></tr>
+    <tr><td>Leakage</td><td>Scale with the training mean and sd only</td></tr>
+    <tr><td>Lasso gradient</td><td>\(\frac2n\Phi^T(\Phi w-y) + \lambda\operatorname{sign}(w)\)</td></tr>
+    <tr><td>Ridge gradient</td><td>\(\frac2n\Phi^T(\Phi w-y) + 2\lambda w\)</td></tr>
+    <tr><td>Elastic Net gradient</td><td>\(\frac2n\Phi^T(\Phi w-y) + \lambda_1\operatorname{sign}(w) + 2\lambda_2w\)</td></tr>
+    <tr><td>Ridge closed form</td><td>\((\Phi^T\Phi + \lambda I)^{-1}\Phi^Ty\), no intercept</td></tr>
+    <tr><td>Lasso effect</td><td>Zeros out weights (feature selection)</td></tr>
+    <tr><td>Ridge effect</td><td>Shrinks all weights</td></tr>
+    <tr><td>\(\lambda = 0\)</td><td>Plain OLS. \(\lambda \to \infty\) pushes \(w \to 0\)</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="practice"><span class="num">10</span>Practice</h2>
+
+<details><summary>P1. Training MSE is 0.02 and validation MSE is 4.7. Under or overfitting? Which way are bias and variance?</summary><div class="inner">
+  <p>Overfitting: low bias, high variance. Try a simpler model or a larger \(\lambda\).</p>
+</div></details>
+
+<details><summary>P2. Training MSE is 9.1 and validation MSE is 9.4, both high.</summary><div class="inner">
+  <p>Underfitting: high bias. Use a richer feature map, or a smaller \(\lambda\).</p>
+</div></details>
+
+<details><summary>P3. One sample, \(\phi(x) = (1, 2)\), \(y = 1\), \(w_0 = (1, 1)\), \(\eta = 0.1\). Do one Ridge step (\(\lambda = 0.5\)) and one Lasso step (\(\lambda = 0.5\)).</summary><div class="inner">
+  <p class="hint">Hint: with \(n = 1\), the MSE gradient is \(2r\,\phi(x)\).</p>
+  <p>Prediction \(= 1 + 2 = 3\), so \(r = 2\) and the MSE gradient is \(2\cdot2\cdot(1,2) = (4, 8)\).</p>
+  <p>Ridge: \(+\,2(0.5)(1,1) = (1,1)\), total \((5, 9)\), \(w_1 = (0.5,\ 0.1)\).</p>
+  <p>Lasso: \(+\,0.5\operatorname{sign}(w) = (0.5, 0.5)\), total \((4.5, 8.5)\), \(w_1 = (0.55,\ 0.15)\).</p>
+</div></details>
+
+<details><summary>P4. Write the gradient of \(\frac1n\sum(w^T\phi(x_i)-y_i)^2 + 3\|w\|_1 + 0.5\|w\|_2^2\).</summary><div class="inner">
+  <p>\(\frac2n\Phi^T(\Phi w - y) + 3\operatorname{sign}(w) + w\). Note that \(2\cdot0.5 = 1\).</p>
+</div></details>
+
+<details><summary>P5. You need a model that uses only a few of 500 features. Lasso or Ridge?</summary><div class="inner">
+  <p>Lasso, because it drives unimportant weights to exactly 0.</p>
+</div></details>
+
+<details><summary>P6. One feature, no intercept: \(\sum x^2 = 10\), \(\sum xy = 30\). Find OLS \(w\) and Ridge \(w\) with \(\lambda = 5\).</summary><div class="inner">
+  <p>OLS: \(30/10 = 3\). Ridge: \(30/(10 + 5) = 2\).</p>
+</div></details>
+
+<details><summary>P7. A classmate standardizes the whole data set, then splits it. What's wrong?</summary><div class="inner">
+  <p>Leakage. The validation and test data influenced the mean and sd. Split first, then scale everything with the training statistics.</p>
+</div></details>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>

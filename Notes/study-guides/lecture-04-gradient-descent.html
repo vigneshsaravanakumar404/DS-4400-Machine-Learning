@@ -1,0 +1,285 @@
+<title>Gradient Descent, Condensed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; worked examples sit on "whiteboard" panels with marker-colored steps. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1a2230;
+  --muted: #5a6577;
+  --rule: #d9dee6;
+  --marker: #1d5bb8;
+  --red: #b8322a;
+  --tint: #eaf0fa;
+  --code-bg: #eef1f5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+    --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+  --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; }
+header { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; margin-top: 56px; margin-bottom: 12px; }
+h3 { font-size: 19px; font-weight: 500; margin-top: 28px; margin-bottom: 6px; }
+h2 .num { color: var(--marker); font-family: var(--mono); font-size: 16px; font-weight: 600; margin-right: 10px; vertical-align: 3px; }
+p { margin: 10px 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 18px; }
+a { color: var(--marker); }
+nav ol { columns: 2; column-gap: 32px; padding-left: 20px; margin: 16px 0 0; font-size: 15px; }
+@media (max-width: 560px) { nav ol { columns: 1; } }
+nav li { break-inside: avoid; padding: 2px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+mjx-container[display="true"] { margin: 10px 0 !important; }
+.board { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+.board .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marker); margin-bottom: 4px; }
+.board h3 { margin-top: 0; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.steps > li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--marker); border: 1.5px solid var(--marker); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; margin-top: 3px; }
+.steps > li > div { min-width: 0; }
+.result { color: var(--red); }
+.key { background: var(--tint); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.key strong { font-family: var(--display); font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+details { border: 1px solid var(--rule); border-radius: 8px; margin: 12px 0; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; font-family: var(--display); font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; border-radius: 6px; }
+details .inner { padding: 0 16px 14px; border-top: 1px dashed var(--rule); }
+.hint { color: var(--muted); font-size: 15px; font-style: italic; }
+code { font-family: var(--mono); font-size: .88em; }
+.small { font-size: 14px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">DS 4400 · Lecture 4 · Gerber</div>
+  <h1>Gradient Descent, Condensed</h1>
+  <p class="lede">The 41 slides reduced to what the exam can ask, with the board work written out. Python and plotting slides are left out. Practice solutions are folded away.</p>
+  <nav>
+    <ol>
+      <li><a href="#minimize">Minimizing a function</a></li>
+      <li><a href="#idea">The gradient descent update</a></li>
+      <li><a href="#stepsize">Step size</a></li>
+      <li><a href="#multi">Gradient descent in 2D</a></li>
+      <li><a href="#objectives">Gradients of the two regression objectives</a></li>
+      <li><a href="#featuremap">Regression with feature maps</a></li>
+      <li><a href="#regstep">One regression step by hand</a></li>
+      <li><a href="#batch">Batch, stochastic, mini-batch</a></li>
+      <li><a href="#cheat">Cheat sheet</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ol>
+  </nav>
+</header>
+
+<h2 id="minimize"><span class="num">1</span>Minimizing a function</h2>
+<p>Most of machine learning is one question: which input gives the smallest (or largest) output? Written \(\min_x f(x)\) or \(\max_x f(x)\).</p>
+<p>For simple convex functions you can set the derivative to zero. For \(f(x) = x^2 - 4x + 4\): \(f'(x) = 2x - 4 = 0\), so \(x = 2\).</p>
+<p>For functions like the logistic objective \(\frac{1}{1+e^{-w^Tx}}\), solving \(f' = 0\) by hand isn't practical. Gradient descent finds the minimum without solving that equation.</p>
+
+<h2 id="idea"><span class="num">2</span>The gradient descent update</h2>
+<p>Picture standing on a curve in the fog. You can't see the bottom, only the slope under your feet. So you step downhill, check the slope again, and repeat until every direction goes up.</p>
+<p>The derivative's sign tells you which way is downhill:</p>
+<ul>
+  <li>If \(f'(x) \gt 0\), the function rises to the right, so step left (decrease \(x\)).</li>
+  <li>If \(f'(x) \lt 0\), the function rises to the left, so step right (increase \(x\)).</li>
+</ul>
+<p>In both cases, move opposite the sign of the derivative. Scale the step by a small learning rate \(\eta\):</p>
+<div class="math">$$\class{result}{x_{t+1} = x_t - \eta\, f'(x_t)}$$</div>
+
+<div class="board">
+  <div class="tag">Board example · 1D</div>
+  <h3>\(f(x) = x^2\), start at \(x_0 = 2\)</h3>
+  <ol class="steps">
+    <li><div>The derivative is \(f'(x) = 2x\).</div></li>
+    <li><div>With \(\eta = 1\): \(x_1 = 2 - 1\cdot(2\cdot2) = -2\). Then \(x_2 = -2 - 1\cdot(-4) = 2\). It bounces between \(2\) and \(-2\) forever. The direction was right, but the step was too big.</div></li>
+    <li><div>With \(\eta = 0.2\), each step is \(x_{t+1} = x_t - 0.2(2x_t) = 0.6\,x_t\):
+      <div class="table-wrap"><table>
+        <thead><tr><th>t</th><th>\(x_t\)</th><th>\(f'(x_t)\)</th><th>\(x_{t+1}\)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>2</td><td>4</td><td>1.2</td></tr>
+          <tr><td>1</td><td>1.2</td><td>2.4</td><td>0.72</td></tr>
+          <tr><td>2</td><td>0.72</td><td>1.44</td><td>0.432</td></tr>
+          <tr><td>3</td><td>0.432</td><td>0.864</td><td>0.2592</td></tr>
+        </tbody>
+      </table></div>
+      It closes in on the true minimum at \(x = 0\).</div></li>
+  </ol>
+</div>
+
+<h2 id="stepsize"><span class="num">3</span>Step size \(\eta\)</h2>
+<p>The learning rate has a very large effect on the result.</p>
+<ul>
+  <li><strong>Too small:</strong> it converges, but slowly.</li>
+  <li><strong>Too large:</strong> it overshoots, bounces, or blows up.</li>
+</ul>
+<p>For \(f(x) = x^2\), the update is \(x_{t+1} = (1 - 2\eta)\,x_t\). It shrinks toward 0 only when \(|1-2\eta| \lt 1\), meaning \(0 \lt \eta \lt 1\). At \(\eta = 1\) it bounces forever, and above 1 it diverges. In practice you try a few values until one works.</p>
+
+<h2 id="multi"><span class="num">4</span>Gradient descent in 2D</h2>
+<p>Same rule, with the gradient vector in place of the derivative. Every coordinate updates at the same time using the old values:</p>
+<div class="math">$$w_{t+1} = w_t - \eta\,\nabla f(w_t)$$</div>
+
+<div class="board">
+  <div class="tag">Board example · slide 14</div>
+  <h3>\(f(\alpha,\beta) = 5\alpha^2 + 6\alpha\beta - 16\alpha + 3\beta^2 - 12\beta + 14\)</h3>
+  <p>Given \(\frac{\partial f}{\partial\alpha} = 10\alpha + 6\beta - 16\), \(\frac{\partial f}{\partial\beta} = 6\beta + 6\alpha - 12\), \(\eta = 0.1\), start at \((\alpha_0, \beta_0) = (1, 2)\).</p>
+  <ol class="steps">
+    <li><div>Evaluate the gradient at the current point:
+      <div class="math">$$\frac{\partial f}{\partial\alpha} = 10(1) + 6(2) - 16 = 6,\qquad \frac{\partial f}{\partial\beta} = 6(2) + 6(1) - 12 = 6$$</div></div></li>
+    <li><div>Update both at once:
+      <div class="math">$$\begin{bmatrix}\alpha_1\\\beta_1\end{bmatrix} = \begin{bmatrix}1\\2\end{bmatrix} - 0.1\begin{bmatrix}6\\6\end{bmatrix} = \class{result}{\begin{bmatrix}0.4\\1.4\end{bmatrix}}$$</div></div></li>
+    <li><div>One more step from \((0.4, 1.4)\): gradient \(= (4 + 8.4 - 16,\; 8.4 + 2.4 - 12) = (-3.6, -1.2)\), so \((\alpha_2, \beta_2) = (0.4 + 0.36,\; 1.4 + 0.12) = (0.76, 1.52)\).</div></li>
+    <li><div>Sanity check: setting both partials to zero gives \(10\alpha + 6\beta = 16\) and \(6\alpha + 6\beta = 12\). Subtract to get \(\alpha = 1\), then \(\beta = 1\). The iterates are heading toward \((1, 1)\).</div></li>
+  </ol>
+  <p class="small">The lecture's notebook writes this gradient as a matrix: \(\begin{bmatrix}10&6\\6&6\end{bmatrix}\begin{bmatrix}\alpha\\\beta\end{bmatrix} - \begin{bmatrix}16\\12\end{bmatrix} = Aw - c\).</p>
+</div>
+
+<h2 id="objectives"><span class="num">5</span>Gradients of the two regression objectives</h2>
+<p>The in-class exercise used two versions of the squared-error objective. Both gradients come straight from the Lecture 3 cheat sheet.</p>
+
+<h3>Sum form: \(\frac12\sum_{i=1}^n (w^Tx_i - y_i)^2\)</h3>
+<p>Chain rule on each term, and the \(\frac12\) cancels the 2:</p>
+<div class="math">$$\nabla_w = \sum_{i=1}^n (w^Tx_i - y_i)\,x_i$$</div>
+
+<h3>Matrix form: \((Xw - y)^2\), meaning \((Xw-y)^T(Xw-y)\)</h3>
+<p>Expand it, using \((Xw - y)^T = w^TX^T - y^T\):</p>
+<div class="math">$$(w^TX^T - y^T)(Xw - y) = w^TX^TXw - y^TXw - w^TX^Ty + y^Ty$$</div>
+<p>The two middle terms are the same scalar (each is the transpose of the other), so with \(z = X^Ty\) this is \(w^T(X^TX)w - 2z^Tw + y^Ty\). Apply the rules: \(X^TX\) is symmetric, so the quadratic term gives \(2X^TXw\). The linear term gives \(-2z\). The constant gives 0.</p>
+<div class="math">$$\class{result}{\nabla_w = 2X^TXw - 2X^Ty = 2X^T(Xw - y)}$$</div>
+<div class="key"><strong>They're the same thing.</strong> \(\sum_i (w^Tx_i - y_i)x_i\) and \(X^T(Xw-y)\) are equal. The matrix form just does the sum with one multiplication. The front constant (\(\frac2n\), \(1\), or \(2\)) only rescales the step, so it can be absorbed into \(\eta\).</div>
+
+<div class="board">
+  <div class="tag">Worked example · same type as the in-class exercise, different numbers</div>
+  <h3>One step on each objective</h3>
+  <p>Data \(x_1 = (1, 1)\), \(x_2 = (2, 1)\), so \(X = \begin{bmatrix}1&1\\2&1\end{bmatrix}\). Labels \(y = (1, 3)\). Start at \(w_0 = (0, 0)\) with \(\eta = 0.1\).</p>
+  <ol class="steps">
+    <li><div>Residuals: \(Xw_0 - y = (0 - 1,\; 0 - 3) = (-1, -3)\).</div></li>
+    <li><div>Sum form: \(\sum_i r_i x_i = -1\cdot(1,1) + (-3)\cdot(2,1) = (-7, -4)\). So \(w_1 = (0,0) - 0.1(-7,-4) = \class{result}{(0.7,\ 0.4)}\).</div></li>
+    <li><div>Matrix form: \(2X^T(Xw_0 - y) = 2\cdot(-7, -4) = (-14, -8)\). So \(w_1 = \class{result}{(1.4,\ 0.8)}\). Same direction, twice the step, because of the constant.</div></li>
+  </ol>
+</div>
+
+<h2 id="featuremap"><span class="num">6</span>Regression with feature maps</h2>
+<p>Regression is <strong>supervised learning</strong>: you have inputs \(x_i\) with known labels \(y_i\), and you want an \(f\) that predicts \(y\) from \(x\). We pick \(f\) by minimizing the MSE, \(\frac1n\sum(f(x_i) - y_i)^2\).</p>
+<p>There are infinitely many possible functions, so we assume \(f\) is a weighted sum of chosen <strong>basis functions</strong>:</p>
+<div class="math">$$f(x) = w_1\phi_1(x) + w_2\phi_2(x) + \dots + w_m\phi_m(x) = w^T\phi(x)$$</div>
+<ul>
+  <li>\(\phi(x)\) is the <strong>feature map</strong>. It turns \(x \in \mathbb{R}^d\) into \(m\) features.</li>
+  <li>\(w\) holds the <strong>weights</strong>: how much of each basis function goes into \(f\).</li>
+</ul>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>Feature map \(\phi(x)\)</th><th>\(f(x)\)</th></tr></thead>
+  <tbody>
+    <tr><td>Linear regression</td><td>\([x,\ 1]\)</td><td>\(w_1x + w_2\)</td></tr>
+    <tr><td>Quadratic (polynomial) regression</td><td>\([x^2,\ x,\ 1]\)</td><td>\(w_1x^2 + w_2x + w_3\)</td></tr>
+  </tbody>
+</table></div>
+<p>The \(1\) is the intercept (bias) term. Choose the map by looking at a plot of the data: a line, a parabola, and so on.</p>
+<p>Stack \(\phi(x_i)^T\) as rows to get \(\Phi\). For linear regression with \(x = 1, 2, 3\):</p>
+<div class="math">$$\Phi = \begin{bmatrix}\phi(x_1)^T\\\phi(x_2)^T\\\phi(x_3)^T\end{bmatrix} = \begin{bmatrix}1&1\\2&1\\3&1\end{bmatrix}$$</div>
+<p>The objective and gradient are the Lecture 3 results with \(\phi(x_i)\) in place of \(x_i\):</p>
+<div class="math">$$\mathcal{L}(w) = \frac1n\sum_{i=1}^n (w^T\phi(x_i) - y_i)^2,\qquad \nabla\mathcal{L} = \frac2n\sum_{i=1}^n (w^T\phi(x_i) - y_i)\,\phi(x_i) = \frac2n\Phi^T(\Phi w - y)$$</div>
+<h3>The full procedure (slide 30)</h3>
+<ol class="steps">
+  <li><div>Pick the basis functions.</div></li>
+  <li><div>Compute \(\phi(x_i)\) for every sample to build \(\Phi\).</div></li>
+  <li><div>Write the gradient \(\frac2n\Phi^T(\Phi w - y)\).</div></li>
+  <li><div>Run \(w_{t+1} = w_t - \eta\nabla\mathcal{L}(w_t)\) until it converges.</div></li>
+  <li><div>The answer is \(f(x) = w^T\phi(x)\). Report the model's error by plugging the final \(w\) into the MSE.</div></li>
+</ol>
+
+<h2 id="regstep"><span class="num">7</span>One regression step by hand</h2>
+<div class="board">
+  <div class="tag">Worked example</div>
+  <h3>Linear regression on \(x = (1, 2, 3)\), \(y = (2, 4, 6)\)</h3>
+  <p>\(\Phi\) is the matrix above. Start at \(w_0 = (0, 0)\) with \(\eta = 0.1\) and \(n = 3\).</p>
+  <ol class="steps">
+    <li><div>Predictions minus labels: \(\Phi w_0 - y = (0,0,0) - (2,4,6) = (-2, -4, -6)\).</div></li>
+    <li><div>Multiply by \(\Phi^T\). Row 1 of \(\Phi^T\) is the x column and row 2 is the column of ones:
+      <div class="math">$$\Phi^T(\Phi w_0 - y) = \begin{bmatrix}1(-2) + 2(-4) + 3(-6)\\ -2 - 4 - 6\end{bmatrix} = \begin{bmatrix}-28\\-12\end{bmatrix}$$</div></div></li>
+    <li><div>Scale by \(\frac2n = \frac23\): \(\nabla\mathcal{L} = (-18.667,\ -8)\).</div></li>
+    <li><div>Step: \(w_1 = (0,0) - 0.1(-18.667, -8) = \class{result}{(1.867,\ 0.8)}\). The true line is \(y = 2x + 0\), and the slope is already moving toward 2.</div></li>
+  </ol>
+</div>
+
+<h2 id="batch"><span class="num">8</span>Batch, stochastic, and mini-batch</h2>
+<p>The only difference between them is <strong>how much data each update uses</strong>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Method</th><th>Data per update</th><th>Updates per epoch</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Batch GD</td><td>All \(n\) samples</td><td>1</td><td>The one we code in this class</td></tr>
+    <tr><td>Stochastic GD</td><td>1 random sample</td><td>\(n\)</td><td>Cheap per step but noisy; standard for neural nets</td></tr>
+    <tr><td>Mini-batch SGD</td><td>A batch \(B\)</td><td>\(n / |B|\)</td><td>The usual compromise</td></tr>
+  </tbody>
+</table></div>
+<p>An <strong>epoch</strong> is one full pass through the data. Gradient descent stops after a fixed number of epochs or when the MSE changes by less than some \(\varepsilon\). Other optimizers named in the slides (line search, Newton-Raphson) are extra information only.</p>
+
+<h2 id="cheat"><span class="num">9</span>Cheat sheet</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Item</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>Update rule</td><td>\(w_{t+1} = w_t - \eta\nabla f(w_t)\)</td></tr>
+    <tr><td>Model</td><td>\(f(x) = w^T\phi(x)\)</td></tr>
+    <tr><td>MSE</td><td>\(\frac1n\sum(w^T\phi(x_i) - y_i)^2\)</td></tr>
+    <tr><td>MSE gradient</td><td>\(\frac2n\Phi^T(\Phi w - y)\)</td></tr>
+    <tr><td>\(\frac12\sum(w^Tx_i - y_i)^2\) gradient</td><td>\(\sum(w^Tx_i - y_i)x_i = X^T(Xw-y)\)</td></tr>
+    <tr><td>\((Xw-y)^T(Xw-y)\) gradient</td><td>\(2X^T(Xw-y)\)</td></tr>
+    <tr><td>Linear map</td><td>\([x,\ 1]\)</td></tr>
+    <tr><td>Quadratic map</td><td>\([x^2,\ x,\ 1]\)</td></tr>
+    <tr><td>Updates per epoch</td><td>Batch 1, SGD \(n\), mini-batch \(n/|B|\)</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="practice"><span class="num">10</span>Practice</h2>
+<p>Work each one on paper, then open the solution.</p>
+
+<details><summary>P1. \(f(x) = (x-3)^2\), \(x_0 = 0\), \(\eta = 0.25\). Find \(x_1\) and \(x_2\).</summary><div class="inner">
+  <p>\(f'(x) = 2(x - 3)\). \(x_1 = 0 - 0.25(-6) = 1.5\). \(x_2 = 1.5 - 0.25(-3) = 2.25\). It's heading toward 3.</p>
+</div></details>
+
+<details><summary>P2. In P1, which \(\eta\) jumps to the minimum in one step?</summary><div class="inner">
+  <p class="hint">Hint: write \(x_1\) in terms of \(\eta\) and set it equal to 3.</p>
+  <p>\(x_1 = 0 - \eta(-6) = 6\eta = 3\), so \(\eta = 0.5\). For any quadratic \(a(x-c)^2\), \(\eta = \frac{1}{2a}\) lands exactly on the minimum.</p>
+</div></details>
+
+<details><summary>P3. \(f(a,b) = a^2 + 2b^2 - 2a\), start \((0, 1)\), \(\eta = 0.1\). One step.</summary><div class="inner">
+  <p>\(\nabla f = (2a - 2,\ 4b) = (-2,\ 4)\). New point \(= (0 + 0.2,\ 1 - 0.4) = (0.2,\ 0.6)\).</p>
+</div></details>
+
+<details><summary>P4. Build \(\Phi\) for quadratic regression with \(x = (-1, 0, 2)\).</summary><div class="inner">
+  <p>Rows \([x^2, x, 1]\): \(\Phi = \begin{bmatrix}1&-1&1\\0&0&1\\4&2&1\end{bmatrix}\).</p>
+</div></details>
+
+<details><summary>P5. \(n = 1000\) with mini-batches of 50. How many updates per epoch? What about batch GD and SGD?</summary><div class="inner">
+  <p>Mini-batch: \(1000 / 50 = 20\). Batch: 1. SGD: 1000.</p>
+</div></details>
+
+<details><summary>P6. Concept: gradient descent ended up oscillating and the MSE got larger each epoch. What do you change?</summary><div class="inner">
+  <p>Lower \(\eta\). Growing error with oscillation means the steps overshoot the minimum.</p>
+</div></details>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>

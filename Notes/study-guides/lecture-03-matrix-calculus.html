@@ -1,0 +1,359 @@
+<title>Matrix Calculus, Condensed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; worked examples sit on "whiteboard" panels with marker-colored steps. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1a2230;
+  --muted: #5a6577;
+  --rule: #d9dee6;
+  --marker: #1d5bb8;   /* blue whiteboard marker */
+  --red: #b8322a;      /* red marker, for results */
+  --tint: #eaf0fa;
+  --code-bg: #eef1f5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+    --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --fg: #e4e8ee; --muted: #9aa5b5; --rule: #2b3442;
+  --marker: #84b2ff; --red: #ff8f82; --tint: #1c2636; --code-bg: #1d242f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; }
+header { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; margin-top: 56px; margin-bottom: 12px; }
+h3 { font-size: 19px; font-weight: 500; margin-top: 28px; margin-bottom: 6px; }
+h2 .num { color: var(--marker); font-family: var(--mono); font-size: 16px; font-weight: 600; margin-right: 10px; vertical-align: 3px; }
+p { margin: 10px 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 18px; }
+a { color: var(--marker); }
+nav ol { columns: 2; column-gap: 32px; padding-left: 20px; margin: 16px 0 0; font-size: 15px; }
+@media (max-width: 560px) { nav ol { columns: 1; } }
+nav li { break-inside: avoid; padding: 2px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+mjx-container[display="true"] { margin: 10px 0 !important; }
+.board { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+.board .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marker); margin-bottom: 4px; }
+.board h3 { margin-top: 0; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.steps > li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--marker); border: 1.5px solid var(--marker); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; margin-top: 3px; }
+.steps > li > div { min-width: 0; }
+.result { color: var(--red); }
+.key { background: var(--tint); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.key strong { font-family: var(--display); font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+details { border: 1px solid var(--rule); border-radius: 8px; margin: 12px 0; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; font-family: var(--display); font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; border-radius: 6px; }
+details .inner { padding: 0 16px 14px; border-top: 1px dashed var(--rule); }
+.hint { color: var(--muted); font-size: 15px; font-style: italic; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; }
+code { font-family: var(--mono); font-size: .88em; }
+.small { font-size: 14px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">DS 4400 · Lecture 3 · Gerber</div>
+  <h1>Matrix Calculus, Condensed</h1>
+  <p class="lede">The 34 slides reduced to the ideas you need, plus the worked examples that were done on the whiteboard. Practice problems at the end have their solutions folded away, so try them first.</p>
+  <nav>
+    <ol>
+      <li><a href="#why">Why write things as vectors</a></li>
+      <li><a href="#gradient">The gradient</a></li>
+      <li><a href="#recipe">The 4-step recipe</a></li>
+      <li><a href="#linear">Linear and quadratic forms</a></li>
+      <li><a href="#chain">Chain rule: Gaussian and PCA</a></li>
+      <li><a href="#trace">The trace trick</a></li>
+      <li><a href="#mse">Regression objective (MSE)</a></li>
+      <li><a href="#activations">ReLU, sigmoid, norms</a></li>
+      <li><a href="#mle">Log-likelihoods</a></li>
+      <li><a href="#cheat">Cheat sheet</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#autograd">Checking with autograd</a></li>
+    </ol>
+  </nav>
+</header>
+
+<h2 id="why"><span class="num">1</span>Why write things as vectors</h2>
+<p>Vector notation compresses long equations. A function of 1000 variables collapses to one product:</p>
+<div class="math">$$f(x) = 2x_1 + 3x_2 + \dots + 9x_{1000} = \begin{bmatrix}2 & 3 & \cdots & 9\end{bmatrix}\begin{bmatrix}x_1\\ \vdots \\ x_{1000}\end{bmatrix} = a^T x$$</div>
+<p>A matrix packs several equations at once. Here \(f:\mathbb{R}^2 \to \mathbb{R}^3\):</p>
+<div class="math">$$f(x) = \begin{bmatrix}1&2\\0&1\\3&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix} = \begin{bmatrix}x_1+2x_2\\ x_2\\ 3x_1+2x_2\end{bmatrix} = Ax, \qquad f\!\left(\begin{bmatrix}1\\0\end{bmatrix}\right) = \begin{bmatrix}1\\0\\3\end{bmatrix}$$</div>
+<p>Every ML objective in this course is written this way, so you need to differentiate expressions like \(x^TAx\) without expanding them by hand every time.</p>
+
+<h2 id="gradient"><span class="num">2</span>The gradient is a stack of partial derivatives</h2>
+<p>For \(f:\mathbb{R}^d \to \mathbb{R}\) (vector in, one number out), the derivative is the vector of partials:</p>
+<div class="math">$$\frac{df}{dx} = \nabla f(x) = \begin{bmatrix}\partial f/\partial x_1 \\ \vdots \\ \partial f/\partial x_d\end{bmatrix} \in \mathbb{R}^d$$</div>
+<p>Each entry answers one question: if I nudge \(x_i\) up by a little, holding every other input fixed, how fast does \(f\) change? When you take \(\partial f/\partial x_1\), every other variable is a constant.</p>
+<div class="key"><strong>Shape rule.</strong> The gradient always has the same shape as the variable you differentiate with respect to. If \(w \in \mathbb{R}^d\), then \(\nabla_w f \in \mathbb{R}^d\). Use this to catch mistakes: if your answer is a scalar or a \(d\times d\) matrix, something went wrong.</div>
+
+<div class="board">
+  <div class="tag">Board example · warm-up</div>
+  <h3>Gradient of a plain multivariable function at a point</h3>
+  <p>This is the same type of problem as the in-class exercise, with different numbers. Let \(f(x) = x_1^3 + 2\ln x_2 - e^{2x_3}\) and evaluate at \(x^* = (2, 1, 0)\).</p>
+  <ol class="steps">
+    <li><div>One partial per variable, treating the others as constants:
+      <div class="math">$$\frac{\partial f}{\partial x_1} = 3x_1^2,\quad \frac{\partial f}{\partial x_2} = \frac{2}{x_2},\quad \frac{\partial f}{\partial x_3} = -2e^{2x_3}$$</div></div></li>
+    <li><div>Plug in \(x^*\):
+      <div class="math">$$\nabla f(x^*) = \begin{bmatrix}3(2)^2\\ 2/1 \\ -2e^{0}\end{bmatrix} = \class{result}{\begin{bmatrix}12\\2\\-2\end{bmatrix}}$$</div></div></li>
+    <li><div>Read it: at this point, increasing \(x_1\) raises \(f\) fastest, and increasing \(x_3\) lowers it.</div></li>
+  </ol>
+</div>
+
+<h2 id="recipe"><span class="num">3</span>The 4-step recipe for any vector or matrix derivative</h2>
+<ol class="steps">
+  <li><div><strong>Multiply everything out</strong> using a small case (\(d = 2\) is enough).</div></li>
+  <li><div><strong>Take the partial</strong> with respect to each variable, one at a time.</div></li>
+  <li><div><strong>Spot the pattern</strong> and rewrite the stacked partials back in vector or matrix form.</div></li>
+  <li><div><strong>Remember the result</strong> so next time you skip steps 1 to 3.</div></li>
+</ol>
+<p>Every example below follows these steps.</p>
+
+<h2 id="linear"><span class="num">4</span>Linear and quadratic forms</h2>
+
+<div class="board">
+  <div class="tag">Board example · linear</div>
+  <h3>\(f(x) = y^Tx\) with \(y = (2, 1)\)</h3>
+  <ol class="steps">
+    <li><div>Multiply out: \(y^Tx = 2x_1 + x_2\).</div></li>
+    <li><div>Partials: \(\partial f/\partial x_1 = 2\), \(\partial f/\partial x_2 = 1\).</div></li>
+    <li><div>Pattern: the stacked partials are exactly \(y\).
+      <div class="math">$$\class{result}{\frac{d}{dx}\, y^Tx = y}$$</div></div></li>
+  </ol>
+  <p class="small">This is the vector version of \(\frac{d}{dx}(ax) = a\). Since \(y^Tx = x^Ty\), the same holds for \(x^Ty\).</p>
+</div>
+
+<div class="board">
+  <div class="tag">Board example · quadratic</div>
+  <h3>\(f(x) = x^TAx\) with \(A = \begin{bmatrix}1&1\\0&2\end{bmatrix}\)</h3>
+  <ol class="steps">
+    <li><div>Multiply out. First \(Ax\), then dot with \(x\):
+      <div class="math">$$Ax = \begin{bmatrix}x_1 + x_2\\ 2x_2\end{bmatrix},\qquad x^TAx = x_1(x_1+x_2) + x_2(2x_2) = x_1^2 + x_1x_2 + 2x_2^2$$</div></div></li>
+    <li><div>Partials:
+      <div class="math">$$\frac{\partial f}{\partial x_1} = 2x_1 + x_2,\qquad \frac{\partial f}{\partial x_2} = x_1 + 4x_2$$</div></div></li>
+    <li><div>Pattern. Write the result as a matrix times \(x\):
+      <div class="math">$$\begin{bmatrix}2x_1 + x_2\\ x_1 + 4x_2\end{bmatrix} = \begin{bmatrix}2&1\\1&4\end{bmatrix}x$$</div>
+      That matrix is \(A + A^T = \begin{bmatrix}1&1\\0&2\end{bmatrix} + \begin{bmatrix}1&0\\1&2\end{bmatrix}\). It is not \(2A\), because this \(A\) is not symmetric.</div></li>
+    <li><div>Check with a general \(2\times2\) matrix. \(x^TAx = a_{11}x_1^2 + (a_{12}+a_{21})x_1x_2 + a_{22}x_2^2\), so
+      <div class="math">$$\nabla f = \begin{bmatrix}2a_{11}x_1 + (a_{12}+a_{21})x_2\\ (a_{12}+a_{21})x_1 + 2a_{22}x_2\end{bmatrix} = (A + A^T)\,x$$</div></div></li>
+  </ol>
+  <div class="math">$$\class{result}{\frac{d}{dx}\, x^TAx = (A + A^T)x \quad\xrightarrow{\;A \text{ symmetric}\;}\quad 2Ax}$$</div>
+  <p class="small">This is the power rule \(\frac{d}{dx}(ax^2) = 2ax\) in vector form. Special case: \(A = I\) gives \(\frac{d}{dx}x^Tx = 2x\).</p>
+</div>
+
+<h3>One more that comes up: \(y^TAx\)</h3>
+<p>Write it as a sum: \(y^TAx = \sum_i\sum_j y_i a_{ij} x_j\). The partial with respect to \(x_j\) keeps only terms containing \(x_j\): \(\sum_i y_i a_{ij}\), which is the \(j\)-th entry of \(A^Ty\). So \(\frac{d}{dx}\,y^TAx = A^Ty\). Equivalently, \(y^TAx = (A^Ty)^Tx\), which is a linear form in \(x\).</p>
+
+<h2 id="chain"><span class="num">5</span>Chain rule: the Gaussian and PCA</h2>
+<p>When an outer scalar function wraps an inner vector expression, \(f(x) = h(g(x))\) with \(g:\mathbb{R}^d\to\mathbb{R}\), the chain rule works the same way as in 1D:</p>
+<div class="math">$$\nabla f(x) = \underbrace{h'(g(x))}_{\text{a number}}\;\underbrace{\nabla g(x)}_{\text{a vector}}$$</div>
+
+<div class="board">
+  <div class="tag">Board example · multivariate Gaussian</div>
+  <h3>\(f(x) = e^{-x^TAx}\)</h3>
+  <ol class="steps">
+    <li><div>Inner: \(g(x) = -x^TAx\), so \(\nabla g = -(A + A^T)x\) from section 4.</div></li>
+    <li><div>Outer: \(h(u) = e^u\), so \(h'(g) = e^{-x^TAx}\).</div></li>
+    <li><div>Multiply:
+      <div class="math">$$\class{result}{\nabla f(x) = -e^{-x^TAx}\,(A+A^T)\,x}$$</div>
+      If \(A\) is symmetric (covariance-type matrices are), this is \(-2e^{-x^TAx}Ax\).</div></li>
+  </ol>
+</div>
+
+<div class="board">
+  <div class="tag">Board example · PCA objective</div>
+  <h3>\(f(x) = x^TAx - \lambda(x^TIx - 1)\)</h3>
+  <ol class="steps">
+    <li><div>Split into pieces. \(x^TIx = x^Tx\), and \(\lambda\) and \(1\) are constants.</div></li>
+    <li><div>Differentiate each piece with known rules:
+      <div class="math">$$\nabla f = (A+A^T)x - \lambda \cdot 2x$$</div></div></li>
+    <li><div>For symmetric \(A\): \(\class{result}{\nabla f = 2Ax - 2\lambda x}\).</div></li>
+  </ol>
+  <p class="small">Why this matters: set the gradient to zero and you get \(Ax = \lambda x\). The optimum is an eigenvector of \(A\). That is where PCA comes from, and you will see it again later in the course.</p>
+</div>
+
+<h2 id="trace"><span class="num">6</span>The trace trick</h2>
+<p>\(\operatorname{Tr}(A)\) sums the diagonal of a square matrix. Two facts are all the slides use:</p>
+<ol class="steps">
+  <li><div><strong>The trace of a \(1\times1\) matrix is the number itself.</strong> \(x^TAx\) is a scalar, so \(\operatorname{Tr}(x^TAx) = x^TAx\) and their derivatives are identical.</div></li>
+  <li><div><strong>Trace is invariant under cyclic rotation:</strong> \(\operatorname{Tr}(x^TAx) = \operatorname{Tr}(Axx^T) = \operatorname{Tr}(xx^TA)\). These all have the same derivative too.</div></li>
+</ol>
+<p>So for \(f(x) = e^{-\operatorname{Tr}(x^TAx)}\), drop the trace and reuse the Gaussian result from section 5.</p>
+
+<h2 id="mse"><span class="num">7</span>The regression objective (mean squared error)</h2>
+<p>Given \(n\) samples \(x_i \in \mathbb{R}^d\) with labels \(y_i\), stacked into \(X\in\mathbb{R}^{n\times d}\) (row \(i\) is \(x_i^T\)) and \(y\in\mathbb{R}^n\):</p>
+<div class="math">$$f(w) = \frac{1}{n}\sum_{i=1}^n (w^Tx_i - y_i)^2$$</div>
+
+<div class="board">
+  <div class="tag">Board example · one sample, \(d = 2\)</div>
+  <h3>Multiply out the smallest case</h3>
+  <ol class="steps">
+    <li><div>With \(n = 1\): \(f(w) = (w_1x_1 + w_2x_2 - y)^2\). Call the inside \(r\), the residual.</div></li>
+    <li><div>Chain rule on each partial. The inside's derivative with respect to \(w_1\) is \(x_1\):
+      <div class="math">$$\frac{\partial f}{\partial w_1} = 2r\,x_1,\qquad \frac{\partial f}{\partial w_2} = 2r\,x_2$$</div></div></li>
+    <li><div>Pattern: \(\nabla f = 2(w^Tx - y)\,x\). This is the scalar residual times the input vector.</div></li>
+  </ol>
+</div>
+
+<div class="board">
+  <div class="tag">Board example · general \(n\)</div>
+  <h3>Sum the per-sample gradients</h3>
+  <ol class="steps">
+    <li><div>The derivative of a sum is the sum of derivatives, so apply the one-sample result to each term:
+      <div class="math">$$\nabla_w f = \frac{2}{n}\sum_{i=1}^n (w^Tx_i - y_i)\,x_i$$</div></div></li>
+    <li><div>Matrix form. Stack the residuals into \(r = Xw - y \in \mathbb{R}^n\). A sum of the rows of \(X\), each weighted by \(r_i\), is \(X^Tr\):
+      <div class="math">$$\class{result}{\nabla_w f = \frac{2}{n}X^T(Xw - y)}$$</div>
+      Shape check: \(X^T\) is \(d\times n\) and \(Xw-y\) is \(n\times1\), so the result is \(d\times1\), the same shape as \(w\).</div></li>
+    <li><div>Numeric sanity check with \(X = \begin{bmatrix}1&2\\3&1\end{bmatrix}\), \(y = \begin{bmatrix}1\\2\end{bmatrix}\), \(w = \begin{bmatrix}0\\1\end{bmatrix}\):
+      <div class="math">$$Xw - y = \begin{bmatrix}2\\1\end{bmatrix} - \begin{bmatrix}1\\2\end{bmatrix} = \begin{bmatrix}1\\-1\end{bmatrix},\quad X^T\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}1-3\\2-1\end{bmatrix} = \begin{bmatrix}-2\\1\end{bmatrix},\quad \tfrac{2}{2}\cdot\begin{bmatrix}-2\\1\end{bmatrix} = \begin{bmatrix}-2\\1\end{bmatrix}$$</div></div></li>
+  </ol>
+</div>
+
+<h2 id="activations"><span class="num">8</span>ReLU, sigmoid, and the norms</h2>
+
+<h3>ReLU (neural network activation)</h3>
+<p>\(\text{ReLU}(z) = \max(0, z)\), so its derivative is \(1\) when \(z > 0\) and \(0\) otherwise. With \(g = w^Tx\) and \(\nabla_w g = x\), the chain rule gives</p>
+<div class="math">$$\frac{d}{dw}\text{ReLU}(w^Tx) = \mathbf{1}[w^Tx \gt 0]\; x$$</div>
+<p>In words: if the neuron is active, the gradient is \(x\); if it is off, the gradient is zero.</p>
+
+<h3>Sigmoid (binary classifier activation)</h3>
+<p>\(\sigma(z) = \frac{1}{1+e^{-z}}\) squashes any real number into \((0,1)\). Write it as \((1+e^{-z})^{-1}\) and apply the chain rule twice:</p>
+<div class="math">$$\sigma'(z) = -(1+e^{-z})^{-2}\cdot(-e^{-z}) = \frac{1}{1+e^{-z}}\cdot\frac{e^{-z}}{1+e^{-z}}$$</div>
+<p>The second factor is \(\frac{(1+e^{-z}) - 1}{1+e^{-z}} = 1 - \sigma(z)\), so</p>
+<div class="math">$$\class{result}{\sigma'(z) = \sigma(z)\,\big(1 - \sigma(z)\big)}$$</div>
+<p>Combined with an inner \(w^Tx\): \(\frac{d}{dw}\sigma(w^Tx) = \sigma(w^Tx)(1-\sigma(w^Tx))\,x\).</p>
+
+<h3>L1 norm (regularizer)</h3>
+<p>\(\|x\|_1 = |x_1| + |x_2| + \dots\). Each \(|x_i|\) has slope \(+1\) if \(x_i\gt0\) and \(-1\) if \(x_i\lt0\), so \(\nabla\|x\|_1 = \operatorname{sign}(x)\). For example, \(\operatorname{sign}\big((2,-3)\big) = (1,-1)\). At \(x_i = 0\) it is not differentiable. In practice we use \(0\) there (a subgradient).</p>
+
+<h3>L2 norm (regularizer)</h3>
+<p>\(\|x\|_2 = (x_1^2 + x_2^2)^{1/2}\). Chain rule:</p>
+<div class="math">$$\nabla\|x\|_2 = \tfrac{1}{2}(x_1^2+x_2^2)^{-1/2}\begin{bmatrix}2x_1\\2x_2\end{bmatrix} = \frac{x}{\|x\|_2}$$</div>
+<p>This is a unit vector pointing away from the origin. Compare with the squared norm, \(\nabla\|x\|_2^2 = \nabla x^Tx = 2x\), which is why ridge regression uses the square: it is smooth everywhere.</p>
+
+<h2 id="mle"><span class="num">9</span>Log-likelihoods: turn the product into a sum</h2>
+<p>Maximum likelihood objectives are logs of products. The trick is \(\log(ab) = \log a + \log b\), so the product becomes a sum and each term can be differentiated separately.</p>
+
+<div class="board">
+  <div class="tag">Board example · Gaussian MLE</div>
+  <h3>\(f(\mu) = \log\prod_{i=1}^n \frac{1}{\sigma\sqrt{2\pi}}e^{-(x_i-\mu)^2/2\sigma^2}\)</h3>
+  <ol class="steps">
+    <li><div>Log of a product becomes a sum, and \(\log e^{u} = u\):
+      <div class="math">$$f(\mu) = n\log\frac{1}{\sigma\sqrt{2\pi}} - \sum_{i=1}^n\frac{(x_i-\mu)^2}{2\sigma^2}$$</div></div></li>
+    <li><div>The first term has no \(\mu\), so its derivative is 0. For each term in the sum, the chain rule gives \(\frac{d}{d\mu}(x_i-\mu)^2 = -2(x_i-\mu)\):
+      <div class="math">$$\class{result}{f'(\mu) = \sum_{i=1}^n\frac{x_i-\mu}{\sigma^2}}$$</div></div></li>
+    <li><div>Set it to zero: \(\sum x_i = n\mu\), so \(\mu = \frac{1}{n}\sum x_i\). The MLE of the mean is the sample average.</div></li>
+  </ol>
+</div>
+
+<h2 id="cheat"><span class="num">10</span>Cheat sheet</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Function</th><th>Derivative</th><th>1D analogue</th></tr></thead>
+  <tbody>
+    <tr><td>\(y^Tx\) or \(x^Ty\)</td><td>\(y\)</td><td>\(ax \to a\)</td></tr>
+    <tr><td>\(y^TAx\)</td><td>\(A^Ty\)</td><td>\(ayx \to ay\)</td></tr>
+    <tr><td>\(x^Tx = \|x\|_2^2\)</td><td>\(2x\)</td><td>\(x^2 \to 2x\)</td></tr>
+    <tr><td>\(x^TAx\)</td><td>\((A+A^T)x\); \(2Ax\) if symmetric</td><td>\(ax^2 \to 2ax\)</td></tr>
+    <tr><td>\(h(g(x))\)</td><td>\(h'(g(x))\,\nabla g(x)\)</td><td>chain rule</td></tr>
+    <tr><td>\(\frac1n\sum(w^Tx_i-y_i)^2\)</td><td>\(\frac2n X^T(Xw-y)\)</td><td>\((ax-b)^2 \to 2a(ax-b)\)</td></tr>
+    <tr><td>\(\text{ReLU}(w^Tx)\)</td><td>\(\mathbf{1}[w^Tx\gt0]\,x\)</td><td>step function</td></tr>
+    <tr><td>\(\sigma(z)\)</td><td>\(\sigma(z)(1-\sigma(z))\)</td><td></td></tr>
+    <tr><td>\(\|x\|_1\)</td><td>\(\operatorname{sign}(x)\)</td><td>\(|x| \to \operatorname{sign}(x)\)</td></tr>
+    <tr><td>\(\|x\|_2\)</td><td>\(x/\|x\|_2\)</td><td>\(|x| \to \operatorname{sign}(x)\)</td></tr>
+    <tr><td>\(\operatorname{Tr}(x^TAx)\)</td><td>same as \(x^TAx\)</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="practice"><span class="num">11</span>Practice</h2>
+<p>Most of these come from the lecture's own lists (slides 13 to 15). Assume \(x, y, w \in \mathbb{R}^d\) and \(A \in \mathbb{R}^{d\times d}\). Work each one on paper, then open the solution.</p>
+
+<details><summary>P1. \(f(x) = y^Tx - w^Tx\)</summary><div class="inner">
+  <p class="hint">Hint: two linear forms.</p>
+  <p>Each term is linear, so \(\nabla f = y - w\). You can also see it as \((y-w)^Tx\).</p>
+</div></details>
+
+<details><summary>P2. \(f(x) = y^TAx - y^Tx\)</summary><div class="inner">
+  <p class="hint">Hint: use the \(y^TAx\) rule from section 4.</p>
+  <p>\(\nabla f = A^Ty - y = (A^T - I)\,y\).</p>
+</div></details>
+
+<details><summary>P3. \(f(x) = e^{y^TAx}\)</summary><div class="inner">
+  <p class="hint">Hint: outer \(e^u\), inner \(y^TAx\).</p>
+  <p>\(\nabla f = e^{y^TAx}\,A^Ty\).</p>
+</div></details>
+
+<details><summary>P4. \(f(x) = \text{ReLU}(w^Tx)\), differentiated with respect to \(x\)</summary><div class="inner">
+  <p class="hint">Hint: same as section 8, but now \(x\) is the variable.</p>
+  <p>\(\nabla_x f = \mathbf{1}[w^Tx\gt0]\,w\). The roles of \(x\) and \(w\) swap.</p>
+</div></details>
+
+<details><summary>P5. Logistic: \(f(w) = \dfrac{1}{1+e^{-w^Tx}}\)</summary><div class="inner">
+  <p class="hint">Hint: this is \(\sigma(w^Tx)\).</p>
+  <p>\(\nabla_w f = \sigma(w^Tx)\big(1-\sigma(w^Tx)\big)\,x\).</p>
+</div></details>
+
+<details><summary>P6. Exponential MLE: \(f(\lambda) = \log\prod_{i=1}^n \lambda e^{-\lambda x_i}\)</summary><div class="inner">
+  <p class="hint">Hint: turn the product into a sum first.</p>
+  <p>\(f(\lambda) = n\log\lambda - \lambda\sum x_i\), so \(f'(\lambda) = \frac{n}{\lambda} - \sum x_i\). Setting it to zero gives \(\lambda = 1/\bar{x}\), the reciprocal of the sample mean.</p>
+</div></details>
+
+<details><summary>P7. Bernoulli MLE: \(f(p) = \log\prod_{i=1}^n p^{a_i}(1-p)^{1-a_i}\), with \(a_i\in\{0,1\}\)</summary><div class="inner">
+  <p class="hint">Hint: \(\log p^{a} = a\log p\).</p>
+  <p>\(f(p) = \sum\big[a_i\log p + (1-a_i)\log(1-p)\big]\), so \(f'(p) = \frac{\sum a_i}{p} - \frac{\sum(1-a_i)}{1-p}\). Setting it to zero gives \(p = \frac{1}{n}\sum a_i\), the fraction of ones.</p>
+</div></details>
+
+<details><summary>P8. MSE plus a penalty: \(f(w) = \frac1n\sum_{i=1}^n (w^Tx_i - y_i)^2 + \lambda\, w^Tw\)</summary><div class="inner">
+  <p class="hint">Hint: sum rule. You already know both pieces. (This one previews Lecture 6.)</p>
+  <p>The MSE part gives \(\frac2n X^T(Xw-y)\), and \(\lambda w^Tw\) gives \(2\lambda w\). So \(\nabla f = \frac2n X^T(Xw-y) + 2\lambda w\).</p>
+</div></details>
+
+<h2 id="autograd"><span class="num">12</span>Checking your work with autograd</h2>
+<p>The <code>autograd</code> package computes gradients of NumPy code automatically, which makes it a good way to check a hand derivation. This verifies the section 4 result at \(x = (1, 2)\), where \((A+A^T)x = (4, 9)\):</p>
+<pre>import autograd.numpy as np   # use autograd's NumPy wrapper, not plain numpy
+from autograd import grad
+
+A = np.array([[1., 1.],
+              [0., 2.]])
+
+f = lambda x: x @ A @ x       # x^T A x
+x = np.array([1., 2.])
+
+print(grad(f)(x))             # [4. 9.]
+print((A + A.T) @ x)          # [4. 9.]  hand formula agrees</pre>
+<p>Things to watch:</p>
+<ul>
+  <li>Import <code>autograd.numpy</code>. Plain <code>numpy</code> functions are invisible to autograd.</li>
+  <li>Use floats (<code>1.</code>, not <code>1</code>). Integer arrays can break the gradient.</li>
+  <li>In-place assignment such as <code>a[0] = ...</code> or <code>+=</code> on arrays inside <code>f</code> is not supported. Build new arrays instead.</li>
+  <li>Some NumPy functions are not covered, and support changes between versions. Check the autograd docs when something fails.</li>
+</ul>
+<p class="small">The <code>norms_matcalc.ipynb</code> notebook on Canvas has the \(n = 1\) regression example in autograd form.</p>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
