@@ -25,6 +25,7 @@
 ```
 .
 ├── README.md   # Course information (this file)
+├── Exams/      # Exam note sheets and encrypted graded exams/corrections
 ├── Homeworks/  # Homework Files
 ├── Labs/       # Lab Assignments
 ├── Notes/      # Lecture Notes
