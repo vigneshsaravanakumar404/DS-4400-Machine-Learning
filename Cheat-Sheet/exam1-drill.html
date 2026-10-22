@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam 1 Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky section index on the left; each section is a row with the copy card (left) and two practice problems (right). */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --sunk: #eef2f7;
+  --fg: #172030;
+  --muted: #5b6678;
+  --rule: #d8dee7;
+  --given: #1d5bb8;
+  --result: #b8322a;
+  --accent: #1d5bb8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a; --surface: #171d27; --sunk: #1c2431; --fg: #e5e9ef; --muted: #9aa6b6; --rule: #2a3442;
+    --given: #84b2ff; --result: #ff8f82; --accent: #84b2ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a; --surface: #171d27; --sunk: #1c2431; --fg: #e5e9ef; --muted: #9aa6b6; --rule: #2a3442;
+  --given: #84b2ff; --result: #ff8f82; --accent: #84b2ff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+.gv { color: var(--given); }
+.rs { color: var(--result); }
+
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; max-width: 1920px; margin: 0 auto; padding-inline: 32px; padding-block: 36px 96px; }
+@media (max-width: 1100px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 16px; } }
+
+nav.index { position: sticky; top: 24px; align-self: start; display: grid; gap: 4px; }
+@media (max-width: 1100px) { nav.index { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+nav.index .brand { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.1; margin-bottom: 6px; }
+nav.index .brand small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+nav.index a { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; text-decoration: none; color: var(--fg); padding: 6px 8px; border-radius: 6px; font-family: var(--display); font-weight: 500; font-size: 15px; }
+nav.index a span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+nav.index a:hover { background: var(--sunk); }
+nav.index a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+nav.index .legend { margin-top: 14px; padding: 10px; border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+@media (max-width: 1100px) { nav.index .brand, nav.index .legend { grid-column: 1 / -1; } }
+
+main { display: grid; gap: 56px; min-width: 0; }
+.intro { max-width: 70ch; color: var(--muted); font-size: 18px; margin: 0; }
+
+section.row { display: grid; gap: 14px; min-width: 0; scroll-margin-top: 20px; }
+.row-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.row-head .n { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 14px; }
+.row-head h2 { font-family: var(--display); font-weight: 700; font-size: 28px; margin: 0; text-wrap: balance; }
+.row-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 1250px) { .row-body { grid-template-columns: minmax(0, 1fr); } }
+
+.copy { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 24px; min-width: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, color-mix(in srgb, var(--rule) 45%, transparent) 31px, color-mix(in srgb, var(--rule) 45%, transparent) 32px); }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.copy p { margin: 8px 0; }
+.copy ol, .copy ul { margin: 8px 0; padding-left: 22px; }
+.copy li { margin: 3px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+mjx-container[display="true"] { margin: 8px 0 !important; }
+.ex { border-top: 1px dashed var(--rule); margin-top: 12px; padding-top: 10px; }
+.ex .label { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.tw { overflow-x: auto; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.practice { display: grid; gap: 14px; min-width: 0; }
+.prob { background: var(--sunk); border-radius: 12px; padding: 16px 20px; min-width: 0; }
+.prob .label { color: var(--fg); font-weight: 600; }
+.prob p { margin: 6px 0; }
+.prob details { margin-top: 10px; }
+.prob summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 4px 14px; user-select: none; }
+.prob summary::-webkit-details-marker { display: none; }
+.prob summary:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.prob summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prob details[open] summary { background: var(--accent); color: var(--surface); }
+.prob details[open] summary .t::after { content: "Hide answer"; }
+.prob details:not([open]) summary .t::after { content: "Show answer"; }
+.ans { margin-top: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; }
+.ans p { margin: 6px 0; }
+@media (prefers-reduced-motion: no-preference) { .ans { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .3; transform: translateY(-2px); } to { opacity: 1; transform: none; } } }
+
+.bg-head p { color: var(--muted); margin: 6px 0 0; max-width: 75ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.fact h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.fact h3 .tag { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
+.fact p { margin: 4px 0; font-size: 16px; }
+nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radius: 0; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="index" aria-label="Sections">
+  <div class="brand">Exam 1 Drill<small>DS 4400 · copy, then practice</small></div>
+  <a href="#fn"><span>01</span>Function step</a>
+  <a href="#reg"><span>02</span>Regression step</a>
+  <a href="#regz"><span>03</span>Regularized step</a>
+  <a href="#phi"><span>04</span>Building Φ</a>
+  <a href="#cf"><span>05</span>Closed form</a>
+  <a href="#ridge"><span>06</span>Ridge closed form</a>
+  <a href="#pre"><span>07</span>Preprocessing</a>
+  <a href="#model"><span>08</span>Model choice</a>
+  <a href="#gm"><span>09</span>Gauss-Markov</a>
+  <a href="#interp"><span>10</span>Interpretation</a>
+  <a href="#obj"><span>11</span>Objective functions</a>
+  <a href="#bg" class="bg"><span>i</span>Background</a>
+  <div class="legend"><div><b class="gv">Blue</b>: given in the problem</div><div><b class="rs">Red</b>: the answer</div></div>
+</nav>
+
+<main>
+<p class="intro">For each section, copy the left card onto your sheet, then do the two problems on the right using only what you just wrote. Round to 3 decimals.</p>
+
+<!-- 01 -->
+<section class="row" id="fn">
+  <div class="row-head"><span class="n">01</span><h2>Gradient descent on a function</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <div class="math">$$w_{\text{new}} = w - \eta\,\nabla f(w)\qquad(\text{minimize: minus. Update every entry using the old } w)$$</div>
+      <ol>
+        <li>Find each partial (derive it with the derivative rules if not given)</li>
+        <li>Plug the current point into every partial to get \(\nabla f\)</li>
+        <li>\(w_{\text{new}} = w - \eta\nabla f\)</li>
+      </ol>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(\frac{\partial f}{\partial\alpha} = \class{gv}{10\alpha + 6\beta - 16}\), \(\frac{\partial f}{\partial\beta} = \class{gv}{6\alpha + 6\beta - 12}\), start \(\class{gv}{(1, 2)}\), \(\eta = \class{gv}{0.1}\)</p>
+        <div class="math">$$\nabla f = \begin{bmatrix}10 + 12 - 16\6 + 12 - 12\end{bmatrix} = \begin{bmatrix}6\6\end{bmatrix}\qquad w_{\text{new}} = \begin{bmatrix}1\2\end{bmatrix} - 0.1\begin{bmatrix}6\6\end{bmatrix} = \class{rs}{\begin{bmatrix}0.4\1.4\end{bmatrix}}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1 &middot; partials given</div>
+        <p>\(\frac{\partial f}{\partial a} = \class{gv}{4a - 2b}\), \(\frac{\partial f}{\partial b} = \class{gv}{-2a + 6b + 2}\), start \((a, b) = \class{gv}{(1, 1)}\), \(\eta = \class{gv}{0.1}\). One step.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\nabla f = (4 - 2,\ -2 + 6 + 2) = (2,\ 6)\)</p>
+          <p>\(w_{\text{new}} = (1, 1) - 0.1(2, 6) = \class{rs}{(0.8,\ 0.4)}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2 &middot; derive first</div>
+        <p>\(f(a, b) = \class{gv}{a^2 + 3b^2 - 2ab + 4a}\), start \(\class{gv}{(2, -1)}\), \(\eta = \class{gv}{0.1}\). Take <strong>two</strong> steps.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Partials: \(\frac{\partial f}{\partial a} = 2a - 2b + 4\), \(\ \frac{\partial f}{\partial b} = 6b - 2a\)</p>
+          <p>Step 1 at \((2, -1)\): \(\nabla f = (4 + 2 + 4,\ -6 - 4) = (10, -10)\), so \(w_1 = (2 - 1,\ -1 + 1) = \class{rs}{(1,\ 0)}\)</p>
+          <p>Step 2 at \((1, 0)\): \(\nabla f = (2 - 0 + 4,\ 0 - 2) = (6, -2)\), so \(w_2 = (1 - 0.6,\ 0 + 0.2) = \class{rs}{(0.4,\ 0.2)}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="row" id="reg">
+  <div class="row-head"><span class="n">02</span><h2>Gradient descent regression step</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <p>Model \(f(x) = w^T\phi(x)\). \(\phi\) = basis functions (linear \([x,\ 1]\), quadratic \([x^2,\ x,\ 1]\)). \(\Phi\) row \(i\) = \(\phi(x_i)\). \(n\) = number of points.</p>
+      <ol>
+        <li>Build \(\Phi\)</li>
+        <li>\(r = \Phi w - y\)</li>
+        <li>\(g = \frac2n\Phi^Tr\) &nbsp;(one point: \(g = 2r\,\phi(x)\))</li>
+        <li>\(w_{\text{new}} = w - \eta\, g\)</li>
+      </ol>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(x = \class{gv}{(1,2,3)}\), \(y = \class{gv}{(2,4,6)}\), \(w = \class{gv}{(0,0)}\), \(\eta = \class{gv}{0.1}\), linear</p>
+        <div class="math">$$\Phi = \begin{bmatrix}1&1\\2&1\\3&1\end{bmatrix}\quad r = \begin{bmatrix}-2\\-4\\-6\end{bmatrix}\quad g = \tfrac23\begin{bmatrix}1&2&3\\1&1&1\end{bmatrix}\begin{bmatrix}-2\\-4\\-6\end{bmatrix} = \tfrac23\begin{bmatrix}-28\\-12\end{bmatrix} = \begin{bmatrix}-18.667\\-8\end{bmatrix}\quad w_{\text{new}} = \class{rs}{\begin{bmatrix}1.867\\0.8\end{bmatrix}}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Linear model. \(x = \class{gv}{(1, 2)}\), \(y = \class{gv}{(3, 5)}\), \(w = \class{gv}{(1, 1)}\), \(\eta = \class{gv}{0.1}\). One step.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\Phi = \begin{bmatrix}1&1\\2&1\end{bmatrix}\), \(\Phi w = (2, 3)\), \(r = (-1, -2)\)</p>
+          <p>\(\Phi^Tr = (-1-4,\ -1-2) = (-5, -3)\), \(g = \frac22(-5,-3) = (-5, -3)\)</p>
+          <p>\(w_{\text{new}} = (1,1) - 0.1(-5,-3) = \class{rs}{(1.5,\ 1.3)}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>Quadratic \(\phi(x) = [x^2,\ x,\ 1]\). \(x = \class{gv}{(0, 1, 2)}\), \(y = \class{gv}{(1, 0, 3)}\), \(w = \class{gv}{(0, 0, 1)}\), \(\eta = \class{gv}{0.1}\). One step.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\Phi = \begin{bmatrix}0&0&1\\1&1&1\\4&2&1\end{bmatrix}\), \(\Phi w = (1,1,1)\), \(r = (0, 1, -2)\)</p>
+          <p>\(\Phi^Tr = (0+1-8,\ 0+1-4,\ 0+1-2) = (-7,-3,-1)\), \(g = \frac23(-7,-3,-1) = (-4.667, -2, -0.667)\)</p>
+          <p>\(w_{\text{new}} = \class{rs}{(0.467,\ 0.2,\ 1.067)}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="row" id="regz">
+  <div class="row-head"><span class="n">03</span><h2>Regularized step</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <p>Same 4 steps. In step 3, add the penalty gradient to \(g\). \(\operatorname{sign}\) uses the <em>current</em> \(w\) (an entry of 0 gives 0).</p>
+      <div class="tw"><table>
+        <thead><tr><th>Objective</th><th>Penalty</th><th>Add to \(g\)</th></tr></thead>
+        <tbody>
+          <tr><td>Lasso</td><td>\(\lambda\lVert w\rVert_1\)</td><td>\(\lambda\operatorname{sign}(w)\)</td></tr>
+          <tr><td>Ridge</td><td>\(\lambda\lVert w\rVert_2^2\)</td><td>\(2\lambda w\)</td></tr>
+          <tr><td>Elastic Net</td><td>\(\lambda_1\lVert w\rVert_1 + \lambda_2\lVert w\rVert_2^2\)</td><td>\(\lambda_1\operatorname{sign}(w) + 2\lambda_2w\)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(\phi = \class{gv}{(1,2)}\), \(y = \class{gv}{1}\), \(w = \class{gv}{(1,1)}\), \(\eta = \class{gv}{0.1}\). \(r = 2\), \(g_{\text{MSE}} = 2\cdot2(1,2) = (4, 8)\)</p>
+        <div class="math">$$\begin{aligned}
+        \text{Lasso } \lambda = \class{gv}{0.5}&: & (4,8) + 0.5(1,1) &= (4.5,\ 8.5) & w_{\text{new}} &= \class{rs}{(0.55,\ 0.15)}\\
+        \text{Ridge } \lambda = \class{gv}{0.5}&: & (4,8) + 2(0.5)(1,1) &= (5,\ 9) & w_{\text{new}} &= \class{rs}{(0.5,\ 0.1)}\\
+        \text{Elastic } \lambda_1 = \lambda_2 = \class{gv}{0.5}&: & (4,8) + 0.5(1,1) + 1(1,1) &= (5.5,\ 9.5) & w_{\text{new}} &= \class{rs}{(0.45,\ 0.05)}
+        \end{aligned}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>One point: \(\phi = \class{gv}{(1, -1)}\), \(y = \class{gv}{0}\), \(w = \class{gv}{(2, 1)}\), \(\eta = \class{gv}{0.1}\). Lasso with \(\lambda = \class{gv}{1}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(r = (2 - 1) - 0 = 1\), \(g_{\text{MSE}} = 2(1)(1,-1) = (2,-2)\)</p>
+          <p>\(+\,1\cdot\operatorname{sign}(2,1) = (1,1)\), so \(g = (3, -1)\)</p>
+          <p>\(w_{\text{new}} = (2,1) - 0.1(3,-1) = \class{rs}{(1.7,\ 1.1)}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>\(\phi = \class{gv}{(1, -1)}\), \(y = \class{gv}{0}\), \(w = \class{gv}{(2, 0)}\), \(\eta = \class{gv}{0.1}\). All three: Lasso \(\lambda = \class{gv}{1}\), Ridge \(\lambda = \class{gv}{1}\), Elastic \(\lambda_1 = \lambda_2 = \class{gv}{1}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(r = 2\), \(g_{\text{MSE}} = 2(2)(1,-1) = (4,-4)\). \(\operatorname{sign}(w) = (1, 0)\) because the second entry is 0.</p>
+          <p>Lasso: \((4,-4) + (1,0) = (5,-4)\), so \(w_{\text{new}} = \class{rs}{(1.5,\ 0.4)}\)</p>
+          <p>Ridge: \((4,-4) + 2(1)(2,0) = (8,-4)\), so \(w_{\text{new}} = \class{rs}{(1.2,\ 0.4)}\)</p>
+          <p>Elastic: \((4,-4) + (1,0) + (4,0) = (9,-4)\), so \(w_{\text{new}} = \class{rs}{(1.1,\ 0.4)}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="row" id="phi">
+  <div class="row-head"><span class="n">04</span><h2>Building Φ</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <ol>
+        <li>Basis functions in the order given: each one is a <strong>column</strong></li>
+        <li>Each data point is a <strong>row</strong>: plug it into every basis function</li>
+        <li>Check the shape: \(n\) points \(\times\) \(m\) basis functions</li>
+      </ol>
+      <p>From a plot: straight line \(\to [x,\ 1]\); one bend (U or ∩) \(\to [x^2,\ x,\ 1]\); two bends \(\to\) add \(x^3\). The 1 is the intercept.</p>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(\phi = \class{gv}{[1,\ x_1,\ x_2,\ x_1^2,\ x_1x_2,\ x_2^2]}\), points \(\class{gv}{(1,1)},\ \class{gv}{(0,3)},\ \class{gv}{(2,-1)}\)</p>
+        <div class="math">$$\Phi = \class{rs}{\begin{bmatrix}1&1&1&1&1&1\\1&0&3&0&0&9\\1&2&-1&4&-2&1\end{bmatrix}}\quad(3\times6)$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>\(\phi(x) = \class{gv}{[x^2,\ x,\ 1]}\), data \(x = \class{gv}{(-2,\ 0,\ 3)}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$\Phi = \class{rs}{\begin{bmatrix}4&-2&1\\0&0&1\\9&3&1\end{bmatrix}}\quad(3\times3)$$</div>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>\(\phi(x) = \class{gv}{[1,\ x_1,\ x_2,\ x_1x_2,\ x_1^2,\ \sqrt{x_2}]}\), points \(\class{gv}{(1,4)},\ \class{gv}{(-2,9)},\ \class{gv}{(3,0)}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$\Phi = \class{rs}{\begin{bmatrix}1&1&4&4&1&2\\1&-2&9&-18&4&3\\1&3&0&0&9&0\end{bmatrix}}\quad(3\times6)$$</div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="row" id="cf">
+  <div class="row-head"><span class="n">05</span><h2>Closed-form regression</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <div class="math">$$w = (\Phi^T\Phi)^{-1}\,\Phi^Ty$$</div>
+      <ol>
+        <li>Build \(\Phi\)</li>
+        <li>Compute \(\Phi^T\Phi\) (square) and \(\Phi^Ty\) (vector)</li>
+        <li>Invert \(\Phi^T\Phi\)</li>
+        <li>Multiply</li>
+      </ol>
+      <p><strong>2×2 inverse:</strong> swap the diagonal, negate the off-diagonal, divide by the determinant. If \(ad - bc = 0\), there's no inverse.</p>
+      <div class="math">$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\qquad \text{Linear: }\ \Phi^T\Phi = \begin{bmatrix}\sum x^2&\sum x\\\sum x&n\end{bmatrix},\ \ \Phi^Ty = \begin{bmatrix}\sum xy\\\sum y\end{bmatrix}$$</div>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(x = \class{gv}{(1,2,4)}\), \(y = \class{gv}{(9,12,20)}\), linear \(f(x) = w_1x + w_2\)</p>
+        <div class="math">$$\Phi^T\Phi = \begin{bmatrix}21&7\\7&3\end{bmatrix},\ \ \Phi^Ty = \begin{bmatrix}113\\41\end{bmatrix},\ \ \det = 63 - 49 = 14$$</div>
+        <div class="math">$$w = \frac1{14}\begin{bmatrix}3&-7\\-7&21\end{bmatrix}\begin{bmatrix}113\\41\end{bmatrix} = \frac1{14}\begin{bmatrix}52\\70\end{bmatrix} = \class{rs}{\begin{bmatrix}3.714\\5\end{bmatrix}}\ \Rightarrow\ f(x) = \class{rs}{3.714x + 5}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Invert \(\class{gv}{\begin{bmatrix}4&2\\3&1\end{bmatrix}}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\det = 4\cdot1 - 2\cdot3 = -2\)</p>
+          <div class="math">$$\frac{1}{-2}\begin{bmatrix}1&-2\\-3&4\end{bmatrix} = \class{rs}{\begin{bmatrix}-0.5&1\\1.5&-2\end{bmatrix}}$$</div>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>Linear model. \(x = \class{gv}{(0, 2, 3)}\), \(y = \class{gv}{(1, 3, 6)}\). Solve for \(w\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\sum x^2 = 13\), \(\sum x = 5\), \(n = 3\), \(\sum xy = 0 + 6 + 18 = 24\), \(\sum y = 10\)</p>
+          <p>\(\Phi^T\Phi = \begin{bmatrix}13&5\\5&3\end{bmatrix}\), \(\det = 39 - 25 = 14\)</p>
+          <div class="math">$$w = \frac1{14}\begin{bmatrix}3&-5\\-5&13\end{bmatrix}\begin{bmatrix}24\\10\end{bmatrix} = \frac1{14}\begin{bmatrix}22\\10\end{bmatrix} = \class{rs}{\begin{bmatrix}1.571\\0.714\end{bmatrix}}\ \Rightarrow\ f(x) = \class{rs}{1.571x + 0.714}$$</div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="row" id="ridge">
+  <div class="row-head"><span class="n">06</span><h2>Ridge closed form</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <div class="math">$$w = (\Phi^T\Phi + \lambda I)^{-1}\,\Phi^Ty$$</div>
+      <ol>
+        <li>Compute \(\Phi^T\Phi\) and \(\Phi^Ty\) (same as OLS)</li>
+        <li>Add \(\lambda\) to each <strong>diagonal</strong> entry of \(\Phi^T\Phi\). Off-diagonal entries stay the same (\(\lambda I\) has \(\lambda\) on the diagonal, 0 elsewhere)</li>
+        <li>Invert, then multiply by \(\Phi^Ty\)</li>
+      </ol>
+      <div class="math">$$\Phi^T\Phi = \begin{bmatrix}2&1\\1&2\end{bmatrix},\ \lambda = 2\ \Rightarrow\ \Phi^T\Phi + \lambda I = \begin{bmatrix}2+2&1\\1&2+2\end{bmatrix} = \begin{bmatrix}4&1\\1&4\end{bmatrix}$$</div>
+      <p>\(\Phi\) has <strong>no intercept column</strong>. Lasso and Elastic Net have no closed form.</p>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>One feature: \(\Phi^T\Phi\) is \(1\times1\), just \(\sum x^2 = \class{gv}{21}\). Add \(\lambda = \class{gv}{7}\) to it; "inverting" a \(1\times1\) means dividing. \(\sum xy = \class{gv}{113}\).</p>
+        <div class="math">$$\text{OLS: } \frac{113}{21} = \class{rs}{5.381}\qquad \text{Ridge: } \frac{113}{21 + 7} = \class{rs}{4.036}\ \ (\text{shrunk toward } 0)$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>One feature, no intercept: \(\sum x^2 = \class{gv}{8}\), \(\sum xy = \class{gv}{12}\), \(\lambda = \class{gv}{4}\). Find OLS and Ridge \(w\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>OLS: \(12/8 = \class{rs}{1.5}\). Ridge: \(12/(8+4) = \class{rs}{1}\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>\(\Phi = \class{gv}{\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}}\), \(y = \class{gv}{(2, 1, 1)}\), \(\lambda = \class{gv}{2}\). Find Ridge \(w\), then compare with OLS.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\Phi^T\Phi = \begin{bmatrix}2&1\\1&2\end{bmatrix}\), plus \(2I\) gives \(\begin{bmatrix}4&1\\1&4\end{bmatrix}\), \(\det = 15\). \(\Phi^Ty = (3, 3)\)</p>
+          <div class="math">$$w = \frac1{15}\begin{bmatrix}4&-1\\-1&4\end{bmatrix}\begin{bmatrix}3\\3\end{bmatrix} = \frac1{15}\begin{bmatrix}9\\9\end{bmatrix} = \class{rs}{\begin{bmatrix}0.6\\0.6\end{bmatrix}}$$</div>
+          <p>OLS: \(\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}(3,3) = \class{rs}{(1,\ 1)}\). Ridge shrank both weights.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="row" id="pre">
+  <div class="row-head"><span class="n">07</span><h2>Preprocessing</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <ul>
+        <li><strong>One-hot:</strong> \(k\) categories become \(k\) columns of 0/1, one 1 per row. Yes/No becomes 1/0. Avoids inventing an order.</li>
+        <li><strong>Standardize:</strong> \(x^* = \dfrac{x - \bar x}{s}\), \(\ s = \sqrt{\tfrac1n\sum(x-\bar x)^2}\) (divide by \(n\))</li>
+        <li><strong>Min-max:</strong> \(x^* = \dfrac{x - \min}{\max - \min}\), lands in \([0, 1]\)</li>
+        <li>Scale the inputs \(x\), usually not \(y\).</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>Standardize \(\class{gv}{(1,2,2,1,4)}\): \(\bar x = 2\), \(s = \sqrt{6/5} = 1.095\), giving \(\class{rs}{(-0.913,\ 0,\ 0,\ -0.913,\ 1.826)}\)</p>
+        <p>Min-max \(\class{gv}{(800, 1000, 1400)}\): range 600, giving \(\class{rs}{(0,\ 0.333,\ 1)}\)</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Standardize and min-max scale \(x = \class{gv}{(1, 3, 5, 7)}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\bar x = 4\), centered \((-3,-1,1,3)\), \(s = \sqrt{(9+1+1+9)/4} = \sqrt5 = 2.236\)</p>
+          <p>Standardized: \(\class{rs}{(-1.342,\ -0.447,\ 0.447,\ 1.342)}\)</p>
+          <p>Min-max (range 6): \(\class{rs}{(0,\ 0.333,\ 0.667,\ 1)}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>One-hot encode <code>color</code> = \(\class{gv}{\text{red, blue, red, green}}\) and <code>owns_car</code> = \(\class{gv}{\text{Yes, No, No, Yes}}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="tw"><table>
+            <thead><tr><th>red</th><th>blue</th><th>green</th><th>owns_car</th></tr></thead>
+            <tbody>
+              <tr><td class="rs">1</td><td class="rs">0</td><td class="rs">0</td><td class="rs">1</td></tr>
+              <tr><td class="rs">0</td><td class="rs">1</td><td class="rs">0</td><td class="rs">0</td></tr>
+              <tr><td class="rs">1</td><td class="rs">0</td><td class="rs">0</td><td class="rs">0</td></tr>
+              <tr><td class="rs">0</td><td class="rs">0</td><td class="rs">1</td><td class="rs">1</td></tr>
+            </tbody>
+          </table></div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="row" id="model">
+  <div class="row-head"><span class="n">08</span><h2>Model choice</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <div class="tw"><table>
+        <thead><tr><th></th><th>Underfit</th><th>Good</th><th>Overfit</th></tr></thead>
+        <tbody>
+          <tr><td>Bias / variance</td><td>high / low</td><td>low / low</td><td>low / high</td></tr>
+          <tr><td>Train / val error</td><td>high / high</td><td>low / low</td><td>low / <strong>high</strong></td></tr>
+          <tr><td>Fix</td><td>richer model, smaller \(\lambda\)</td><td></td><td>simpler model, larger \(\lambda\)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Splits:</strong> train 60–80% (fit), validation 10–20% (pick model or \(\lambda\)), test 10–20% (report once)</li>
+        <li><strong>Choosing \(\lambda\):</strong> fit each on train, lowest validation MSE wins. \(\lambda = 0\) is OLS; larger \(\lambda\), smaller weights</li>
+        <li><strong>Leakage:</strong> split first; mean and \(s\) from <strong>train only</strong>, applied to validation and test</li>
+        <li><strong>Report error:</strong> MSE at the final \(w\)</li>
+      </ul>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Three models. Which do you pick, and what's wrong with the others?</p>
+        <div class="tw"><table>
+          <thead><tr><th>Model</th><th>Train MSE</th><th>Val MSE</th></tr></thead>
+          <tbody>
+            <tr><td>A: linear</td><td class="gv">8.2</td><td class="gv">8.5</td></tr>
+            <tr><td>B: quadratic</td><td class="gv">1.1</td><td class="gv">1.3</td></tr>
+            <tr><td>C: degree 9</td><td class="gv">0.05</td><td class="gv">6.7</td></tr>
+          </tbody>
+        </table></div>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Pick <span class="rs"><strong>B</strong></span>, the lowest validation MSE. Then report B's test MSE.</p>
+          <p>A underfits: both errors high, so high bias. C overfits: tiny train error but high validation error, so high variance.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>(a) Validation MSE for \(\lambda = 0, 0.1, 1, 10\) is \(\class{gv}{5.2,\ 3.1,\ 2.4,\ 4.8}\). Which \(\lambda\)? (b) Training \(x = \class{gv}{(1, 3, 5)}\). Standardize a test point \(x = \class{gv}{4}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>(a) \(\lambda = \class{rs}{1}\). At \(\lambda = 0\) it overfits; at \(\lambda = 10\) the penalty is too heavy and it underfits.</p>
+          <p>(b) Training stats only: \(\bar x = 3\), \(s = \sqrt{(4+0+4)/3} = 1.633\). So \((4 - 3)/1.633 = \class{rs}{0.612}\).</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="row" id="gm">
+  <div class="row-head"><span class="n">09</span><h2>Residuals: Gauss-Markov</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <p>Residual \(e = \hat y - y\). Plot \(\hat y\) vs \(e\). Good: a random band around 0 with even spread.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Assumption</th><th>Failure looks like</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Linearity</td><td>curve (U shape)</td><td>change the feature map (add \(x^2\), …)</td></tr>
+          <tr><td>Homoscedasticity</td><td>funnel (spread grows)</td><td>robust or weighted regression</td></tr>
+          <tr><td>No autocorrelation</td><td>waves when sorted by time or space</td><td>model the time or space structure</td></tr>
+          <tr><td>Normality (bonus)</td><td>skewed histogram</td><td>power transform \(y\) (Box-Cox)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Residuals sit tight around 0 for small \(\hat y\) and spread wider and wider as \(\hat y\) grows. Which assumption fails, and what's the fix?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>Homoscedasticity</strong></span> (it's a funnel). Use robust or weighted regression.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>Residuals are positive at both ends of \(\hat y\) and negative in the middle. Separately, the residual histogram has a long right tail. Name both problems and fixes.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>U shape: <span class="rs"><strong>linearity</strong></span> fails. Add \(x^2\) (or another term) to the feature map.</p>
+          <p>Skewed histogram: <span class="rs"><strong>normality</strong></span> fails. Power-transform \(y\) (Box-Cox).</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="row" id="interp">
+  <div class="row-head"><span class="n">10</span><h2>Interpretation</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <ul>
+        <li><strong>Weight</strong> = change in prediction per +1 in that feature, others fixed. Compare sizes only <strong>after scaling</strong>. A one-hot weight = the shift for being in that category.</li>
+        <li><strong>Lasso</strong> sets unimportant weights to exactly 0 (feature selection). <strong>Ridge</strong> shrinks all, rarely to 0. Both trade a little accuracy for lower variance. Don't penalize the intercept.</li>
+        <li>Weights are unreliable when \(p \gg n\) (not identifiable) or with multicollinearity.</li>
+        <li><strong>Ethics:</strong> stereotype (generalization about a group), representational bias (a group is misrepresented), allocative bias (resources or opportunities unfairly distributed). Judge on appropriateness, interpretability, performance.</li>
+      </ul>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>After standardizing, a house-price model has weights: sq ft \(\class{gv}{3.2}\), age \(\class{gv}{-1.8}\), beds \(\class{gv}{0.4}\), wall color \(\class{gv}{0.02}\). Rank the features by importance and explain the age weight.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Rank by size: <span class="rs">sq ft, then age, then beds, then wall color</span> (barely matters).</p>
+          <p>Age is negative: one more standard deviation of age lowers the predicted price by 1.8, holding the rest fixed.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>(a) Two fits: \(\class{gv}{(0,\ 2.1,\ 0,\ 0.9)}\) and \(\class{gv}{(0.3,\ 1.8,\ 0.1,\ 0.7)}\). Which is Lasso? (b) A translation tool always turns a gender-neutral "the doctor" into "he". Which bias term?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>(a) The <span class="rs">first</span>: it has exact zeros. Ridge only shrinks.</p>
+          <p>(b) <span class="rs">Stereotype</span> (a generalization about a group). It's also representational bias, since it misrepresents who doctors are.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="row" id="obj">
+  <div class="row-head"><span class="n">11</span><h2>Objective functions and their derivatives</h2></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Copy this</div>
+      <p>The functions from slides 14–15, already differentiated.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Name</th><th>\(f\)</th><th>Derivative</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic</td><td>\(\sigma(w^Tx)\)</td><td>\(\sigma(w^Tx)(1-\sigma(w^Tx))\,x\)</td></tr>
+          <tr><td>ReLU neuron</td><td>\(\text{ReLU}(w^Tx)\)</td><td>\(\mathbb{1}[w^Tx>0]\,x\)</td></tr>
+          <tr><td>SVM (hinge)</td><td>\(\sum\text{ReLU}(1 - y_i w^Tx_i)\)</td><td>\(\sum \mathbb{1}[1 - y_iw^Tx_i > 0]\,(-y_ix_i)\)</td></tr>
+          <tr><td>Gaussian</td><td>\(e^{-x^TAx}\)</td><td>\(-e^{-x^TAx}(A+A^T)x\)</td></tr>
+          <tr><td>PCA</td><td>\(x^TAx - \lambda(x^Tx - 1)\)</td><td>\((A+A^T)x - 2\lambda x\)</td></tr>
+          <tr><td>Gaussian MLE</td><td>\(\log\prod\frac{1}{\sigma\sqrt{2\pi}}e^{-(x_i-\mu)^2/2\sigma^2}\)</td><td>\(\frac{d}{d\mu} = \sum\frac{x_i-\mu}{\sigma^2}\Rightarrow \hat\mu = \bar x\)</td></tr>
+          <tr><td>Exponential MLE</td><td>\(\log\prod\lambda e^{-\lambda x_i}\)</td><td>\(\frac n\lambda - \sum x_i \Rightarrow \hat\lambda = 1/\bar x\)</td></tr>
+          <tr><td>Bernoulli MLE</td><td>\(\log\prod p^{a_i}(1-p)^{1-a_i}\)</td><td>\(\frac{\sum a_i}{p} - \frac{\sum(1-a_i)}{1-p}\Rightarrow\hat p = \bar a\)</td></tr>
+          <tr><td>Uniform MLE</td><td>\(\log\prod\frac{1}{b-a} = -n\log(b-a)\)</td><td>\(\left(\frac{\partial f}{\partial a},\frac{\partial f}{\partial b}\right) = \left(\frac{n}{b-a},\ -\frac{n}{b-a}\right)\)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>MLE recipe:</strong> log turns \(\prod\) into \(\sum\), differentiate, set to 0, solve.</p>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">Practice 1</div>
+        <p>Gaussian MLE with data \(x = \class{gv}{(2, 4, 9)}\), \(\sigma = \class{gv}{1}\). (a) Evaluate \(\frac{df}{d\mu}\) at \(\mu = \class{gv}{3}\). (b) Find \(\hat\mu\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>(a) \(\sum(x_i - 3)/1 = -1 + 1 + 6 = \class{rs}{6}\). Positive, so the likelihood still increases if \(\mu\) goes up.</p>
+          <p>(b) Set \(\sum(x_i - \mu) = 0\): \(15 - 3\mu = 0\), so \(\hat\mu = \class{rs}{5}\), the sample mean.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">Practice 2</div>
+        <p>Hinge term \(f(w) = \text{ReLU}(1 - y\,w^Tx)\) with \(y = \class{gv}{1}\), \(x = \class{gv}{(1, 2)}\). Find \(\nabla f\) at (a) \(w = \class{gv}{(0.2, 0.1)}\) and (b) \(w = \class{gv}{(1, 1)}\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Inside \(g = 1 - y\,w^Tx\), so \(\nabla g = -y\,x\).</p>
+          <p>(a) \(w^Tx = 0.4\), \(g = 0.6 > 0\), so \(\nabla f = -1\cdot(1,2) = \class{rs}{(-1,\ -2)}\)</p>
+          <p>(b) \(w^Tx = 3\), \(g = -2 \le 0\), so \(\nabla f = \class{rs}{(0,\ 0)}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Background -->
+<section class="row" id="bg">
+  <div class="row-head bg-head"><span class="n">i</span><div><h2>Background: context, not for the sheet</h2><p>The ideas the lectures say out loud that the formulas don't. Read these once so the rest makes sense.</p></div></div>
+  <div class="facts">
+    <div class="fact"><h3><span class="tag">L4</span>Supervised learning</h3><p>Learn a model from labeled examples \((x_i, y_i)\) so you can predict \(y\) for new \(x\). <strong>Regression</strong> predicts a number (price). <strong>Classification</strong> predicts a category (did a co-op: yes/no).</p></div>
+    <div class="fact"><h3><span class="tag">L4</span>ML is optimization</h3><p>Almost every algorithm is "minimize (or maximize) some objective." For simple convex functions, set the derivative to 0. When that's too hard to solve, use gradient descent.</p></div>
+    <div class="fact"><h3><span class="tag">L3</span>What a gradient tells you</h3><p>The gradient points in the direction \(f\) <em>increases</em> fastest. Each entry says how much \(f\) changes if you nudge that one variable. That's why descent subtracts it.</p></div>
+    <div class="fact"><h3><span class="tag">L4</span>Vocabulary</h3><p><strong>Basis functions</strong> \(\phi_j\): the building blocks you choose. <strong>Feature map</strong> \(\phi(x)\): all of them stacked. <strong>Design matrix</strong> \(\Phi\): the feature map applied to every data point. <strong>Weights</strong> \(w\): what you learn.</p></div>
+    <div class="fact"><h3><span class="tag">L4</span>"Linear" means linear in \(w\)</h3><p>Polynomial regression \(w_1x^2 + w_2x + w_3\) is still a linear model, because it's a weighted sum of fixed features. That's why the same MSE gradient and the same closed form work for any feature map.</p></div>
+    <div class="fact"><h3><span class="tag">L4</span>Constants in front don't matter</h3><p>\(\frac2n\), \(\frac12\), or nothing in front of the sum only rescales the step, so it gets absorbed into \(\eta\). The direction of the gradient is the same.</p></div>
+    <div class="fact"><h3><span class="tag">L5</span>Closed form = where gradient descent ends up</h3><p>Setting the MSE gradient to 0 gives \(\Phi^T\Phi w = \Phi^Ty\), the closed form. So for plain MSE, gradient descent is unnecessary. It's needed when there's no closed form (Lasso, Elastic Net, logistic, neural nets).</p></div>
+    <div class="fact"><h3><span class="tag">L5</span>When the closed form breaks</h3><p>\(\Phi^T\Phi\) must be invertible. With more features than data points (\(p \gg n\)) or perfectly related features, it isn't, and the weights aren't identifiable. Ridge's \(+\lambda I\) fixes that.</p></div>
+    <div class="fact"><h3><span class="tag">L4</span>Batch vs stochastic</h3><p>The only difference is how many points each update uses: all of them (batch), one (SGD, noisy but cheap, standard for neural nets), or a chunk (mini-batch, the usual compromise). An <strong>epoch</strong> is one pass through the data.</p></div>
+    <div class="fact"><h3><span class="tag">L6</span>Parameters vs hyperparameters</h3><p>\(w\) is learned from the data. \(\lambda\), \(\eta\), and the choice of basis functions are set <em>before</em> training, which is why you pick them with a validation set.</p></div>
+    <div class="fact"><h3><span class="tag">L6</span>Why regularize</h3><p>"Fit the data <em>and</em> keep the weights small." Big weights make wiggly, high-variance curves. The penalty trades a little training accuracy for a smoother model that generalizes. Lasso is solved with (sub)gradient descent because \(|w|\) has no derivative at 0.</p></div>
+    <div class="fact"><h3><span class="tag">L6</span>Constraints steer the optimizer</h3><p>An optimizer does exactly what the objective says ("minimize war" could mean "remove all humans"). Constraints rule out bad solutions, but you can never list every one, so specify objectives carefully.</p></div>
+    <div class="fact"><h3><span class="tag">L5</span>Why check residuals</h3><p>Gauss-Markov checks tell you whether a regression is trustworthy and, if not, what to change. Low error alone doesn't prove the model's assumptions hold.</p></div>
+    <div class="fact"><h3><span class="tag">L5</span>All models are wrong</h3><p>Judge a model on three things: <strong>appropriateness</strong> (matches the domain, efficient), <strong>interpretability</strong> (makes sense, explainable, used ethically), and <strong>performance</strong> (accuracy vs other models).</p></div>
+    <div class="fact"><h3><span class="tag">L3</span>Why MLE takes the log</h3><p>Likelihood is a product of probabilities. The log turns it into a sum, which is easy to differentiate, and the maximizing value stays the same because log only increases.</p></div>
+    <div class="fact"><h3><span class="tag">L3</span>Where the activations come from</h3><p><strong>Sigmoid</strong> squashes any number into \((0,1)\), so it's used as a probability for binary classification. <strong>ReLU</strong> is the standard neural-network activation. <strong>L1 and L2 norms</strong> show up as regularizers.</p></div>
+    <div class="fact"><h3><span class="tag">L3</span>Trace trick</h3><p>A scalar equals its own trace, and trace is cyclic, so \(x^TAx = \text{Tr}(x^TAx) = \text{Tr}(Axx^T)\). It lets you rewrite expressions without changing their derivative.</p></div>
+    <div class="fact"><h3><span class="tag">L6</span>Feature importance is inference</h3><p>Reading which features matter from the weights is inference, not prediction. It's only fair after scaling, and regularization helps by shrinking or zeroing the unimportant ones.</p></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/html'] },
+  tex: { packages: { '[+]': ['html'] }, inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body>
+</html>
