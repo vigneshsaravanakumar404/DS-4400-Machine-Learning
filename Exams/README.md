@@ -3,11 +3,13 @@
 ```
 Exams/
 ├── lock_pdfs.py                       # Encrypts Exams/*/private/*.pdf into *.locked.pdf
-└── Exam1/
-    ├── Cheat-Sheet/                   # Note sheet (LaTeX + PDF), drill page, handwritten work
-    ├── exam1-graded.locked.pdf        # Graded exam (encrypted)
-    ├── exam1-corrections.locked.pdf   # Exam corrections (encrypted)
-    └── exam1-corrections-submission.locked.pdf  # Handwritten corrections as submitted (encrypted)
+├── Exam1/
+│   ├── Cheat-Sheet/                   # Note sheet (LaTeX + PDF), drill page, handwritten work
+│   ├── exam1-graded.locked.pdf        # Graded exam (encrypted)
+│   ├── exam1-corrections.locked.pdf   # Exam corrections (encrypted)
+│   └── exam1-corrections-submission.locked.pdf  # Handwritten corrections as submitted (encrypted)
+└── Exam2/
+    └── Cheat-Sheet/exam2-drill.html   # Drill page: probability, distributions, MLE, KDE, sampling
 ```
 
 ## Unlocking the PDFs
