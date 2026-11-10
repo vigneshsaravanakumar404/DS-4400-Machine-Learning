@@ -1,0 +1,1019 @@
+<title>Exam 2 Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky section index on the left; each section is a row with the lecture card (left) and that section's Practice Problems Vol II questions (right). Same system as the Exam 1 Drill. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --sunk: #eef2f7;
+  --fg: #172030;
+  --muted: #5b6678;
+  --rule: #d8dee7;
+  --given: #1d5bb8;
+  --result: #b8322a;
+  --accent: #1d5bb8;
+  --paper: #ffffff;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a; --surface: #171d27; --sunk: #1c2431; --fg: #e5e9ef; --muted: #9aa6b6; --rule: #2a3442;
+    --given: #84b2ff; --result: #ff8f82; --accent: #84b2ff; --paper: #f4f6f9; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a; --surface: #171d27; --sunk: #1c2431; --fg: #e5e9ef; --muted: #9aa6b6; --rule: #2a3442;
+  --given: #84b2ff; --result: #ff8f82; --accent: #84b2ff; --paper: #f4f6f9; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+.gv { color: var(--given); }
+.rs { color: var(--result); }
+
+.shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; max-width: 1920px; margin: 0 auto;
+  padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); padding-block: 36px 96px; }
+@media (max-width: 1100px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+
+nav.index { position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); align-self: start; display: grid; gap: 4px; }
+@media (max-width: 1100px) { nav.index { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+nav.index .brand { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.1; margin-bottom: 6px; }
+nav.index .brand small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+nav.index a { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; text-decoration: none; color: var(--fg); padding: 6px 8px; border-radius: 6px; font-family: var(--display); font-weight: 500; font-size: 15px; }
+nav.index a span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+nav.index a:hover { background: var(--sunk); }
+nav.index a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+nav.index .legend { margin-top: 14px; padding: 10px; border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+@media (max-width: 1100px) { nav.index .brand, nav.index .legend { grid-column: 1 / -1; } }
+
+main { display: grid; gap: 56px; min-width: 0; }
+.intro { max-width: 75ch; color: var(--muted); font-size: 18px; margin: 0; }
+
+section.row { display: grid; gap: 14px; min-width: 0; scroll-margin-top: 20px; }
+.row-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.row-head .n { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 14px; }
+.row-head h2 { font-family: var(--display); font-weight: 700; font-size: 28px; margin: 0; text-wrap: balance; }
+.row-head .src { margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+@media (max-width: 600px) { .row-head { flex-wrap: wrap; } .row-head .src { margin-left: 0; width: 100%; white-space: normal; } }
+.row-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+@media (max-width: 1250px) { .row-body { grid-template-columns: minmax(0, 1fr); } }
+
+.copy { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 24px; min-width: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, color-mix(in srgb, var(--rule) 45%, transparent) 31px, color-mix(in srgb, var(--rule) 45%, transparent) 32px); }
+@media (min-width: 1251px) { .copy { position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 40px); overflow-y: auto; } }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.copy p { margin: 8px 0; }
+.copy ol, .copy ul { margin: 8px 0; padding-left: 22px; }
+.copy li { margin: 3px 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+mjx-container[display="true"] { margin: 8px 0 !important; }
+.ex { border-top: 1px dashed var(--rule); margin-top: 12px; padding-top: 10px; }
+.ex .label { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.tw { overflow-x: auto; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+code { font-family: var(--mono); font-size: 14px; }
+pre { margin: 8px 0; background: var(--sunk); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+
+.practice { display: grid; gap: 14px; min-width: 0; }
+.setup { background: var(--surface); border: 1px dashed var(--rule); border-radius: 12px; padding: 14px 20px; min-width: 0; }
+.setup p { margin: 6px 0; }
+.setup ul { margin: 6px 0; padding-left: 22px; }
+.prob { background: var(--sunk); border-radius: 12px; padding: 16px 20px; min-width: 0; }
+.prob .label { color: var(--fg); font-weight: 600; }
+.prob .label .tag { font-weight: 400; color: var(--muted); }
+.prob p { margin: 6px 0; }
+.prob ol, .prob ul { margin: 6px 0; padding-left: 22px; }
+.prob details { margin-top: 10px; }
+.prob summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 4px 14px; user-select: none; }
+.prob summary::-webkit-details-marker { display: none; }
+.prob summary:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.prob summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prob details[open] summary { background: var(--accent); color: var(--surface); }
+.prob details[open] summary .t::after { content: "Hide answer"; }
+.prob details:not([open]) summary .t::after { content: "Show answer"; }
+.ans { margin-top: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; min-width: 0; }
+.ans p { margin: 6px 0; }
+.ans pre { background: var(--sunk); }
+.note { font-size: 15px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .ans { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .3; transform: translateY(-2px); } to { opacity: 1; transform: none; } } }
+
+figure { margin: 8px 0; }
+figure img { display: block; width: 100%; max-width: 560px; height: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 6px; }
+
+.bg-head p { color: var(--muted); margin: 6px 0 0; max-width: 75ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.fact h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.fact h3 .tag { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.fact p { margin: 4px 0; font-size: 16px; }
+nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radius: 0; padding-top: 10px; }
+</style>
+
+<div class="shell">
+
+<nav class="index" aria-label="Sections">
+  <div class="brand">Exam 2 Drill<small>DS 4400 · lecture + PPV2</small></div>
+  <a href="#p1"><span>01</span>Probability I</a>
+  <a href="#p2"><span>02</span>Probability II</a>
+  <a href="#disc"><span>03</span>Discrete dists</a>
+  <a href="#cont"><span>04</span>Continuous dists</a>
+  <a href="#bayes"><span>05</span>Bayes' rule</a>
+  <a href="#stats"><span>06</span>Statistics</a>
+  <a href="#opt"><span>07</span>Optimization tricks</a>
+  <a href="#mle1"><span>08</span>MLE and KDE I</a>
+  <a href="#samp1"><span>09</span>Sampling I</a>
+  <a href="#samp2"><span>10</span>Sampling II</a>
+  <a href="#mle2"><span>11</span>MLE and KDE II</a>
+  <a href="#fig"><span>12</span>Density from figures</a>
+  <a href="#bg" class="bg"><span>i</span>Background</a>
+  <div class="legend"><div><b class="gv">Blue</b>: given in the problem</div><div><b class="rs">Red</b>: the answer</div></div>
+</nav>
+
+<main>
+<p class="intro">Each section has the lecture card on the left (copy it onto your note sheet) and every problem from Practice Problems Volume II on the right, in order. Try each one on paper before you open the answer. Round to 3 decimals and show every step: the exam gives no credit for a bare answer.</p>
+
+<!-- 01 -->
+<section class="row" id="p1">
+  <div class="row-head"><span class="n">01</span><h2>Probability I</h2><span class="src">PPV2 p. 2</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="math">$$E[X] = \int x\,p(x)\,dx \qquad E[X^2] = \int x^2\,p(x)\,dx \qquad V(X) = E[X^2] - E[X]^2$$</div>
+      <ul>
+        <li>Integrate over the <strong>support only</strong>. Discrete: swap \(\int\cdot\,dx\) for \(\sum\).</li>
+        <li><strong>"On average, continuous time"</strong> → Exponential: \(p(x) = \lambda e^{-\lambda x}\), mean \(= 1/\lambda\), \(P(X &gt; c) = e^{-\lambda c}\).</li>
+        <li><strong>"On average, how many tries"</strong> → Geometric: \(P(X = k) = (1-p)^{k-1}p\).
+          <ul>
+            <li>Counting trials <em>including</em> the success: mean \(= 1/p\)</li>
+            <li>Counting failures <em>before</em> the success: mean \(= (1-p)/p\)</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(p(x) = \class{gv}{2x}\), \(\class{gv}{0 \le x \le 1}\)</p>
+        <div class="math">$$E[X] = \int_0^1 2x^2\,dx = \tfrac23 = \class{rs}{0.667}\qquad E[X^2] = \int_0^1 2x^3\,dx = \tfrac12\qquad V = \tfrac12 - \tfrac49 = \class{rs}{0.056}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>If on average students wait until the last 2 days to start studying for an exam, what is the probability that a student starts studying before 3 days? (Note that time is continuous.)</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Let \(X\) = days before the exam a student starts. It's continuous with mean \(\class{gv}{2}\), so <strong>Exponential</strong> with \(\lambda = 1/2\).</p>
+          <p>"Before 3 days" means more than 3 days out, so \(X &gt; 3\):</p>
+          <div class="math">$$P(X &gt; 3) = \int_3^\infty \tfrac12 e^{-x/2}\,dx = \left[-e^{-x/2}\right]_3^\infty = e^{-1.5} = \class{rs}{0.223}$$</div>
+          <p class="note">If you read it as "within the last 3 days" instead, the answer is \(1 - 0.223 = 0.777\). State which reading you use.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>If on average a person needs to have 3 serious relationships before they end up with the right person, what's the probability that the first person you date is the right person? (This problem is discrete.)</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Geometric</strong>: repeated tries until the first success.</p>
+          <p>3 relationships <em>before</em> the right one means 3 failures on average:</p>
+          <div class="math">$$\frac{1-p}{p} = 3 \;\Rightarrow\; 1 - p = 3p \;\Rightarrow\; p = \tfrac14$$</div>
+          <p>\(P(\text{first is right}) = P(X = 1) = (1-p)^0\,p = \class{rs}{0.25}\)</p>
+          <p class="note">If the right person counts as one of the 3 (mean \(1/p = 3\)), you get \(p = 0.333\). State your convention.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>The time \(X\) (in hours) a student spends on a lab follows the distribution \(p(x) = \class{gv}{\tfrac38 x^2}\), \(\class{gv}{0 \le x \le 2}\). <strong>(i)</strong> Find \(E(X)\) by hand. <strong>(ii)</strong> Find \(V(X)\) by hand.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Check: \(\int_0^2 \tfrac38x^2\,dx = \tfrac38\cdot\tfrac83 = 1\) ✓</p>
+          <p>(i) \(E[X] = \int_0^2 \tfrac38 x^3\,dx = \tfrac38\cdot\tfrac{x^4}{4}\Big|_0^2 = \tfrac38\cdot4 = \class{rs}{1.5}\)</p>
+          <p>(ii) \(E[X^2] = \int_0^2 \tfrac38 x^4\,dx = \tfrac38\cdot\tfrac{32}{5} = 2.4\)</p>
+          <p>\(V(X) = 2.4 - 1.5^2 = 2.4 - 2.25 = \class{rs}{0.15}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="row" id="p2">
+  <div class="row-head"><span class="n">02</span><h2>Probability II</h2><span class="src">PPV2 p. 3</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <ul>
+        <li><strong>Marginal:</strong> \(p_X(x) = \sum_y p(x,y)\) (sum the column). Continuous: \(p(x) = \int p(x,y)\,dy\) (integrate out \(y\)).</li>
+        <li><strong>Conditional:</strong> \(P(A \mid B) = \dfrac{P(A, B)}{P(B)}\). For regions, the numerator and denominator are both double integrals.</li>
+        <li><strong>Independent</strong> iff \(p(x,y) = p(x)\,p(y)\) for <strong>every</strong> cell or point. One failing cell proves dependence.</li>
+        <li>Continuous shortcut: on a rectangle, if \(p(x,y)\) factors as \(g(x)h(y)\), they're independent. \(6xy^2 = (2x)(3y^2)\): yes. \(x + y\): no.</li>
+        <li><strong>Valid PDF:</strong> \(p \ge 0\) and it integrates to 1.</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <div class="tw"><table>
+          <thead><tr><th></th><th class="num">X = 0</th><th class="num">X = 1</th><th class="num">p<sub>Y</sub></th></tr></thead>
+          <tbody>
+            <tr><td>Y = 0</td><td class="num gv">0.2</td><td class="num gv">0.2</td><td class="num">0.4</td></tr>
+            <tr><td>Y = 1</td><td class="num gv">0.3</td><td class="num gv">0.3</td><td class="num">0.6</td></tr>
+            <tr><td>p<sub>X</sub></td><td class="num">0.5</td><td class="num">0.5</td><td class="num">1</td></tr>
+          </tbody>
+        </table></div>
+        <p>Check every cell: \(0.5\cdot0.4 = 0.2\), \(0.5\cdot0.6 = 0.3\). All match, so <span class="rs">independent</span>.</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p><strong>(a)</strong> Consider the discrete joint PMF:</p>
+        <div class="tw"><table>
+          <thead><tr><th></th><th class="num">X = 0</th><th class="num">X = 1</th></tr></thead>
+          <tbody>
+            <tr><td>Y = 0</td><td class="num gv">0.1</td><td class="num gv">0.2</td></tr>
+            <tr><td>Y = 1</td><td class="num gv">0.3</td><td class="num gv">0.1</td></tr>
+            <tr><td>Y = 2</td><td class="num gv">0.2</td><td class="num gv">0.1</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="prob">
+        <div class="label">(a)(i)</div>
+        <p>Use marginalization to find \(p_Y(1)\) and \(p_X(1)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p_Y(1) = \sum_x p(x, 1) = 0.3 + 0.1 = \class{rs}{0.4}\)</p>
+          <p>\(p_X(1) = \sum_y p(1, y) = 0.2 + 0.1 + 0.1 = \class{rs}{0.4}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(a)(ii)</div>
+        <p>Find \(P(X=1 \mid Y=0)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p_Y(0) = 0.1 + 0.2 = 0.3\)</p>
+          <p>\(P(X=1 \mid Y=0) = \dfrac{p(1, 0)}{p_Y(0)} = \dfrac{0.2}{0.3} = \class{rs}{0.667}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(a)(iii)</div>
+        <p>Determine, mathematically, if \(X\) and \(Y\) are independent.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Test one cell: \(p_X(1)\,p_Y(0) = 0.4 \cdot 0.3 = 0.12\), but \(p(1, 0) = 0.2\).</p>
+          <p>\(0.12 \ne 0.2\), so <span class="rs">not independent</span>. One failing cell is enough.</p>
+        </div></details>
+      </div>
+      <div class="setup">
+        <p><strong>(b)</strong> Consider the continuous joint PDF \(p(x,y) = \class{gv}{4xy}\) for \(\class{gv}{0 \le x \le 1,\ 0 \le y \le 1}\).</p>
+      </div>
+      <div class="prob">
+        <div class="label">(b)(i)</div>
+        <p>Find the marginal distribution \(p(x)\) and verify that it is a valid PDF that integrates to 1.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p(x) = \int_0^1 4xy\,dy = 4x\cdot\tfrac{y^2}{2}\Big|_0^1 = \class{rs}{2x}\), for \(0 \le x \le 1\)</p>
+          <p>\(2x \ge 0\) on the support, and \(\int_0^1 2x\,dx = x^2\Big|_0^1 = 1\) ✓, so it's a valid PDF.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)(ii)</div>
+        <p>Find \(P(X &lt; 0.5 \mid Y &gt; 0.5)\) and determine if \(X\) and \(Y\) are independent.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>By symmetry \(p(y) = 2y\).</p>
+          <p>Numerator: \(\int_0^{0.5}\!\int_{0.5}^1 4xy\,dy\,dx = \int_0^{0.5} 4x\cdot\tfrac{1 - 0.25}{2}\,dx = \int_0^{0.5}1.5x\,dx = 0.75\cdot0.25 = 0.1875\)</p>
+          <p>Denominator: \(P(Y &gt; 0.5) = \int_{0.5}^1 2y\,dy = 1 - 0.25 = 0.75\)</p>
+          <div class="math">$$P(X &lt; 0.5 \mid Y &gt; 0.5) = \frac{0.1875}{0.75} = \class{rs}{0.25}$$</div>
+          <p>\(p(x)p(y) = (2x)(2y) = 4xy = p(x,y)\) everywhere, so they're <span class="rs">independent</span>. Consistent check: \(P(X &lt; 0.5) = \int_0^{0.5}2x\,dx = 0.25\), the same as the conditional.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="row" id="disc">
+  <div class="row-head"><span class="n">03</span><h2>Discrete distributions</h2><span class="src">PPV2 p. 4</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="tw"><table>
+        <thead><tr><th>Name</th><th>Use when</th><th>PMF</th><th>Mean</th></tr></thead>
+        <tbody>
+          <tr><td>Bernoulli(\(\theta\))</td><td>one yes/no</td><td>\(\theta^x(1-\theta)^{1-x}\)</td><td>\(\theta\)</td></tr>
+          <tr><td>Categorical(\(\theta_k\))</td><td>one of \(K\) options, given probabilities</td><td>\(p(k) = \theta_k\)</td><td></td></tr>
+          <tr><td>Uniform(\(K\))</td><td>\(K\) options, all equally likely</td><td>\(1/K\)</td><td></td></tr>
+          <tr><td>Poisson(\(\lambda\))</td><td><strong>count</strong> in a fixed interval at an average rate</td><td>\(\dfrac{\lambda^k e^{-\lambda}}{k!}\)</td><td>\(\lambda\)</td></tr>
+          <tr><td>Geometric(\(p\))</td><td>tries until the first success</td><td>\((1-p)^{k-1}p\)</td><td>\(1/p\)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>At least one</strong> \(= 1 - P(0)\). Poisson: \(P(0) = e^{-\lambda}\).</li>
+        <li><strong>"A or B"</strong> (can't both happen): add. <strong>Independent "and":</strong> multiply.</li>
+        <li>"Identify" answers name the giveaway: a count per interval, fixed categories, yes/no, or all equally likely.</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>Calls arrive at \(\class{gv}{4}\) per hour on average, so Poisson(4).</p>
+        <div class="math">$$P(0) = e^{-4} = \class{rs}{0.018}\qquad P(\ge 1) = 1 - 0.018 = \class{rs}{0.982}\qquad P(2) = \tfrac{4^2e^{-4}}{2!} = \class{rs}{0.147}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>You run a hot dog cart outside the stadium on game days. On average, \(\class{gv}{6}\) customers order per hour. Each customer orders exactly one item according to the probabilities:</p>
+        <div class="tw"><table>
+          <thead><tr><th>Item</th><th class="num">Water</th><th class="num">Classic Dog</th><th class="num">Chili Dog</th><th class="num">Combo</th></tr></thead>
+          <tbody><tr><td>\(\theta_k\)</td><td class="num gv">0.4</td><td class="num gv">0.35</td><td class="num gv">0.2</td><td class="num gv">0.05</td></tr></tbody>
+        </table></div>
+        <p>Each customer asks for ketchup with probability \(\class{gv}{0.3}\). Each day, you pick the "sauce of the day" at random from \(\class{gv}{8}\) house sauces, all equally likely.</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Identify the distribution of each of the following, and give a one-sentence reason for each: the number of customers in an hour; the item a customer orders; whether a customer asks for ketchup; what the sauce of the day is.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Customers per hour:</strong> <span class="rs">Poisson(\(\lambda = 6\))</span>. It's a count of events in a fixed interval with a known average rate.</p>
+          <p><strong>Item ordered:</strong> <span class="rs">Categorical(0.4, 0.35, 0.2, 0.05)</span>. It's one outcome out of 4 options with unequal, given probabilities.</p>
+          <p><strong>Ketchup:</strong> <span class="rs">Bernoulli(\(\theta = 0.3\))</span>. It's a single yes/no outcome.</p>
+          <p><strong>Sauce of the day:</strong> <span class="rs">Discrete Uniform over 8</span> (Categorical with every \(\theta_k = 1/8\)). It's one of 8 options, all equally likely.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>What is the probability that there are no customer orders in an hour? What is the probability that there is at least one customer order in an hour?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$P(0) = \frac{6^0 e^{-6}}{0!} = e^{-6} = \class{rs}{0.002}\qquad P(\ge 1) = 1 - e^{-6} = \class{rs}{0.998}$$</div>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>One customer walks up. What is the probability that they order a classic or chili dog?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>One customer orders exactly one item, so the outcomes are mutually exclusive. Add them:</p>
+          <p>\(P(\text{classic or chili}) = 0.35 + 0.2 = \class{rs}{0.55}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(d)</div>
+        <p>Two customers order independently. What is the probability that neither asks for ketchup?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(P(\text{no ketchup}) = 1 - 0.3 = 0.7\) each. They're independent, so multiply:</p>
+          <p>\(0.7 \times 0.7 = \class{rs}{0.49}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="row" id="cont">
+  <div class="row-head"><span class="n">04</span><h2>Continuous distributions</h2><span class="src">PPV2 p. 5</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="tw"><table>
+        <thead><tr><th>Name</th><th>Use when</th><th>PDF</th><th>Key fact</th></tr></thead>
+        <tbody>
+          <tr><td>Uniform(\(a,b\))</td><td>"equally likely anywhere between"</td><td>\(\frac1{b-a}\)</td><td>\(P(X&gt;c) = \frac{b-c}{b-a}\)</td></tr>
+          <tr><td>Normal(\(\mu,\sigma\))</td><td>"bell-shaped", given mean and SD</td><td>\(\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)</td><td>\(\pm1\sigma \approx 68\%\), \(\pm2\sigma \approx 95\%\)</td></tr>
+          <tr><td>Exponential(\(\lambda\))</td><td>waiting time or duration, \(\ge 0\), "longer is less likely"</td><td>\(\lambda e^{-\lambda x}\)</td><td>\(F = 1 - e^{-\lambda x}\), \(P(X&gt;c) = e^{-\lambda c}\)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Exponential trap:</strong> mean \(= 1/\lambda\). "8 on average" means \(\lambda = \tfrac18\), written \(\tfrac18 e^{-x/8}\).</li>
+        <li><strong>"By hand using integration":</strong> write the integral and the antiderivative: \(\int_c^\infty \lambda e^{-\lambda x}dx = \left[-e^{-\lambda x}\right]_c^\infty = e^{-\lambda c}\)</li>
+        <li><strong>Normal</strong> has no closed form: <code>norm.cdf(b, μ, σ) - norm.cdf(a, μ, σ)</code></li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>Bus uniform on \(\class{gv}{[0, 30]}\) min: \(P(T &gt; 20) = \int_{20}^{30}\tfrac1{30}dt = \class{rs}{0.333}\)</p>
+        <p>Battery life exponential with mean \(\class{gv}{5}\) yr: \(P(X &gt; 5) = e^{-1} = \class{rs}{0.368}\)</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>Office hours start at 14:00.</p>
+        <ul>
+          <li>The TA is equally likely to arrive at any time between 14:00 and 14:20. Let \(T\) be the arrival time in minutes after 14:00.</li>
+          <li>Your walk to office hours, \(W\), is bell-shaped, with mean \(\class{gv}{15}\) minutes and standard deviation \(\class{gv}{3}\) minutes.</li>
+          <li>The student ahead of you in line takes \(S\) minutes, where sessions last \(\class{gv}{8}\) minutes on average and longer sessions are less likely.</li>
+        </ul>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Identify reasonable distributions for \(T\), \(W\), and \(S\) based on the information provided, and give a one-sentence reason for each.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(T \sim\) <span class="rs">Uniform(0, 20)</span>: equally likely at any time in a fixed window.</p>
+          <p>\(W \sim\) <span class="rs">Normal(\(\mu = 15, \sigma = 3\))</span>: bell-shaped with a given mean and SD.</p>
+          <p>\(S \sim\) <span class="rs">Exponential(\(\lambda = 1/8\))</span>: a non-negative duration where longer is less likely, with mean \(8 = 1/\lambda\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Find the probability that the TA arrives after 14:15. Find this <strong>by hand using integration</strong>.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$P(T &gt; 15) = \int_{15}^{20}\frac{1}{20}\,dt = \frac{t}{20}\Big|_{15}^{20} = \frac{20 - 15}{20} = \class{rs}{0.25}$$</div>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>What is the probability that the student ahead of you takes more than 8 minutes? Find this <strong>by hand using integration</strong>.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$P(S &gt; 8) = \int_8^\infty \frac18 e^{-s/8}\,ds = \left[-e^{-s/8}\right]_8^\infty = 0 - (-e^{-1}) = e^{-1} = \class{rs}{0.368}$$</div>
+          <p class="note">For any exponential, the chance of lasting longer than the mean is always \(e^{-1}\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(d) <span class="tag">· Python</span></div>
+        <p>Use <strong>Python</strong> to estimate the probability your walk takes between 12 and 18 minutes.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+<pre>from scipy.stats import norm
+import numpy as np
+
+# exact, from the CDF
+norm.cdf(18, loc=15, scale=3) - norm.cdf(12, loc=15, scale=3)   # 0.6827
+
+# or estimate by simulation
+w = np.random.normal(15, 3, 1_000_000)
+np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0.683</pre>
+          <p>\(P(12 &lt; W &lt; 18) = \class{rs}{0.683}\). That's \(\mu \pm 1\sigma\), so it matches the 68% rule.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="row" id="bayes">
+  <div class="row-head"><span class="n">05</span><h2>Bayes' rule</h2><span class="src">PPV2 p. 6</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <ol>
+        <li><strong>Product rule:</strong> \(p(f, e) = p(f \mid e)\,p(e)\)</li>
+        <li><strong>Total probability:</strong> \(p(f) = \sum_k p(f \mid k)\,p(k)\) (add the joint for every branch)</li>
+        <li><strong>Bayes:</strong> \(p(e \mid f) = \dfrac{p(f \mid e)\,p(e)}{p(f)}\) (one branch's joint over the total)</li>
+      </ol>
+      <p>"Not" events: \(p(\neg f \mid e) = 1 - p(f \mid e)\).</p>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(p(d) = \class{gv}{0.01}\), \(p(+ \mid d) = \class{gv}{0.9}\), \(p(+ \mid \neg d) = \class{gv}{0.05}\)</p>
+        <div class="math">$$p(+, d) = 0.009\quad p(+, \neg d) = 0.0495\quad p(+) = 0.0585\quad p(d \mid +) = \tfrac{0.009}{0.0585} = \class{rs}{0.154}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>Every student in a class either starts the homework early (event \(e\)) or late (event \(l\)):</p>
+        <ul>
+          <li>80% of students start early, \(p(e) = \class{gv}{0.8}\)</li>
+          <li>20% start late, \(p(l) = \class{gv}{0.2}\)</li>
+          <li>A student who starts early finishes on time with probability \(p(f \mid e) = \class{gv}{0.95}\)</li>
+          <li>A student who starts late finishes on time with probability \(p(f \mid l) = \class{gv}{0.5}\)</li>
+        </ul>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Find \(p(f, e)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p(f, e) = p(f \mid e)\,p(e) = 0.95 \times 0.8 = \class{rs}{0.76}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Find \(p(f, l)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p(f, l) = p(f \mid l)\,p(l) = 0.5 \times 0.2 = \class{rs}{0.1}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>Find \(p(f)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Law of total probability: \(p(f) = p(f, e) + p(f, l) = 0.76 + 0.1 = \class{rs}{0.86}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(d)</div>
+        <p>Find \(p(e \mid f)\), the probability the student started early if you know they finished on time.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$p(e \mid f) = \frac{p(f \mid e)\,p(e)}{p(f)} = \frac{0.76}{0.86} = \class{rs}{0.884}$$</div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="row" id="stats">
+  <div class="row-head"><span class="n">06</span><h2>Statistics</h2><span class="src">PPV2 p. 7</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="math">$$\bar x = \tfrac1n\textstyle\sum x_i\qquad s^2 = \dfrac{1}{\class{rs}{n-1}}\textstyle\sum(x_i - \bar x)^2\ \ (\text{sample})\qquad \sigma^2 = \dfrac{1}{\class{rs}{N}}\textstyle\sum(x_i - \mu)^2\ \ (\text{population})$$</div>
+      <ul>
+        <li><strong>Why \(n-1\):</strong> \(\bar x\) was estimated from the same data, which uses up one degree of freedom. Dividing by \(n\) would underestimate the variance; \(n-1\) makes it unbiased (Bessel's correction).</li>
+        <li>\(E[aX + b] = a\,E[X] + b\): the mean scales and shifts.</li>
+        <li>\(V(aX + b) = a^2\,V(X)\): the variance scales by \(a^2\), and the shift does nothing.</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(X = \class{gv}{(2, 4, 6, 8)}\): \(\bar x = 5\), deviations \((-3,-1,1,3)\), \(\sum = 20\). \(s^2 = 20/3 = \class{rs}{6.667}\), population \(= 20/4 = \class{rs}{5}\).</p>
+        <p>\(Y = 2X + 1\): \(\bar y = 2(5) + 1 = \class{rs}{11}\), \(s_Y^2 = 4(6.667) = \class{rs}{26.667}\)</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>Given the following two data sets, perform the ensuing operations by hand:</p>
+        <p>\(X = \class{gv}{[5, 9, 11, 15, 20]}\qquad Y = \class{gv}{[11, 23, 29, 41, 56]}\)</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Calculate <strong>by hand</strong> the empirical (sample) means.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\bar x = \frac{5 + 9 + 11 + 15 + 20}{5} = \frac{60}{5} = \class{rs}{12}\)</p>
+          <p>\(\bar y = \frac{11 + 23 + 29 + 41 + 56}{5} = \frac{160}{5} = \class{rs}{32}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Calculate the empirical (sample) variances. You may do it by hand or using Python, but establish the formula you are using below if using the latter.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Formula: \(s^2 = \frac{1}{n-1}\sum(x_i - \bar x)^2\) (Python: <code>np.var(x, ddof=1)</code>)</p>
+          <p>\(X\): deviations \((-7, -3, -1, 3, 8)\), squares \(49 + 9 + 1 + 9 + 64 = 132\). \(s_X^2 = 132/4 = \class{rs}{33}\)</p>
+          <p>\(Y\): deviations \((-21, -9, -3, 9, 24)\), squares \(441 + 81 + 9 + 81 + 576 = 1188\). \(s_Y^2 = 1188/4 = \class{rs}{297}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>Explain the key mathematical difference between the sample variance calculation from (b) and the calculation of the <strong>population</strong> variance.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>The sample variance divides by <span class="rs">\(n - 1\)</span>. The population variance divides by <span class="rs">\(N\)</span> and uses the true mean \(\mu\).</p>
+          <p>The sample uses \(\bar x\), which is computed from the same data and sits closer to it than the true mean does, so the squared deviations come out too small. Dividing by \(n - 1\) (Bessel's correction) corrects that bias. Here, dividing by 5 would give \(26.4\) and \(237.6\) instead of 33 and 297.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(d)</div>
+        <p>\(Y\) was created from \(X\) using \(Y = \class{gv}{3X - 4}\). Using your answers to (a) and (b), explain how the mean and variance change when data is multiplied by a constant and shifted. <strong>Hint:</strong> \(E(Y) = E(3X - 4)\), and \(V(Y) = V(3X-4) = E((3X-4)^2) - E(3X-4)^2\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Mean:</strong> \(E(3X - 4) = 3E(X) - 4 = 3(12) - 4 = 32\) ✓, matching (a). The mean is scaled by 3 and then shifted by \(-4\).</p>
+          <p><strong>Variance:</strong></p>
+          <div class="math">$$\begin{aligned}
+          E((3X-4)^2) &amp;= 9E(X^2) - 24E(X) + 16\\
+          E(3X-4)^2 &amp;= 9E(X)^2 - 24E(X) + 16\\
+          V(Y) &amp;= 9\left(E(X^2) - E(X)^2\right) = 9\,V(X)
+          \end{aligned}$$</div>
+          <p>\(9 \times 33 = 297\) ✓, matching (b). The variance is multiplied by \(3^2 = 9\), and the shift of \(-4\) <span class="rs">has no effect</span> because it moves every point and the mean equally.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="row" id="opt">
+  <div class="row-head"><span class="n">07</span><h2>Optimization tricks</h2><span class="src">PPV2 p. 8</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="tw"><table>
+        <thead><tr><th>Same \(\arg\max\) ✓</th><th>Changes it ✗</th></tr></thead>
+        <tbody>
+          <tr><td>apply a strictly increasing function: \(\log\), \(e^{(\cdot)}\), \((\cdot)^2\) when \(f \ge 0\)</td><td>add a term that depends on \(\theta\) (like \(+\theta^2\))</td></tr>
+          <tr><td>multiply by a <strong>positive</strong> constant</td><td>multiply by a negative constant but keep "max"</td></tr>
+          <tr><td>add a constant</td><td>switch max to min without negating</td></tr>
+          <tr><td>\(\max f \iff \min(-f)\)</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Gradient descent minimizes</strong>, so use the negative log-likelihood: \(\min_\theta\ -\log L(\theta)\).</li>
+        <li><strong>Why log:</strong> (1) a product becomes a sum, so derivatives are easy; (2) multiplying many probabilities below 1 underflows to 0, while sums of logs don't; (3) log is increasing, so the maximizer is unchanged; (4) exponents come down: \(\log\theta^4 = 4\log\theta\).</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(L(\theta) = \class{gv}{\theta^2(1-\theta)^3}\). Equivalent: \(\max 2\log\theta + 3\log(1-\theta)\), \(\min -2\log\theta - 3\log(1-\theta)\), \(\max 10L\), \(\max L + 7\). Not equivalent: \(\max L + \theta\), \(\min L\), \(\max -3L\).</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>You flip a bent coin 10 times and get 4 heads. The Bernoulli likelihood is \(L(\theta) = \class{gv}{\theta^4(1-\theta)^6}\), and the MLE solves \(\max_\theta L(\theta)\).</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Which of the following objectives are equivalent to \(\max_\theta L(\theta)\), i.e. solved by the same \(\theta\)?</p>
+        <ol>
+          <li>\(\max_\theta\ 4\log\theta + 6\log(1-\theta)\)</li>
+          <li>\(\max_\theta\ 5\,\theta^4(1-\theta)^6\)</li>
+          <li>\(\max_\theta\ \theta^4(1-\theta)^6 - 2\)</li>
+          <li>\(\max_\theta\ \theta^4(1-\theta)^6 + \theta^2\)</li>
+          <li>\(\min_\theta\ -4\log\theta - 6\log(1-\theta)\)</li>
+          <li>\(\min_\theta\ \theta^4(1-\theta)^6\)</li>
+        </ol>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>1, 2, 3, 5</strong></span></p>
+          <p>1: log is strictly increasing. 2: positive constant. 3: subtracting a constant. 5: the negative of 1, with max switched to min.</p>
+          <p>4 ✗: \(+\theta^2\) depends on \(\theta\) and changes the shape. 6 ✗: minimizes instead of maximizing (its minimum is at \(\theta = 0\) or 1).</p>
+          <p>All four equivalent ones are solved by \(\hat\theta = 4/10 = 0.4\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Which equivalent objective from (a) would you use to implement gradient descent? Why?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>Option 5</strong></span>, the negative log-likelihood \(-4\log\theta - 6\log(1-\theta)\).</p>
+          <p>Gradient descent <em>minimizes</em>, so we need a min problem. The log form has a simple derivative, \(-\frac4\theta + \frac6{1-\theta}\), with no product rule, and it stays numerically stable instead of multiplying tiny numbers.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>Why might we take the natural log in this situation, and why is taking the natural log useful for likelihood objectives in general?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Here:</strong> \(\log(\theta^4(1-\theta)^6) = 4\log\theta + 6\log(1-\theta)\). The exponents become coefficients, so the derivative is easy and setting it to 0 gives \(\hat\theta = 0.4\) directly.</p>
+          <p><strong>In general:</strong></p>
+          <ul>
+            <li>The likelihood is a product over \(n\) data points, and log turns it into a sum, which is much easier to differentiate.</li>
+            <li>A product of many probabilities below 1 underflows to 0 on a computer; a sum of logs doesn't.</li>
+            <li>log is strictly increasing, so the maximizing \(\theta\) is unchanged.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="row" id="mle1">
+  <div class="row-head"><span class="n">08</span><h2>MLE and KDE I</h2><span class="src">PPV2 p. 9</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <p><strong>MLE recipe</strong></p>
+      <ol>
+        <li>\(L(\theta) = \prod_i p(x_i \mid \theta)\)</li>
+        <li>\(\ell(\theta) = \sum_i \log p(x_i \mid \theta)\). Expand: \(\log ab = \log a + \log b\), \(\log a^k = k\log a\), \(\log e^u = u\)</li>
+        <li>Differentiate. Terms without \(\theta\) vanish.</li>
+        <li>Set it to 0</li>
+        <li>Solve for \(\hat\theta\). Plug in data last.</li>
+      </ol>
+      <div class="tw"><table>
+        <thead><tr><th>Distribution</th><th>MLE</th></tr></thead>
+        <tbody>
+          <tr><td>Bernoulli</td><td>\(\hat\theta = \#\text{successes}/n\)</td></tr>
+          <tr><td>Poisson</td><td>\(\hat\lambda = \bar x\)</td></tr>
+          <tr><td>Exponential</td><td>\(\hat\lambda = 1/\bar x\)</td></tr>
+          <tr><td>Gaussian</td><td>\(\hat\mu = \bar x\), \(\hat\sigma^2 = \tfrac1{n}\sum(x_i - \bar x)^2\)</td></tr>
+          <tr><td>Uniform(\(a,b\))</td><td>\(\hat a = \min x\), \(\hat b = \max x\)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>KDE (mixture of Gaussians)</strong></p>
+      <div class="math">$$p(x) = \frac1n\sum_{i=1}^n \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x - x_i)^2}{2\sigma^2}\right)$$</div>
+      <p>One Gaussian bump on each data point, then average. "Write out \(p(x)\)" means writing all \(n\) terms with the \(x_i\) plugged in.</p>
+      <div class="ex">
+        <div class="label">Example &middot; Exponential MLE</div>
+        <div class="math">$$\ell(\lambda) = n\log\lambda - \lambda\textstyle\sum x_i\qquad \frac{n}{\lambda} - \textstyle\sum x_i = 0\qquad \class{rs}{\hat\lambda = 1/\bar x}$$</div>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Given the likelihood of a Rayleigh distribution, \(L(x) = \class{gv}{\prod_{i=1}^n \frac{x_i}{\theta^2}e^{-x_i^2/2\theta^2}}\), write out the entire derivation for the Maximum Likelihood closed-form solution for \(\theta\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Log:</strong></p>
+          <div class="math">$$\ell(\theta) = \sum_{i=1}^n\left[\log x_i - 2\log\theta - \frac{x_i^2}{2\theta^2}\right] = \sum\log x_i - 2n\log\theta - \frac{1}{2\theta^2}\sum x_i^2$$</div>
+          <p><strong>Differentiate</strong> (the \(\sum\log x_i\) term has no \(\theta\)). Note \(\frac{d}{d\theta}\left(-\tfrac12\theta^{-2}\right) = \theta^{-3}\):</p>
+          <div class="math">$$\frac{d\ell}{d\theta} = -\frac{2n}{\theta} + \frac{\sum x_i^2}{\theta^3}$$</div>
+          <p><strong>Set to 0 and solve:</strong> multiply both sides by \(\theta^3\):</p>
+          <div class="math">$$-2n\theta^2 + \sum x_i^2 = 0 \;\Rightarrow\; \theta^2 = \frac{\sum x_i^2}{2n} \;\Rightarrow\; \class{rs}{\hat\theta = \sqrt{\frac{\sum_{i=1}^n x_i^2}{2n}}}$$</div>
+          <p>Take the positive root, since \(\theta &gt; 0\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Assume the samples \(x = \class{gv}{\{1, 5, 3, 6, 8\}}\) come from a Rayleigh distribution. Calculate the MLE for \(\theta\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(\sum x_i^2 = 1 + 25 + 9 + 36 + 64 = 135\), \(2n = 10\)</p>
+          <p>\(\hat\theta = \sqrt{135/10} = \sqrt{13.5} = \class{rs}{3.674}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>Given a dataset consisting of only 3 samples \(X = \class{gv}{\{1, 2, 5\}}\) and using \(\sigma = \class{gv}{1}\), write out \(p(x)\) according to a mixture of Gaussian KDE.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <div class="math">$$\class{rs}{p(x) = \frac13\cdot\frac{1}{\sqrt{2\pi}}\left[e^{-\frac{(x-1)^2}{2}} + e^{-\frac{(x-2)^2}{2}} + e^{-\frac{(x-5)^2}{2}}\right]}$$</div>
+          <p>Here \(n = 3\) and \(\sigma = 1\), so each term is \(\frac{1}{1\cdot\sqrt{2\pi}}e^{-(x - x_i)^2/(2\cdot1^2)}\).</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="row" id="samp1">
+  <div class="row-head"><span class="n">09</span><h2>Sampling I</h2><span class="src">PPV2 p. 10</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <p><strong>Inversion sampling</strong></p>
+      <ol>
+        <li>Find the CDF: \(F(x) = \int_{\text{low}}^{x} p(t)\,dt\)</li>
+        <li>Set \(u = F(x)\), with \(u\) the uniform(0, 1) sample</li>
+        <li>Solve for \(x = F^{-1}(u)\), keeping the root inside the support</li>
+      </ol>
+      <p><strong>Rejection sampling</strong></p>
+      <ol>
+        <li>Pick a proposal \(q(x)\) and \(k\) so that \(k\,q(x) \ge p(x)\) everywhere</li>
+        <li>Draw \(x' \sim q\)</li>
+        <li><strong>Accept with probability</strong> \(\dfrac{p(x')}{k\,q(x')}\): draw \(u \sim U(0,1)\) and accept if \(u \le\) that ratio</li>
+        <li>Accepted samples follow \(p\). Their average estimates \(E[X]\).</li>
+      </ol>
+      <p>Smallest valid \(k = \max_x p(x)/q(x)\). Overall acceptance rate \(= 1/k\).</p>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>Exponential, \(\lambda = \class{gv}{0.5}\), \(u = \class{gv}{0.3}\): \(x = -\ln(1-u)/\lambda = \class{rs}{0.713}\)</p>
+        <p>Rejection with \(p = \class{gv}{2x}\) on \([0,1]\), \(q = U(0,1)\), \(k = \class{gv}{2}\), \(x' = \class{gv}{0.3}\): accept with \(0.6/2 = \class{rs}{0.3}\)</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>Given a Rayleigh distribution of a single sample: \(p(x) = \class{gv}{\frac{x}{\theta^2}e^{-x^2/2\theta^2}}\), where \(x \ge 0\).</p>
+        <p>The true mean of the Rayleigh is \(E(X) = \int_0^\infty x\,p(x)\,dx = \sqrt{\frac{\theta^2\pi}{2}}\), where \(\theta &gt; 0\). The CDF is \(F(x) = \class{gv}{1 - e^{-\frac{x^2}{2\theta^2}}}\).</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>Given a randomly generated uniform 0 to 1 sample of \(y = \class{gv}{0.2}\), convert the sample to a sample from the Rayleigh with \(\theta = \class{gv}{2}\) using inversion sampling.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Set \(y = F(x)\) and solve for \(x\):</p>
+          <div class="math">$$y = 1 - e^{-x^2/2\theta^2} \;\Rightarrow\; \ln(1 - y) = -\frac{x^2}{2\theta^2} \;\Rightarrow\; x = \sqrt{-2\theta^2\ln(1-y)}$$</div>
+          <p>With \(\theta = 2\), \(y = 0.2\): \(x = \sqrt{-8\ln 0.8} = \sqrt{8(0.223)} = \sqrt{1.785} = \class{rs}{1.336}\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>Suppose you are conducting rejection sampling to sample from the Rayleigh with \(\theta = \class{gv}{2}\) and have produced a random sample from an exponential distribution \(q(x) = \class{gv}{\frac16 e^{-x/6}}\), scaled by \(k = \class{gv}{3}\), such that the proposed sample is \(x' = \class{gv}{5}\). What is the probability you accept the sample?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(p(5) = \frac{5}{4}e^{-25/8} = 1.25\,e^{-3.125} = 1.25(0.0439) = 0.0549\)</p>
+          <p>\(k\,q(5) = 3\cdot\frac16 e^{-5/6} = 0.5(0.4346) = 0.2173\)</p>
+          <div class="math">$$P(\text{accept}) = \frac{p(5)}{k\,q(5)} = \frac{0.0549}{0.2173} = \class{rs}{0.253}$$</div>
+          <p class="note">\(k = 3\) is valid: the largest value of \(p(x)/q(x)\) is about 2.61, so \(3q(x) \ge p(x)\) everywhere.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c) <span class="tag">· Python</span></div>
+        <p>For <strong>your choice of \(\theta\)</strong> use <strong>rejection sampling in Python</strong> to approximate \(E(X)\). Compare your answer to the true mean.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+<pre>import numpy as np
+from scipy.stats import expon
+
+theta, k = 2, 3
+p = lambda x: (x / theta**2) * np.exp(-x**2 / (2 * theta**2))
+q = lambda x: expon.pdf(x, scale=6)
+
+samples = []
+while len(samples) &lt; 10_000:
+    v = np.random.exponential(6)              # draw from q
+    if np.random.rand() * k * q(v) &lt; p(v):     # accept w.p. p / (k q)
+        samples.append(v)
+
+est  = np.mean(samples)                       # ≈ 2.52 (varies per run)
+true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
+          <p>With \(\theta = 2\), the estimate is about \(\class{rs}{2.52}\) against a true mean of \(\class{rs}{2.507}\). They're close, and the gap shrinks as you draw more samples.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="row" id="samp2">
+  <div class="row-head"><span class="n">10</span><h2>Sampling II</h2><span class="src">PPV2 p. 11</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <p><strong>Monte Carlo integration</strong></p>
+      <div class="math">$$\int_a^b f(x)\,dx \approx (b - a)\cdot\frac1N\sum_{i=1}^N f(x_i),\qquad x_i = a + (b - a)\,u_i,\ \ u_i \sim U(0,1)$$</div>
+      <ol>
+        <li><strong>Rescale</strong> each \(u_i\) onto \([a, b]\)</li>
+        <li>Evaluate \(f\) at each \(x_i\) and average</li>
+        <li>Multiply by the width \((b - a)\)</li>
+      </ol>
+      <p><strong>Inversion with a quadratic CDF:</strong> set \(F(x) = u\), rearrange to \(ax^2 + bx + c = 0\), use \(x = \frac{-b \pm\sqrt{b^2 - 4ac}}{2a}\), and keep the root inside the support.</p>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>\(\int_0^2 x^2\,dx\) (true 2.667) with \(u = \class{gv}{(0.5, 0.25)}\): \(x = (1, 0.5)\), \(f = (1, 0.25)\), estimate \(2\cdot0.625 = \class{rs}{1.25}\)</p>
+        <p>\(p(x) = \class{gv}{2x}\) on \([0,1]\): \(F = x^2\), so \(x = \sqrt u\). \(u = 0.25 \to \class{rs}{0.5}\)</p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="prob">
+        <div class="label">(a)</div>
+        <p>We want to use sampling from a uniform distribution to approximate \(\int_0^3 \class{gv}{0.5x + 2}\,dx\). If you only generated 2 samples of the values \(\class{gv}{0.2}\) and \(\class{gv}{0.3}\) from a uniform distribution (from 0 to 1), what is the estimated solution to the integral using these 2 samples?</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Rescale to \([0, 3]\): \(x = 3u = (0.6,\ 0.9)\)</p>
+          <p>\(f(0.6) = 0.3 + 2 = 2.3\), \(f(0.9) = 0.45 + 2 = 2.45\), mean \(= 2.375\)</p>
+          <div class="math">$$\int_0^3 (0.5x + 2)\,dx \approx (3 - 0)\cdot 2.375 = \class{rs}{7.125}$$</div>
+          <p class="note">Exact value: \(\left[0.25x^2 + 2x\right]_0^3 = 8.25\). Two samples give a rough estimate.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b)</div>
+        <p>You want to generate samples from the distribution \(p(x) = \class{gv}{x + 0.5}\), \(\class{gv}{0 \le x \le 1}\). Given you have generated 2 samples of the values \(\class{gv}{0.2}\) and \(\class{gv}{0.3}\) from a uniform distribution (from 0 to 1), use the inversion sampling method to transform your uniform samples into samples from \(p(x)\). <strong>Hint:</strong> first find the CDF, \(F(x)\).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>\(F(x) = \int_0^x (t + 0.5)\,dt = \frac{x^2}{2} + \frac{x}{2}\) (check: \(F(1) = 1\) ✓)</p>
+          <p>Set \(F(x) = u\): \(x^2 + x - 2u = 0\), so \(x = \frac{-1 + \sqrt{1 + 8u}}{2}\). Keep \(+\), since the other root is negative.</p>
+          <p>\(u = 0.2\): \(\frac{-1 + \sqrt{2.6}}{2} = \frac{-1 + 1.612}{2} = \class{rs}{0.306}\)</p>
+          <p>\(u = 0.3\): \(\frac{-1 + \sqrt{3.4}}{2} = \frac{-1 + 1.844}{2} = \class{rs}{0.422}\)</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="row" id="mle2">
+  <div class="row-head"><span class="n">11</span><h2>MLE and KDE II</h2><span class="src">PPV2 p. 12 · coding</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <p><strong>Gradient descent on the Gaussian NLL</strong></p>
+      <div class="math">$$\text{NLL}(\mu,\sigma) = n\log\sigma + \frac{\sum(x_i - \mu)^2}{2\sigma^2} + \text{const}$$</div>
+      <div class="math">$$\frac{\partial}{\partial\mu} = -\frac{\sum(x_i - \mu)}{\sigma^2}\qquad \frac{\partial}{\partial\sigma} = \frac{n}{\sigma} - \frac{\sum(x_i - \mu)^2}{\sigma^3}$$</div>
+      <p>Update: \(\mu \leftarrow \mu - \eta\,\partial_\mu\), \(\ \sigma \leftarrow \sigma - \eta\,\partial_\sigma\). Dividing the gradient by \(n\) keeps the step size stable. It converges to the closed form: \(\hat\mu = \bar x\), \(\hat\sigma = \sqrt{\tfrac1n\sum(x_i - \bar x)^2}\).</p>
+      <p><strong>Choosing between them:</strong> overlay both curves on a <code>density=True</code> histogram. A Gaussian is symmetric with one hump; if the data is skewed, has a long tail, or has more than one cluster, the KDE follows it better.</p>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>The <code>ds4400_playlist_clean.csv</code> file contains information about the favorite songs from the Getting to Know You survey (cleaned on HW 2). The goal is to understand the distribution of track popularity (\(x\)).</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a) <span class="tag">· Python</span></div>
+        <p>Write your own gradient descent to find the MLE of the Gaussian distribution for track popularity. Plot the curve of the distribution on the data.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+<pre>import numpy as np, pandas as pd, matplotlib.pyplot as plt
+
+y = pd.read_csv('ds4400_playlist_clean.csv').track_popularity.to_numpy()
+n = len(y)
+
+def gauss(x, mu, s):
+    return np.exp(-(x - mu)**2 / (2 * s**2)) / (s * np.sqrt(2 * np.pi))
+
+mu, s, eta = 1.0, 1.0, 0.1
+for _ in range(5000):
+    g_mu = -np.sum(y - mu) / s**2 / n
+    g_s  = (n / s - np.sum((y - mu)**2) / s**3) / n
+    mu, s = mu - eta * g_mu, s - eta * g_s
+
+xs = np.linspace(0, 20, 500)
+plt.hist(y, bins=8, density=True, alpha=.7)
+plt.plot(xs, gauss(xs, mu, s), 'r-')
+plt.show()</pre>
+          <p>With \(n = 43\) tracks, it converges to \(\hat\mu \approx \class{rs}{12.837}\) and \(\hat\sigma \approx \class{rs}{4.031}\), the same as <code>y.mean()</code> and <code>y.std()</code>.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b) <span class="tag">· Python</span></div>
+        <p>Use Kernel Density Estimation with \(\sigma = \class{gv}{1}\) to estimate the distribution for track popularity. Plot the curve of the distribution on the data.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+<pre>def kde(xs, data, s=1):
+    return np.mean(gauss(xs[:, None], data[None, :], s), axis=1)
+
+plt.hist(y, bins=8, density=True, alpha=.7)
+plt.plot(xs, kde(xs, y, 1), 'r-')
+plt.title('KDE, sigma = 1')
+plt.show()</pre>
+          <p>The KDE curve peaks sharply around 13 to 16, where most tracks are, and has small bumps near 0 to 2 for the few unpopular tracks.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c)</div>
+        <p>Make a decision on which distribution you think fits the data best.</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>The KDE fits better.</strong></span></p>
+          <p>Track popularity is strongly left-skewed (skewness about \(-2.0\)). 34 of the 43 tracks fall between 12.4 and 16.5, and a handful sit near 0 to 2.</p>
+          <p>A Gaussian is symmetric, so it spreads mass above 16.5, where no track exists, and it's too low and wide at the real peak. The KDE follows both the peak and the low tail. Its log-likelihood on the data is about \(-96\), against \(-121\) for the Gaussian. That comparison flatters the KDE somewhat, since it's scored on the same points it was built from, but the plot shows the same thing.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="row" id="fig">
+  <div class="row-head"><span class="n">12</span><h2>Density estimation from figures</h2><span class="src">PPV2 pp. 12–13</span></div>
+  <div class="row-body">
+    <div class="copy">
+      <div class="label">Lecture</div>
+      <div class="tw"><table>
+        <thead><tr><th>What the figure shows</th><th>Pick</th><th>MLE</th></tr></thead>
+        <tbody>
+          <tr><td>non-negative times, tallest bar at 0, long right tail</td><td>Exponential</td><td>\(\hat\lambda = 1/\bar x\)</td></tr>
+          <tr><td>small whole-number counts per day or hour</td><td>Poisson</td><td>\(\hat\lambda = \frac{\sum x\cdot\text{count}}{\sum\text{count}}\)</td></tr>
+          <tr><td>points spread evenly over a bounded range</td><td>Uniform</td><td>\(\hat a = \min\), \(\hat b = \max\)</td></tr>
+          <tr><td>one symmetric hump</td><td>Gaussian</td><td>\(\hat\mu = \bar x\), \(\hat\sigma^2 = \frac1n\sum(x - \bar x)^2\)</td></tr>
+          <tr><td>two or more clusters</td><td>KDE</td><td>no parameters, choose \(\sigma\)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>Answer format: name it, give one sentence on the shape that made you choose it, then compute the MLE.</li>
+        <li>Uniform: use the smallest and largest data points, not the axis limits.</li>
+        <li><strong>Bandwidth:</strong> small \(\sigma\) follows the clusters; large \(\sigma\) over-smooths into one hump, like a single Gaussian.</li>
+        <li>Handy: \(\tfrac{1}{\sqrt{2\pi}} = 0.399\), \(e^{-0.5} = 0.607\), \(e^{-2} = 0.135\).</li>
+      </ul>
+      <div class="ex">
+        <div class="label">Example</div>
+        <p>Data \(\class{gv}{\{0, 0, 10, 10\}}\). Gaussian MLE: \(\mu = 5\), \(\sigma = 5\), \(p(5) = 0.399/5 = 0.080\), the peak in the empty gap. KDE with \(\sigma = 1\): \(p(5) \approx 0\), \(p(0) = \tfrac14(2\cdot0.399) = 0.199\). <span class="rs">KDE wins.</span></p>
+      </div>
+    </div>
+    <div class="practice">
+      <div class="setup">
+        <p>By hand or in Python, use the figures and the context below to choose a distribution, with a short sentence describing why you chose it, and compute the closed-form MLE.</p>
+      </div>
+      <div class="prob">
+        <div class="label">(a) Figure A</div>
+        <p>Minutes between bike returns at a Bluebike station (\(n = \class{gv}{200}\)), with \(\bar x = \class{gv}{4.0}\).</p>
+        <figure><img src="figs/figA.png" alt="Histogram of minutes between Bluebike returns, n = 200. Counts fall steadily from about 75 in the 0 to 2 minute bin to near zero by 16 to 18 minutes." loading="lazy"></figure>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>Exponential</strong></span>: these are non-negative waiting times, the tallest bar is at 0, and counts decay with a long right tail.</p>
+          <p>\(\hat\lambda = 1/\bar x = 1/4.0 = \class{rs}{0.25}\) returns per minute, so \(p(x) = 0.25\,e^{-0.25x}\).</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(b) Table B</div>
+        <p>Number of Green Line delays per weekday over \(n = \class{gv}{20}\) days.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Delays (x)</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead>
+          <tbody><tr><td>Days</td><td class="num gv">5</td><td class="num gv">6</td><td class="num gv">5</td><td class="num gv">2</td><td class="num gv">2</td></tr></tbody>
+        </table></div>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>Poisson</strong></span>: small whole-number counts of events per fixed interval (one weekday).</p>
+          <div class="math">$$\hat\lambda = \bar x = \frac{0(5) + 1(6) + 2(5) + 3(2) + 4(2)}{20} = \frac{30}{20} = \class{rs}{1.5}$$</div>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(c) Figure C</div>
+        <p>Location along a 10 km bike path of each of 30 reported flat tires.</p>
+        <figure><img src="figs/figC.png" alt="Scatter of 30 flat-tire locations on a 10 km bike path, spread evenly between a labeled low of 0.4 km and a labeled high of 9.7 km." loading="lazy"></figure>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><span class="rs"><strong>Uniform</strong></span>: the flats are spread evenly along a bounded path, with no clustering or trend.</p>
+          <p>The MLE is the data min and max, the labeled points: \(\hat a = \class{rs}{0.4}\), \(\hat b = \class{rs}{9.7}\)</p>
+          <p>\(p(x) = \frac{1}{9.7 - 0.4} = \frac{1}{9.3} = \class{rs}{0.108}\) for \(0.4 \le x \le 9.7\)</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(d) Figure D</div>
+        <p>Commute times (minutes) for \(n = 8\) students: \(\class{gv}{8, 10, 10, 12, 48, 50, 50, 52}\). Fit a Gaussian MLE (use \(\hat\sigma = \class{gv}{20}\)) and a KDE with \(\sigma = \class{gv}{2}\). Evaluate both at \(x = 10\) and \(x = 30\). Which is better, and why? <strong>Useful values:</strong> \(\frac{1}{\sqrt{2\pi}} \approx 0.399\), \(e^{-0.5} \approx 0.607\), \(e^{-2} \approx 0.135\).</p>
+        <figure><img src="figs/figD.png" alt="Histogram of 8 commute times: one cluster of four around 8 to 12 minutes and another of four around 48 to 52 minutes, with nothing in between." loading="lazy"></figure>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p><strong>Gaussian:</strong> \(\hat\mu = 240/8 = 30\), \(\hat\sigma = 20\). Front factor \(\frac{1}{20\sqrt{2\pi}} = 0.01995\).</p>
+          <p>\(p(10) = 0.01995\,e^{-(20)^2/800} = 0.01995\,e^{-0.5} = \class{rs}{0.012}\)</p>
+          <p>\(p(30) = 0.01995\,e^{0} = \class{rs}{0.020}\)</p>
+          <p><strong>KDE, \(\sigma = 2\):</strong> each term is \(\frac{0.399}{2}e^{-(x - x_i)^2/8}\), averaged over 8.</p>
+          <p>At 10: the near points give \(e^{-4/8} + 1 + 1 + e^{-4/8} = 3.214\). The far cluster (38+ away) gives about 0. \(p(10) = \frac18(0.1995)(3.214) = \class{rs}{0.080}\)</p>
+          <p>At 30: every point is at least 18 away, \(e^{-324/8} \approx 0\), so \(p(30) \approx \class{rs}{0.000}\)</p>
+          <p><span class="rs"><strong>The KDE is better.</strong></span> The data has two clusters. The Gaussian puts its highest density at 30 minutes, where no student commutes, and gives the real cluster at 10 a low density. The KDE is high at 10 and about 0 at 30, matching the data.</p>
+        </div></details>
+      </div>
+      <div class="prob">
+        <div class="label">(e)</div>
+        <p>Repeat the KDE from (d) with \(\sigma = \class{gv}{20}\), evaluated at \(x = 10\) and \(x = 30\). Compare it to the \(\sigma = 2\) KDE. Which is better, and why? <strong>Tip:</strong> since \(\sigma = 20\) is much larger than the spread within each cluster (±2 minutes), you may treat each cluster's four points as all located at its center (10 or 50).</p>
+        <details><summary><span class="t"></span></summary><div class="ans">
+          <p>Front factor \(\frac{1}{20\sqrt{2\pi}} = 0.01995\). Four points at 10 and four at 50.</p>
+          <p>At 10: distances 0 (×4) and 40 (×4). \(e^{-1600/800} = e^{-2} = 0.135\)</p>
+          <div class="math">$$p(10) = \tfrac18(0.01995)(4\cdot1 + 4\cdot0.135) = \tfrac18(0.01995)(4.54) = \class{rs}{0.011}$$</div>
+          <p>At 30: every point is 20 away. \(e^{-400/800} = e^{-0.5} = 0.607\)</p>
+          <div class="math">$$p(30) = \tfrac18(0.01995)(8\cdot0.607) = \class{rs}{0.012}$$</div>
+          <p><span class="rs"><strong>\(\sigma = 2\) is better.</strong></span> With \(\sigma = 20\) the bumps are so wide that they merge into one hump: density at 30 (where there's no data) is higher than at 10 (where there is). It over-smooths and behaves almost like the single Gaussian from (d). \(\sigma = 2\) keeps the two clusters.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Background -->
+<section class="row" id="bg">
+  <div class="row-head bg-head"><span class="n">i</span><div><h2>Background: context, not for the sheet</h2><p>The ideas behind the formulas. Read these once so the rest makes sense.</p></div></div>
+  <div class="facts">
+    <div class="fact"><h3><span class="tag">Prob</span>PMF vs PDF</h3><p>A PMF gives actual probabilities. A PDF gives density: only areas under it are probabilities, so \(p(x)\) itself can be bigger than 1, and \(P(X = c) = 0\) for any single point.</p></div>
+    <div class="fact"><h3><span class="tag">Prob</span>The CDF does the work</h3><p>\(F(x) = P(X \le x)\). Any interval is \(P(a &lt; X &lt; b) = F(b) - F(a)\). Inversion sampling just runs the CDF backwards.</p></div>
+    <div class="fact"><h3><span class="tag">Prob</span>Joint, marginal, conditional</h3><p>The joint is the whole table. A marginal collapses one variable away. A conditional zooms into one row or column and renormalizes it to sum to 1.</p></div>
+    <div class="fact"><h3><span class="tag">Prob</span>Bayes flips the condition</h3><p>You usually know \(p(\text{evidence} \mid \text{cause})\) and want \(p(\text{cause} \mid \text{evidence})\). A rare cause can stay unlikely even after strong evidence, because the prior is small.</p></div>
+    <div class="fact"><h3><span class="tag">Dist</span>Exponential is memoryless</h3><p>\(P(X &gt; s + t \mid X &gt; s) = P(X &gt; t)\). Having waited already tells you nothing. That's why it models arrivals and waiting times, and why \(P(X &gt; \text{mean}) = e^{-1}\) always.</p></div>
+    <div class="fact"><h3><span class="tag">Dist</span>Poisson and exponential are partners</h3><p>If counts per hour are Poisson(\(\lambda\)), the time between events is Exponential(\(\lambda\)). Same rate: one counts and one waits.</p></div>
+    <div class="fact"><h3><span class="tag">Dist</span>Categorical generalizes Bernoulli</h3><p>Bernoulli is categorical with \(K = 2\). Discrete uniform is categorical with every \(\theta_k = 1/K\).</p></div>
+    <div class="fact"><h3><span class="tag">Stats</span>Sample vs population</h3><p>A population is everything; a sample is what you observed. The population variance uses the true mean, so it divides by \(N\). The sample variance uses \(\bar x\), which sits closer to the data, so it divides by \(n-1\) to correct for that.</p></div>
+    <div class="fact"><h3><span class="tag">MLE</span>What likelihood means</h3><p>\(L(\theta)\) is how probable the observed data is under each \(\theta\). The MLE is the \(\theta\) that makes your data most probable. It's a function of \(\theta\), not a distribution over it.</p></div>
+    <div class="fact"><h3><span class="tag">MLE</span>Closed form or gradient descent</h3><p>When \(d\ell/d\theta = 0\) can be solved by algebra, that's the closed form. When it can't, minimize the NLL with gradient descent: \(\theta \leftarrow \theta - \eta\,\nabla\text{NLL}\).</p></div>
+    <div class="fact"><h3><span class="tag">KDE</span>Parametric vs non-parametric</h3><p>An MLE fits a fixed shape with a few parameters. A KDE has no fixed shape: it builds the density out of the data itself. \(\sigma\) (the bandwidth) is a hyperparameter you choose, like \(\lambda\) in regularization.</p></div>
+    <div class="fact"><h3><span class="tag">Samp</span>Why sample at all</h3><p>Many integrals and expectations have no closed form. With enough samples, averages converge to the true value (law of large numbers), so sampling turns hard integrals into averages.</p></div>
+    <div class="fact"><h3><span class="tag">Samp</span>Inversion vs rejection</h3><p>Inversion needs a CDF you can invert, and uses every sample. Rejection only needs to evaluate \(p(x)\), but throws away a \(1 - 1/k\) share of proposals.</p></div>
+    <div class="fact"><h3><span class="tag">Py</span>Python you might need</h3><p><code>scipy.stats.norm.cdf(x, loc, scale)</code>, <code>np.random.uniform(0, 1, n)</code>, <code>np.random.exponential(scale, n)</code>. Population variance is <code>np.var(x)</code>; sample variance is <code>np.var(x, ddof=1)</code>.</p></div>
+    <div class="fact"><h3><span class="tag">Exam</span>Format</h3><p>Entirely handwritten. Calculator (not a phone) and one one-sided note sheet. Round to 3 decimals, simplify fully, and show work: correct answers without work get no credit.</p></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/html'] },
+  tex: { packages: { '[+]': ['html'] }, inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
