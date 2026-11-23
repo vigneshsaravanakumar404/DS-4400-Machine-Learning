@@ -116,6 +116,12 @@ figure img { display: block; width: 100%; max-width: 560px; height: auto; backgr
 .fact h3 .tag { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 .fact p { margin: 4px 0; font-size: 16px; }
 nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radius: 0; padding-top: 10px; }
+
+.plain { font-size: 17px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--rule); }
+.how { margin-top: 10px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--fg) 25%, transparent); }
+.how .label { color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+.how ol { margin: 4px 0; padding-left: 22px; }
+.how li { margin: 3px 0; }
 </style>
 
 <div class="shell">
@@ -139,7 +145,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
 </nav>
 
 <main>
-<p class="intro">Each section has the lecture card on the left (copy it onto your note sheet) and every problem from Practice Problems Volume II on the right, in order. Try each one on paper before you open the answer. Round to 3 decimals and show every step: the exam gives no credit for a bare answer.</p>
+<p class="intro">Each section has the lecture card on the left (copy it onto your note sheet) and every problem from Practice Problems Volume II on the right, in order. Each problem has a short <strong>How to do it</strong> plan: read it, try the problem on paper, then open the answer to check. Round to 3 decimals and show every step: the exam gives no credit for a bare answer.</p>
 
 <!-- 01 -->
 <section class="row" id="p1">
@@ -147,6 +153,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">A PDF \(p(x)\) is a curve, and <strong>area under it is probability</strong>. \(E[X]\) is the balance point of that curve: every \(x\) weighted by how likely it is. \(V(X)\) is how spread out it is: the average squared distance from that balance point. For word problems, name what \(X\) is, pick the distribution from the story, then turn the question into an inequality on \(X\).</p>
       <div class="math">$$E[X] = \int x\,p(x)\,dx \qquad E[X^2] = \int x^2\,p(x)\,dx \qquad V(X) = E[X^2] - E[X]^2$$</div>
       <ul>
         <li>Integrate over the <strong>support only</strong>. Discrete: swap \(\int\cdot\,dx\) for \(\sum\).</li>
@@ -168,6 +175,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)</div>
         <p>If on average students wait until the last 2 days to start studying for an exam, what is the probability that a student starts studying before 3 days? (Note that time is continuous.)</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Name \(X\): the number of days before the exam that a student starts.</li><li>Continuous time and "on average 2" → Exponential. Since mean \(= 1/\lambda\), \(\lambda = 1/2\).</li><li>Translate the words: starting <em>before</em> 3 days out means starting further away, so \(X &gt; 3\).</li><li>Probability = area under the PDF from 3 to \(\infty\). Integrate, or use the shortcut \(P(X &gt; c) = e^{-\lambda c}\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Let \(X\) = days before the exam a student starts. It's continuous with mean \(\class{gv}{2}\), so <strong>Exponential</strong> with \(\lambda = 1/2\).</p>
           <p>"Before 3 days" means more than 3 days out, so \(X &gt; 3\):</p>
@@ -178,6 +186,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(b)</div>
         <p>If on average a person needs to have 3 serious relationships before they end up with the right person, what's the probability that the first person you date is the right person? (This problem is discrete.)</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Repeated tries with the same chance of success each time, until the first success → Geometric.</li><li>Use the average to find \(p\). Decide whether the "3" counts only the failures (mean \(= (1-p)/p\)) or all tries (mean \(= 1/p\)), then solve for \(p\).</li><li>"The first person is the right one" = success on try 1 = \(P(X = 1) = p\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Geometric</strong>: repeated tries until the first success.</p>
           <p>3 relationships <em>before</em> the right one means 3 failures on average:</p>
@@ -189,6 +198,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(c)</div>
         <p>The time \(X\) (in hours) a student spends on a lab follows the distribution \(p(x) = \class{gv}{\tfrac38 x^2}\), \(\class{gv}{0 \le x \le 2}\). <strong>(i)</strong> Find \(E(X)\) by hand. <strong>(ii)</strong> Find \(V(X)\) by hand.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Sanity check: does \(\int_0^2 p(x)\,dx = 1\)?</li><li>\(E[X]\): multiply the PDF by \(x\) and integrate from 0 to 2. Power rule: \(\int x^n dx = \frac{x^{n+1}}{n+1}\).</li><li>\(V(X)\): find \(E[X^2]\) the same way (multiply by \(x^2\)), then use \(V = E[X^2] - E[X]^2\). That shortcut is faster than integrating \((x - \mu)^2\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Check: \(\int_0^2 \tfrac38x^2\,dx = \tfrac38\cdot\tfrac83 = 1\) ✓</p>
           <p>(i) \(E[X] = \int_0^2 \tfrac38 x^3\,dx = \tfrac38\cdot\tfrac{x^4}{4}\Big|_0^2 = \tfrac38\cdot4 = \class{rs}{1.5}\)</p>
@@ -206,6 +216,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain"><strong>Joint</strong> = both things at once (the whole table). <strong>Marginal</strong> = one thing, ignoring the other: add up everywhere it happens. <strong>Conditional</strong> = zoom into the world where B happened and ask what fraction of it has A. <strong>Independent</strong> = knowing one tells you nothing about the other, which means joint = (marginal × marginal) everywhere.</p>
       <ul>
         <li><strong>Marginal:</strong> \(p_X(x) = \sum_y p(x,y)\) (sum the column). Continuous: \(p(x) = \int p(x,y)\,dy\) (integrate out \(y\)).</li>
         <li><strong>Conditional:</strong> \(P(A \mid B) = \dfrac{P(A, B)}{P(B)}\). For regions, the numerator and denominator are both double integrals.</li>
@@ -241,6 +252,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)(i)</div>
         <p>Use marginalization to find \(p_Y(1)\) and \(p_X(1)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>\(p_Y(1)\) means "Y = 1, with any X": add across the Y = 1 row.</li><li>\(p_X(1)\) means "X = 1, with any Y": add down the X = 1 column.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p_Y(1) = \sum_x p(x, 1) = 0.3 + 0.1 = \class{rs}{0.4}\)</p>
           <p>\(p_X(1) = \sum_y p(1, y) = 0.2 + 0.1 + 0.1 = \class{rs}{0.4}\)</p>
@@ -249,6 +261,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)(ii)</div>
         <p>Find \(P(X=1 \mid Y=0)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The condition \(Y = 0\) shrinks your world to the Y = 0 row.</li><li>Divide the cell you want (X = 1, Y = 0) by that row's total \(p_Y(0)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p_Y(0) = 0.1 + 0.2 = 0.3\)</p>
           <p>\(P(X=1 \mid Y=0) = \dfrac{p(1, 0)}{p_Y(0)} = \dfrac{0.2}{0.3} = \class{rs}{0.667}\)</p>
@@ -257,6 +270,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)(iii)</div>
         <p>Determine, mathematically, if \(X\) and \(Y\) are independent.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Get both marginals (row totals and column totals).</li><li>Pick a cell and check: does it equal (its column total) × (its row total)?</li><li>One cell that fails proves they're dependent. To prove independence, every cell has to pass.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Test one cell: \(p_X(1)\,p_Y(0) = 0.4 \cdot 0.3 = 0.12\), but \(p(1, 0) = 0.2\).</p>
           <p>\(0.12 \ne 0.2\), so <span class="rs">not independent</span>. One failing cell is enough.</p>
@@ -268,6 +282,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(b)(i)</div>
         <p>Find the marginal distribution \(p(x)\) and verify that it is a valid PDF that integrates to 1.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>"Marginal of \(x\)" = remove \(y\) by integrating it out over its full range, 0 to 1. Treat \(x\) as a constant while you integrate.</li><li>Check validity: is the result \(\ge 0\), and does it integrate to 1 over \(0 \le x \le 1\)?</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p(x) = \int_0^1 4xy\,dy = 4x\cdot\tfrac{y^2}{2}\Big|_0^1 = \class{rs}{2x}\), for \(0 \le x \le 1\)</p>
           <p>\(2x \ge 0\) on the support, and \(\int_0^1 2x\,dx = x^2\Big|_0^1 = 1\) ✓, so it's a valid PDF.</p>
@@ -276,6 +291,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(b)(ii)</div>
         <p>Find \(P(X &lt; 0.5 \mid Y &gt; 0.5)\) and determine if \(X\) and \(Y\) are independent.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Conditional = (probability of both) ÷ (probability of the condition).</li><li>Numerator: a double integral of \(4xy\) with \(y\) from 0.5 to 1 (do this inner one first, \(x\) held constant), then \(x\) from 0 to 0.5.</li><li>Denominator: \(P(Y &gt; 0.5)\), using the marginal \(p(y)\).</li><li>Independence: multiply \(p(x)\,p(y)\). Do you get \(4xy\) back? Check: if they're independent, the condition shouldn't matter, so your answer should equal \(P(X &lt; 0.5)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>By symmetry \(p(y) = 2y\).</p>
           <p>Numerator: \(\int_0^{0.5}\!\int_{0.5}^1 4xy\,dy\,dx = \int_0^{0.5} 4x\cdot\tfrac{1 - 0.25}{2}\,dx = \int_0^{0.5}1.5x\,dx = 0.75\cdot0.25 = 0.1875\)</p>
@@ -294,6 +310,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">Every named distribution is a <strong>story</strong>. Learn the story and the word problem tells you which one to use. Counting events in a time window → Poisson. Picking one of several labeled options → Categorical. One yes/no → Bernoulli. All options equally likely → Uniform.</p>
       <div class="tw"><table>
         <thead><tr><th>Name</th><th>Use when</th><th>PMF</th><th>Mean</th></tr></thead>
         <tbody>
@@ -327,6 +344,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)</div>
         <p>Identify the distribution of each of the following, and give a one-sentence reason for each: the number of customers in an hour; the item a customer orders; whether a customer asks for ketchup; what the sauce of the day is.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>For each bullet, ask: is it a <strong>count</strong> (0, 1, 2, … events in a time window)? <strong>One choice from a list</strong> with given probabilities? A single <strong>yes/no</strong>? Options that are all <strong>equally likely</strong>?</li><li>Write the distribution with its parameter from the setup, plus one sentence naming the feature that gave it away.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Customers per hour:</strong> <span class="rs">Poisson(\(\lambda = 6\))</span>. It's a count of events in a fixed interval with a known average rate.</p>
           <p><strong>Item ordered:</strong> <span class="rs">Categorical(0.4, 0.35, 0.2, 0.05)</span>. It's one outcome out of 4 options with unequal, given probabilities.</p>
@@ -337,6 +355,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(b)</div>
         <p>What is the probability that there are no customer orders in an hour? What is the probability that there is at least one customer order in an hour?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Customers per hour is Poisson with \(\lambda = 6\). Plug \(k = 0\) into \(\frac{\lambda^k e^{-\lambda}}{k!}\), remembering \(6^0 = 1\) and \(0! = 1\).</li><li>"At least one" is everything except zero, so use the complement: \(1 - P(0)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <div class="math">$$P(0) = \frac{6^0 e^{-6}}{0!} = e^{-6} = \class{rs}{0.002}\qquad P(\ge 1) = 1 - e^{-6} = \class{rs}{0.998}$$</div>
         </div></details>
@@ -344,6 +363,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(c)</div>
         <p>One customer walks up. What is the probability that they order a classic or chili dog?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>One customer orders exactly one item, so classic and chili can't both happen.</li><li>For outcomes that can't happen together, "or" means add their \(\theta\) values.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>One customer orders exactly one item, so the outcomes are mutually exclusive. Add them:</p>
           <p>\(P(\text{classic or chili}) = 0.35 + 0.2 = \class{rs}{0.55}\)</p>
@@ -352,6 +372,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(d)</div>
         <p>Two customers order independently. What is the probability that neither asks for ketchup?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Find the chance that one customer does <em>not</em> ask: \(1 - 0.3\).</li><li>The customers are independent, so "neither" means multiply the two "no" probabilities.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(P(\text{no ketchup}) = 1 - 0.3 = 0.7\) each. They're independent, so multiply:</p>
           <p>\(0.7 \times 0.7 = \class{rs}{0.49}\)</p>
@@ -367,6 +388,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">Same idea as discrete, except probabilities are <strong>areas under a curve</strong>. Uniform is a flat box. Normal is a bell. Exponential starts high at 0 and decays, which is why it fits waiting times. To get a probability, integrate the PDF over the range the question asks about.</p>
       <div class="tw"><table>
         <thead><tr><th>Name</th><th>Use when</th><th>PDF</th><th>Key fact</th></tr></thead>
         <tbody>
@@ -398,6 +420,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(a)</div>
         <p>Identify reasonable distributions for \(T\), \(W\), and \(S\) based on the information provided, and give a one-sentence reason for each.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Match each bullet to a shape. "Equally likely between" is flat → Uniform on that window.</li><li>"Bell-shaped with a mean and SD" → Normal with those values.</li><li>"Average of 8, longer is less likely" → Exponential with \(\lambda = 1/\text{mean}\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(T \sim\) <span class="rs">Uniform(0, 20)</span>: equally likely at any time in a fixed window.</p>
           <p>\(W \sim\) <span class="rs">Normal(\(\mu = 15, \sigma = 3\))</span>: bell-shaped with a given mean and SD.</p>
@@ -407,6 +430,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(b)</div>
         <p>Find the probability that the TA arrives after 14:15. Find this <strong>by hand using integration</strong>.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Uniform on \([0, 20]\) has height \(1/20\). "After 14:15" means \(T &gt; 15\).</li><li>Integrate \(1/20\) from 15 to 20. For a flat box, that's just width × height.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <div class="math">$$P(T &gt; 15) = \int_{15}^{20}\frac{1}{20}\,dt = \frac{t}{20}\Big|_{15}^{20} = \frac{20 - 15}{20} = \class{rs}{0.25}$$</div>
         </div></details>
@@ -414,6 +438,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(c)</div>
         <p>What is the probability that the student ahead of you takes more than 8 minutes? Find this <strong>by hand using integration</strong>.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The PDF is \(\frac18 e^{-s/8}\). Integrate it from 8 to \(\infty\).</li><li>The antiderivative of \(\lambda e^{-\lambda s}\) is \(-e^{-\lambda s}\), which equals 0 at \(\infty\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <div class="math">$$P(S &gt; 8) = \int_8^\infty \frac18 e^{-s/8}\,ds = \left[-e^{-s/8}\right]_8^\infty = 0 - (-e^{-1}) = e^{-1} = \class{rs}{0.368}$$</div>
           <p class="note">For any exponential, the chance of lasting longer than the mean is always \(e^{-1}\).</p>
@@ -422,6 +447,7 @@ nav.index a.bg { margin-top: 8px; border-top: 1px solid var(--rule); border-radi
       <div class="prob">
         <div class="label">(d) <span class="tag">· Python</span></div>
         <p>Use <strong>Python</strong> to estimate the probability your walk takes between 12 and 18 minutes.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The Normal can't be integrated by hand, so use the CDF: \(P(12 &lt; W &lt; 18) = F(18) - F(12)\) with <code>norm.cdf</code>.</li><li>Notice that 12 and 18 are \(\mu \pm \sigma\), so expect about 68%.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
 <pre>from scipy.stats import norm
 import numpy as np
@@ -445,6 +471,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">You know how likely finishing is <em>given</em> how a student started, but you want the reverse: how they started given that they finished. Draw a tree that branches on early/late, then finished/not. <strong>Multiply along a branch</strong> to get a joint, <strong>add branches</strong> to get a total, and <strong>divide</strong> to flip the condition.</p>
       <ol>
         <li><strong>Product rule:</strong> \(p(f, e) = p(f \mid e)\,p(e)\)</li>
         <li><strong>Total probability:</strong> \(p(f) = \sum_k p(f \mid k)\,p(k)\) (add the joint for every branch)</li>
@@ -470,6 +497,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(a)</div>
         <p>Find \(p(f, e)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>"Finished AND early" means walking the early branch, then the finish branch.</li><li>Multiply along the path: \(p(e) \times p(f \mid e)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p(f, e) = p(f \mid e)\,p(e) = 0.95 \times 0.8 = \class{rs}{0.76}\)</p>
         </div></details>
@@ -477,6 +505,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(b)</div>
         <p>Find \(p(f, l)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Same as (a), but on the late branch: \(p(l) \times p(f \mid l)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p(f, l) = p(f \mid l)\,p(l) = 0.5 \times 0.2 = \class{rs}{0.1}\)</p>
         </div></details>
@@ -484,6 +513,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(c)</div>
         <p>Find \(p(f)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>There are two ways to finish (early or late), and they don't overlap.</li><li>Add the two joints from (a) and (b). That's the law of total probability.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Law of total probability: \(p(f) = p(f, e) + p(f, l) = 0.76 + 0.1 = \class{rs}{0.86}\)</p>
         </div></details>
@@ -491,6 +521,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(d)</div>
         <p>Find \(p(e \mid f)\), the probability the student started early if you know they finished on time.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Of all the students who finished (c), what fraction came through the early branch (a)?</li><li>Divide (a) by (c). That division is Bayes' rule.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <div class="math">$$p(e \mid f) = \frac{p(f \mid e)\,p(e)}{p(f)} = \frac{0.76}{0.86} = \class{rs}{0.884}$$</div>
         </div></details>
@@ -505,6 +536,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">The <strong>mean</strong> is the center. The <strong>variance</strong> is the spread: the average squared distance from the mean. Sample formulas divide by \(n-1\) because you're estimating from a sample, not measuring the whole population.</p>
       <div class="math">$$\bar x = \tfrac1n\textstyle\sum x_i\qquad s^2 = \dfrac{1}{\class{rs}{n-1}}\textstyle\sum(x_i - \bar x)^2\ \ (\text{sample})\qquad \sigma^2 = \dfrac{1}{\class{rs}{N}}\textstyle\sum(x_i - \mu)^2\ \ (\text{population})$$</div>
       <ul>
         <li><strong>Why \(n-1\):</strong> \(\bar x\) was estimated from the same data, which uses up one degree of freedom. Dividing by \(n\) would underestimate the variance; \(n-1\) makes it unbiased (Bessel's correction).</li>
@@ -525,6 +557,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(a)</div>
         <p>Calculate <strong>by hand</strong> the empirical (sample) means.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Add up the values and divide by how many there are (5). Do it for \(X\) and for \(Y\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(\bar x = \frac{5 + 9 + 11 + 15 + 20}{5} = \frac{60}{5} = \class{rs}{12}\)</p>
           <p>\(\bar y = \frac{11 + 23 + 29 + 41 + 56}{5} = \frac{160}{5} = \class{rs}{32}\)</p>
@@ -533,6 +566,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(b)</div>
         <p>Calculate the empirical (sample) variances. You may do it by hand or using Python, but establish the formula you are using below if using the latter.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Make a small table with columns \(x\), \(x - \bar x\), \((x - \bar x)^2\).</li><li>Add up the last column and divide by \(n - 1 = 4\). Repeat for \(Y\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Formula: \(s^2 = \frac{1}{n-1}\sum(x_i - \bar x)^2\) (Python: <code>np.var(x, ddof=1)</code>)</p>
           <p>\(X\): deviations \((-7, -3, -1, 3, 8)\), squares \(49 + 9 + 1 + 9 + 64 = 132\). \(s_X^2 = 132/4 = \class{rs}{33}\)</p>
@@ -542,6 +576,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(c)</div>
         <p>Explain the key mathematical difference between the sample variance calculation from (b) and the calculation of the <strong>population</strong> variance.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Point to the denominator (\(n-1\) vs \(N\)) and to which mean is used (\(\bar x\) vs \(\mu\)).</li><li>Explain why: \(\bar x\) is fit to these same points, so the deviations come out slightly too small, and \(n - 1\) corrects that.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>The sample variance divides by <span class="rs">\(n - 1\)</span>. The population variance divides by <span class="rs">\(N\)</span> and uses the true mean \(\mu\).</p>
           <p>The sample uses \(\bar x\), which is computed from the same data and sits closer to it than the true mean does, so the squared deviations come out too small. Dividing by \(n - 1\) (Bessel's correction) corrects that bias. Here, dividing by 5 would give \(26.4\) and \(237.6\) instead of 33 and 297.</p>
@@ -550,6 +585,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(d)</div>
         <p>\(Y\) was created from \(X\) using \(Y = \class{gv}{3X - 4}\). Using your answers to (a) and (b), explain how the mean and variance change when data is multiplied by a constant and shifted. <strong>Hint:</strong> \(E(Y) = E(3X - 4)\), and \(V(Y) = V(3X-4) = E((3X-4)^2) - E(3X-4)^2\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Compare your numbers: is \(\bar y = 3\bar x - 4\)? Is \(s_Y^2 = 9\,s_X^2\)?</li><li>Prove it with the hint: expand \((3X-4)^2 = 9X^2 - 24X + 16\) and take expectations. Expand \((3E[X] - 4)^2\) too.</li><li>Subtract. Everything cancels except \(9(E[X^2] - E[X]^2) = 9V(X)\). Then state in words what scaling and shifting do.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Mean:</strong> \(E(3X - 4) = 3E(X) - 4 = 3(12) - 4 = 32\) ✓, matching (a). The mean is scaled by 3 and then shifted by \(-4\).</p>
           <p><strong>Variance:</strong></p>
@@ -571,6 +607,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">Think of the objective as a hill. The MLE is <strong>where</strong> the top is (the \(\theta\)), not how tall the hill is. Any change that keeps the top in the same spot gives an equivalent problem. Stretching or lifting the hill is safe. Adding something that depends on \(\theta\) tilts it and moves the top.</p>
       <div class="tw"><table>
         <thead><tr><th>Same \(\arg\max\) ✓</th><th>Changes it ✗</th></tr></thead>
         <tbody>
@@ -604,6 +641,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
           <li>\(\min_\theta\ -4\log\theta - 6\log(1-\theta)\)</li>
           <li>\(\min_\theta\ \theta^4(1-\theta)^6\)</li>
         </ol>
+        <div class="how"><div class="label">How to do it</div><ol><li>For each option, ask whether it (i) applied an increasing function like log, (ii) multiplied by a positive number, (iii) added or subtracted a constant, or (iv) flipped the sign <em>and</em> switched max↔min.</li><li>Any of those keeps the same \(\theta\).</li><li>Adding a term with \(\theta\) in it, or switching max↔min without flipping the sign, changes it.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>1, 2, 3, 5</strong></span></p>
           <p>1: log is strictly increasing. 2: positive constant. 3: subtracting a constant. 5: the negative of 1, with max switched to min.</p>
@@ -614,6 +652,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(b)</div>
         <p>Which equivalent objective from (a) would you use to implement gradient descent? Why?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Gradient descent walks downhill, so pick a <strong>min</strong> problem from your equivalent list.</li><li>Among those, the log version is the one that's easy to differentiate.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>Option 5</strong></span>, the negative log-likelihood \(-4\log\theta - 6\log(1-\theta)\).</p>
           <p>Gradient descent <em>minimizes</em>, so we need a min problem. The log form has a simple derivative, \(-\frac4\theta + \frac6{1-\theta}\), with no product rule, and it stays numerically stable instead of multiplying tiny numbers.</p>
@@ -622,6 +661,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(c)</div>
         <p>Why might we take the natural log in this situation, and why is taking the natural log useful for likelihood objectives in general?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Show what log does to this specific \(L\): the exponents become multipliers.</li><li>Then give the general reasons: a product becomes a sum, it avoids numeric underflow, and the argmax doesn't change.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Here:</strong> \(\log(\theta^4(1-\theta)^6) = 4\log\theta + 6\log(1-\theta)\). The exponents become coefficients, so the derivative is easy and setting it to 0 gives \(\hat\theta = 0.4\) directly.</p>
           <p><strong>In general:</strong></p>
@@ -642,6 +682,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">MLE asks: <strong>which \(\theta\) makes the data I actually saw most likely?</strong> Write the probability of all the data as a product, take the log so it becomes a sum, differentiate, set it to 0 (the top of the hill), and solve for \(\theta\). KDE skips choosing a formula: put a small bell curve on every data point and average them.</p>
       <p><strong>MLE recipe</strong></p>
       <ol>
         <li>\(L(\theta) = \prod_i p(x_i \mid \theta)\)</li>
@@ -672,6 +713,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(a)</div>
         <p>Given the likelihood of a Rayleigh distribution, \(L(x) = \class{gv}{\prod_{i=1}^n \frac{x_i}{\theta^2}e^{-x_i^2/2\theta^2}}\), write out the entire derivation for the Maximum Likelihood closed-form solution for \(\theta\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Take the log of the product. It becomes a sum of the logs of each factor.</li><li>Split each term: \(\log\frac{x_i}{\theta^2} = \log x_i - 2\log\theta\), and \(\log e^{(\cdot)}\) is just the exponent.</li><li>Pull \(\theta\) out of the sums. Then differentiate with respect to \(\theta\): the \(\log x_i\) term becomes 0, and use the power rule on \(\theta^{-2}\).</li><li>Set the derivative to 0, multiply through by \(\theta^3\) to clear fractions, solve for \(\theta\), and keep the positive root.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Log:</strong></p>
           <div class="math">$$\ell(\theta) = \sum_{i=1}^n\left[\log x_i - 2\log\theta - \frac{x_i^2}{2\theta^2}\right] = \sum\log x_i - 2n\log\theta - \frac{1}{2\theta^2}\sum x_i^2$$</div>
@@ -685,6 +727,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(b)</div>
         <p>Assume the samples \(x = \class{gv}{\{1, 5, 3, 6, 8\}}\) come from a Rayleigh distribution. Calculate the MLE for \(\theta\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Plug the data into your formula from (a): square each sample, add them, divide by \(2n\), then take the square root.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(\sum x_i^2 = 1 + 25 + 9 + 36 + 64 = 135\), \(2n = 10\)</p>
           <p>\(\hat\theta = \sqrt{135/10} = \sqrt{13.5} = \class{rs}{3.674}\)</p>
@@ -693,6 +736,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(c)</div>
         <p>Given a dataset consisting of only 3 samples \(X = \class{gv}{\{1, 2, 5\}}\) and using \(\sigma = \class{gv}{1}\), write out \(p(x)\) according to a mixture of Gaussian KDE.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Write one Gaussian term per data point, centered at that point, with \(\sigma = 1\).</li><li>Add the three terms and multiply by \(1/n = 1/3\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <div class="math">$$\class{rs}{p(x) = \frac13\cdot\frac{1}{\sqrt{2\pi}}\left[e^{-\frac{(x-1)^2}{2}} + e^{-\frac{(x-2)^2}{2}} + e^{-\frac{(x-5)^2}{2}}\right]}$$</div>
           <p>Here \(n = 3\) and \(\sigma = 1\), so each term is \(\frac{1}{1\cdot\sqrt{2\pi}}e^{-(x - x_i)^2/(2\cdot1^2)}\).</p>
@@ -708,6 +752,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">Computers only produce uniform random numbers between 0 and 1. Sampling turns those into numbers from the distribution you want. <strong>Inversion</strong> runs the CDF backwards. <strong>Rejection</strong> proposes from an easy distribution and keeps each proposal with a probability that corrects for the difference.</p>
       <p><strong>Inversion sampling</strong></p>
       <ol>
         <li>Find the CDF: \(F(x) = \int_{\text{low}}^{x} p(t)\,dt\)</li>
@@ -736,6 +781,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(a)</div>
         <p>Given a randomly generated uniform 0 to 1 sample of \(y = \class{gv}{0.2}\), convert the sample to a sample from the Rayleigh with \(\theta = \class{gv}{2}\) using inversion sampling.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The CDF maps \(x\) to a number in \([0, 1]\). Inversion goes backwards.</li><li>Set \(F(x) = y\), then solve for \(x\): isolate the exponential, take \(\ln\) of both sides, solve for \(x^2\), and take the square root.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Set \(y = F(x)\) and solve for \(x\):</p>
           <div class="math">$$y = 1 - e^{-x^2/2\theta^2} \;\Rightarrow\; \ln(1 - y) = -\frac{x^2}{2\theta^2} \;\Rightarrow\; x = \sqrt{-2\theta^2\ln(1-y)}$$</div>
@@ -745,6 +791,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(b)</div>
         <p>Suppose you are conducting rejection sampling to sample from the Rayleigh with \(\theta = \class{gv}{2}\) and have produced a random sample from an exponential distribution \(q(x) = \class{gv}{\frac16 e^{-x/6}}\), scaled by \(k = \class{gv}{3}\), such that the proposed sample is \(x' = \class{gv}{5}\). What is the probability you accept the sample?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Evaluate the target \(p(x')\) at \(x' = 5\) with \(\theta = 2\).</li><li>Evaluate \(k\,q(x')\) at 5.</li><li>Divide the first by the second. That ratio is the probability of accepting.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(p(5) = \frac{5}{4}e^{-25/8} = 1.25\,e^{-3.125} = 1.25(0.0439) = 0.0549\)</p>
           <p>\(k\,q(5) = 3\cdot\frac16 e^{-5/6} = 0.5(0.4346) = 0.2173\)</p>
@@ -755,6 +802,7 @@ np.mean((w &gt; 12) &amp; (w &lt; 18))                                   # ≈ 0
       <div class="prob">
         <div class="label">(c) <span class="tag">· Python</span></div>
         <p>For <strong>your choice of \(\theta\)</strong> use <strong>rejection sampling in Python</strong> to approximate \(E(X)\). Compare your answer to the true mean.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Loop: draw a proposal \(x'\) from \(q\), draw \(u\) from \(U(0,1)\), and keep \(x'\) if \(u \cdot k\,q(x') &lt; p(x')\).</li><li>After collecting many kept samples, average them and compare the result to \(\sqrt{\theta^2\pi/2}\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
 <pre>import numpy as np
 from scipy.stats import expon
@@ -784,6 +832,7 @@ true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">An integral equals <strong>(width) × (average height of the function)</strong>. Monte Carlo estimates the average height by evaluating the function at random points. Inversion with a quadratic CDF works like any inversion, plus the quadratic formula.</p>
       <p><strong>Monte Carlo integration</strong></p>
       <div class="math">$$\int_a^b f(x)\,dx \approx (b - a)\cdot\frac1N\sum_{i=1}^N f(x_i),\qquad x_i = a + (b - a)\,u_i,\ \ u_i \sim U(0,1)$$</div>
       <ol>
@@ -802,6 +851,7 @@ true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
       <div class="prob">
         <div class="label">(a)</div>
         <p>We want to use sampling from a uniform distribution to approximate \(\int_0^3 \class{gv}{0.5x + 2}\,dx\). If you only generated 2 samples of the values \(\class{gv}{0.2}\) and \(\class{gv}{0.3}\) from a uniform distribution (from 0 to 1), what is the estimated solution to the integral using these 2 samples?</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The random numbers are on \([0, 1]\), but the integral runs over \([0, 3]\), so stretch them: \(x = 3u\).</li><li>Evaluate \(f\) at each \(x\) and average the results.</li><li>Multiply by the width of the interval (3).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Rescale to \([0, 3]\): \(x = 3u = (0.6,\ 0.9)\)</p>
           <p>\(f(0.6) = 0.3 + 2 = 2.3\), \(f(0.9) = 0.45 + 2 = 2.45\), mean \(= 2.375\)</p>
@@ -812,6 +862,7 @@ true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
       <div class="prob">
         <div class="label">(b)</div>
         <p>You want to generate samples from the distribution \(p(x) = \class{gv}{x + 0.5}\), \(\class{gv}{0 \le x \le 1}\). Given you have generated 2 samples of the values \(\class{gv}{0.2}\) and \(\class{gv}{0.3}\) from a uniform distribution (from 0 to 1), use the inversion sampling method to transform your uniform samples into samples from \(p(x)\). <strong>Hint:</strong> first find the CDF, \(F(x)\).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>The CDF is the integral of \(p\) from 0 to \(x\).</li><li>Set it equal to \(u\) and rearrange into \(ax^2 + bx + c = 0\).</li><li>Use the quadratic formula and keep the root that lands between 0 and 1. Plug in each \(u\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>\(F(x) = \int_0^x (t + 0.5)\,dt = \frac{x^2}{2} + \frac{x}{2}\) (check: \(F(1) = 1\) ✓)</p>
           <p>Set \(F(x) = u\): \(x^2 + x - 2u = 0\), so \(x = \frac{-1 + \sqrt{1 + 8u}}{2}\). Keep \(+\), since the other root is negative.</p>
@@ -829,6 +880,7 @@ true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">This is the same MLE as before, but instead of solving "derivative = 0" by hand, the computer <strong>walks downhill</strong> on the negative log-likelihood until it reaches the bottom. KDE builds the curve straight from the data. Then you compare both curves against a histogram.</p>
       <p><strong>Gradient descent on the Gaussian NLL</strong></p>
       <div class="math">$$\text{NLL}(\mu,\sigma) = n\log\sigma + \frac{\sum(x_i - \mu)^2}{2\sigma^2} + \text{const}$$</div>
       <div class="math">$$\frac{\partial}{\partial\mu} = -\frac{\sum(x_i - \mu)}{\sigma^2}\qquad \frac{\partial}{\partial\sigma} = \frac{n}{\sigma} - \frac{\sum(x_i - \mu)^2}{\sigma^3}$$</div>
@@ -842,6 +894,7 @@ true = np.sqrt(theta**2 * np.pi / 2)          # 2.507</pre>
       <div class="prob">
         <div class="label">(a) <span class="tag">· Python</span></div>
         <p>Write your own gradient descent to find the MLE of the Gaussian distribution for track popularity. Plot the curve of the distribution on the data.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Load the <code>track_popularity</code> column.</li><li>Write the two gradient formulas from the lecture card.</li><li>Start with guesses for \(\mu\) and \(\sigma\), then repeat: subtract \(\eta\) × gradient. Check that you end up at <code>y.mean()</code> and <code>y.std()</code>.</li><li>Plot a histogram with <code>density=True</code> and draw the bell curve on top.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
 <pre>import numpy as np, pandas as pd, matplotlib.pyplot as plt
 
@@ -867,6 +920,7 @@ plt.show()</pre>
       <div class="prob">
         <div class="label">(b) <span class="tag">· Python</span></div>
         <p>Use Kernel Density Estimation with \(\sigma = \class{gv}{1}\) to estimate the distribution for track popularity. Plot the curve of the distribution on the data.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>For a grid of \(x\) values, average a Gaussian centered at each data point, with \(\sigma = 1\).</li><li>Plot it on the same density histogram.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
 <pre>def kde(xs, data, s=1):
     return np.mean(gauss(xs[:, None], data[None, :], s), axis=1)
@@ -881,6 +935,7 @@ plt.show()</pre>
       <div class="prob">
         <div class="label">(c)</div>
         <p>Make a decision on which distribution you think fits the data best.</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Look at the histogram's shape: is it symmetric, skewed, or clustered?</li><li>Say where each curve matches or misses the data, and pick the one that follows it.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>The KDE fits better.</strong></span></p>
           <p>Track popularity is strongly left-skewed (skewness about \(-2.0\)). 34 of the 43 tracks fall between 12.4 and 16.5, and a handful sit near 0 to 2.</p>
@@ -897,6 +952,7 @@ plt.show()</pre>
   <div class="row-body">
     <div class="copy">
       <div class="label">Lecture</div>
+      <p class="plain">Look at the <strong>shape and the context</strong>, pick the distribution whose story matches, then plug into its MLE formula. Waiting times → Exponential. Counts → Poisson. Evenly spread → Uniform. Two clumps → KDE.</p>
       <div class="tw"><table>
         <thead><tr><th>What the figure shows</th><th>Pick</th><th>MLE</th></tr></thead>
         <tbody>
@@ -926,6 +982,7 @@ plt.show()</pre>
         <div class="label">(a) Figure A</div>
         <p>Minutes between bike returns at a Bluebike station (\(n = \class{gv}{200}\)), with \(\bar x = \class{gv}{4.0}\).</p>
         <figure><img src="figs/figA.png" alt="Histogram of minutes between Bluebike returns, n = 200. Counts fall steadily from about 75 in the 0 to 2 minute bin to near zero by 16 to 18 minutes." loading="lazy"></figure>
+        <div class="how"><div class="label">How to do it</div><ol><li>These are non-negative waiting times, the tallest bar is at 0, and the bars decay → Exponential.</li><li>MLE: \(\hat\lambda = 1/\bar x\), and \(\bar x\) is given.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>Exponential</strong></span>: these are non-negative waiting times, the tallest bar is at 0, and counts decay with a long right tail.</p>
           <p>\(\hat\lambda = 1/\bar x = 1/4.0 = \class{rs}{0.25}\) returns per minute, so \(p(x) = 0.25\,e^{-0.25x}\).</p>
@@ -938,6 +995,7 @@ plt.show()</pre>
           <thead><tr><th>Delays (x)</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead>
           <tbody><tr><td>Days</td><td class="num gv">5</td><td class="num gv">6</td><td class="num gv">5</td><td class="num gv">2</td><td class="num gv">2</td></tr></tbody>
         </table></div>
+        <div class="how"><div class="label">How to do it</div><ol><li>Whole-number counts per day → Poisson.</li><li>\(\hat\lambda\) is the average number of delays: multiply each value by the number of days it happened, add those up, and divide by 20 days.</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>Poisson</strong></span>: small whole-number counts of events per fixed interval (one weekday).</p>
           <div class="math">$$\hat\lambda = \bar x = \frac{0(5) + 1(6) + 2(5) + 3(2) + 4(2)}{20} = \frac{30}{20} = \class{rs}{1.5}$$</div>
@@ -947,6 +1005,7 @@ plt.show()</pre>
         <div class="label">(c) Figure C</div>
         <p>Location along a 10 km bike path of each of 30 reported flat tires.</p>
         <figure><img src="figs/figC.png" alt="Scatter of 30 flat-tire locations on a 10 km bike path, spread evenly between a labeled low of 0.4 km and a labeled high of 9.7 km." loading="lazy"></figure>
+        <div class="how"><div class="label">How to do it</div><ol><li>Points spread evenly along a fixed path with no clumps → Uniform.</li><li>The MLE for \(a\) and \(b\) is the smallest and largest observed points (the labeled ones), not 0 and 10. Then \(p(x) = 1/(b - a)\).</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><span class="rs"><strong>Uniform</strong></span>: the flats are spread evenly along a bounded path, with no clustering or trend.</p>
           <p>The MLE is the data min and max, the labeled points: \(\hat a = \class{rs}{0.4}\), \(\hat b = \class{rs}{9.7}\)</p>
@@ -957,6 +1016,7 @@ plt.show()</pre>
         <div class="label">(d) Figure D</div>
         <p>Commute times (minutes) for \(n = 8\) students: \(\class{gv}{8, 10, 10, 12, 48, 50, 50, 52}\). Fit a Gaussian MLE (use \(\hat\sigma = \class{gv}{20}\)) and a KDE with \(\sigma = \class{gv}{2}\). Evaluate both at \(x = 10\) and \(x = 30\). Which is better, and why? <strong>Useful values:</strong> \(\frac{1}{\sqrt{2\pi}} \approx 0.399\), \(e^{-0.5} \approx 0.607\), \(e^{-2} \approx 0.135\).</p>
         <figure><img src="figs/figD.png" alt="Histogram of 8 commute times: one cluster of four around 8 to 12 minutes and another of four around 48 to 52 minutes, with nothing in between." loading="lazy"></figure>
+        <div class="how"><div class="label">How to do it</div><ol><li>Gaussian: plug \(x = 10\) and \(x = 30\) into the Normal PDF with \(\mu\) = the data mean and \(\sigma = 20\).</li><li>KDE: average 8 bumps with \(\sigma = 2\). A bump centered more than about \(3\sigma\) away contributes about 0, so only nearby points count.</li><li>Compare: which one puts its density where the data actually is?</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p><strong>Gaussian:</strong> \(\hat\mu = 240/8 = 30\), \(\hat\sigma = 20\). Front factor \(\frac{1}{20\sqrt{2\pi}} = 0.01995\).</p>
           <p>\(p(10) = 0.01995\,e^{-(20)^2/800} = 0.01995\,e^{-0.5} = \class{rs}{0.012}\)</p>
@@ -970,6 +1030,7 @@ plt.show()</pre>
       <div class="prob">
         <div class="label">(e)</div>
         <p>Repeat the KDE from (d) with \(\sigma = \class{gv}{20}\), evaluated at \(x = 10\) and \(x = 30\). Compare it to the \(\sigma = 2\) KDE. Which is better, and why? <strong>Tip:</strong> since \(\sigma = 20\) is much larger than the spread within each cluster (±2 minutes), you may treat each cluster's four points as all located at its center (10 or 50).</p>
+        <div class="how"><div class="label">How to do it</div><ol><li>Same KDE formula, now with \(\sigma = 20\). Using the tip, put 4 bumps at 10 and 4 at 50.</li><li>At \(x = 10\) the distances are 0 and 40. At \(x = 30\), all of them are 20.</li><li>Compare with \(\sigma = 2\): does the wide version still show two clusters?</li></ol></div>
         <details><summary><span class="t"></span></summary><div class="ans">
           <p>Front factor \(\frac{1}{20\sqrt{2\pi}} = 0.01995\). Four points at 10 and four at 50.</p>
           <p>At 10: distances 0 (×4) and 40 (×4). \(e^{-1600/800} = e^{-2} = 0.135\)</p>

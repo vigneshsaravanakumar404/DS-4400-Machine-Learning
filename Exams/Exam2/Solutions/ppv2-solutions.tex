@@ -1,0 +1,265 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{given}{HTML}{1D5BB8}
+\definecolor{result}{HTML}{B8322A}
+\definecolor{codebg}{HTML}{EEF2F7}
+\newcommand{\gv}[1]{{\color{given}#1}}
+\newcommand{\rs}[1]{{\color{result}\ensuremath{\boldsymbol{#1}}}}
+\newcommand{\ans}[1]{\ensuremath{\quad\Rightarrow\quad}\rs{#1}}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-2pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\pt}[1]{\par\smallskip\textbf{#1}\enspace}
+\fvset{fontsize=\footnotesize, frame=single, rulecolor=\color{codebg}, xleftmargin=4pt}
+
+\begin{document}
+
+{\Large\bfseries DS 4400 Practice Problems Vol.\ II: Solutions}\par
+\vspace{2pt}
+{\small Answers in {\color{result}\textbf{red}}. Rounded to 3 decimals. Two interpretation calls are flagged with ``Note''.}
+
+%-------------------------------------------------
+\section{Probability I}
+
+\pt{(a)} $X$ = days before the exam a student starts. Continuous with mean 2, so $X\sim\text{Exp}(\lambda=\tfrac12)$.
+``Before 3 days'' means more than 3 days out:
+\[
+P(X>3)=\int_3^\infty \tfrac12 e^{-x/2}\,dx=\Big[-e^{-x/2}\Big]_3^\infty=e^{-1.5}\ans{0.223}
+\]
+\textit{Note:} reading it as ``within the last 3 days'' gives $1-0.223=0.777$.
+
+\pt{(b)} Geometric (tries until the first success). 3 failures on average before the success:
+\[
+\frac{1-p}{p}=3\;\Rightarrow\;p=\tfrac14,\qquad P(X=1)=(1-p)^0p\ans{0.25}
+\]
+\textit{Note:} if the right person counts as one of the 3 ($1/p=3$), then $p=0.333$.
+
+\pt{(c)} Check: $\int_0^2\tfrac38x^2\,dx=\tfrac38\cdot\tfrac83=1$.
+\begin{align*}
+\text{(i)}\quad E[X]&=\int_0^2\tfrac38x^3\,dx=\tfrac38\cdot\tfrac{2^4}{4}=\tfrac38\cdot4\ans{1.5}\\
+\text{(ii)}\quad E[X^2]&=\int_0^2\tfrac38x^4\,dx=\tfrac38\cdot\tfrac{32}{5}=2.4,\qquad V(X)=2.4-1.5^2\ans{0.15}
+\end{align*}
+
+%-------------------------------------------------
+\section{Probability II}
+
+Marginals of the table: $p_X(0)=0.6,\ p_X(1)=0.4$;\ \ $p_Y(0)=0.3,\ p_Y(1)=0.4,\ p_Y(2)=0.3$.
+
+\pt{(a)(i)} $p_Y(1)=0.3+0.1\ans{0.4}$,\qquad $p_X(1)=0.2+0.1+0.1\ans{0.4}$
+
+\pt{(a)(ii)} $P(X=1\mid Y=0)=\dfrac{p(1,0)}{p_Y(0)}=\dfrac{0.2}{0.3}\ans{0.667}$
+
+\pt{(a)(iii)} $p_X(1)\,p_Y(0)=0.4(0.3)=0.12\neq0.2=p(1,0)$\ans{\text{not independent}}
+
+\pt{(b)(i)} $p(x)=\displaystyle\int_0^1 4xy\,dy=4x\Big[\tfrac{y^2}{2}\Big]_0^1\ans{2x}$, \quad $0\le x\le1$.\quad
+Valid: $2x\ge0$ and $\int_0^1 2x\,dx=1$.
+
+\pt{(b)(ii)} By symmetry $p(y)=2y$.
+\begin{align*}
+P(X<0.5,\,Y>0.5)&=\int_0^{0.5}\!\!\int_{0.5}^1 4xy\,dy\,dx=\int_0^{0.5}4x\cdot\tfrac{1-0.25}{2}\,dx=\int_0^{0.5}1.5x\,dx=0.1875\\
+P(Y>0.5)&=\int_{0.5}^1 2y\,dy=1-0.25=0.75\\
+P(X<0.5\mid Y>0.5)&=\frac{0.1875}{0.75}\ans{0.25}
+\end{align*}
+$p(x)p(y)=(2x)(2y)=4xy=p(x,y)$ everywhere\ans{\text{independent}}.\quad (Check: $P(X<0.5)=0.25$ too.)
+
+%-------------------------------------------------
+\section{Discrete Distributions}
+
+\pt{(a)}
+\begin{itemize}
+\item Customers per hour: \rs{\text{Poisson}(\lambda=6)}. A count of events in a fixed interval at an average rate.
+\item Item ordered: \rs{\text{Categorical}(0.4,0.35,0.2,0.05)}. One of 4 outcomes with given, unequal probabilities.
+\item Ketchup: \rs{\text{Bernoulli}(0.3)}. A single yes/no outcome.
+\item Sauce of the day: \rs{\text{Discrete Uniform}(8)}. One of 8 options, all equally likely.
+\end{itemize}
+
+\pt{(b)} $P(0)=\dfrac{6^0e^{-6}}{0!}=e^{-6}\ans{0.002}$,\qquad $P(\ge1)=1-e^{-6}\ans{0.998}$
+
+\pt{(c)} Mutually exclusive, so add: $0.35+0.2\ans{0.55}$
+
+\pt{(d)} Independent, so multiply: $(1-0.3)^2=0.7^2\ans{0.49}$
+
+%-------------------------------------------------
+\section{Continuous Distributions}
+
+\pt{(a)} $T\sim\rs{\text{Uniform}(0,20)}$: equally likely anywhere in a fixed window.\;
+$W\sim\rs{N(15,\,3^2)}$: bell-shaped with a given mean and SD.\;
+$S\sim\rs{\text{Exp}(\lambda=1/8)}$: a non-negative duration where longer is less likely, mean $8=1/\lambda$.
+
+\pt{(b)} $P(T>15)=\displaystyle\int_{15}^{20}\tfrac1{20}\,dt=\tfrac{20-15}{20}\ans{0.25}$
+
+\pt{(c)} $P(S>8)=\displaystyle\int_8^\infty\tfrac18e^{-s/8}\,ds=\Big[-e^{-s/8}\Big]_8^\infty=e^{-1}\ans{0.368}$
+
+\pt{(d)} (Code in the notebook.) $P(12<W<18)=F(18)-F(12)$ for $N(15,3^2)$, which is $\mu\pm1\sigma$\ans{0.683}
+
+%-------------------------------------------------
+\section{Bayes' Rule}
+
+\pt{(a)} $p(f,e)=p(f\mid e)\,p(e)=0.95(0.8)\ans{0.76}$
+
+\pt{(b)} $p(f,l)=p(f\mid l)\,p(l)=0.5(0.2)\ans{0.1}$
+
+\pt{(c)} $p(f)=p(f,e)+p(f,l)=0.76+0.1\ans{0.86}$
+
+\pt{(d)} $p(e\mid f)=\dfrac{p(f\mid e)\,p(e)}{p(f)}=\dfrac{0.76}{0.86}\ans{0.884}$
+
+%-------------------------------------------------
+\section{Statistics}
+
+\pt{(a)} $\bar x=\tfrac{5+9+11+15+20}{5}=\tfrac{60}{5}\ans{12}$,\qquad $\bar y=\tfrac{11+23+29+41+56}{5}=\tfrac{160}{5}\ans{32}$
+
+\pt{(b)} Formula: $s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$ \;(Python: \texttt{np.var(x, ddof=1)}).
+\begin{align*}
+X:&\ \ (-7,-3,-1,3,8)^2\to 49+9+1+9+64=132,\qquad s_X^2=\tfrac{132}{4}\ans{33}\\
+Y:&\ \ (-21,-9,-3,9,24)^2\to 441+81+9+81+576=1188,\qquad s_Y^2=\tfrac{1188}{4}\ans{297}
+\end{align*}
+
+\pt{(c)} The sample variance divides by \rs{n-1} and uses $\bar x$. The population variance divides by \rs{N} and uses the true mean $\mu$.
+Because $\bar x$ is fit to the same data, it sits closer to the points than $\mu$ does, so the squared deviations come out too small.
+Dividing by $n-1$ (Bessel's correction) removes that bias. Here, dividing by 5 would give $26.4$ and $237.6$.
+
+\pt{(d)}
+\begin{align*}
+E(Y)&=E(3X-4)=3E(X)-4=3(12)-4=32 \quad\checkmark\\
+E\big((3X-4)^2\big)&=9E(X^2)-24E(X)+16,\qquad E(3X-4)^2=9E(X)^2-24E(X)+16\\
+V(Y)&=9\big(E(X^2)-E(X)^2\big)=9\,V(X)=9(33)=297 \quad\checkmark
+\end{align*}
+\rs{\text{The mean scales by 3 and shifts by }-4.\ \text{The variance scales by }3^2=9,\text{ and the shift has no effect.}}
+
+%-------------------------------------------------
+\section{Optimization Tricks}
+
+\pt{(a)} \rs{1,\,2,\,3,\,5}.
+1: log is strictly increasing. 2: positive constant. 3: subtracting a constant. 5: the negative of 1, with max switched to min.
+4 $\times$: $+\theta^2$ depends on $\theta$ and moves the maximizer. 6 $\times$: minimizes instead of maximizes.
+All four are solved by $\hat\theta=0.4$:
+\[
+\frac{d}{d\theta}\big[4\log\theta+6\log(1-\theta)\big]=\frac4\theta-\frac6{1-\theta}=0\;\Rightarrow\;4(1-\theta)=6\theta\;\Rightarrow\;\theta=0.4
+\]
+
+\pt{(b)} \rs{\text{Option 5}}, the negative log-likelihood $-4\log\theta-6\log(1-\theta)$.
+Gradient descent minimizes. Its gradient $-\frac4\theta+\frac6{1-\theta}$ is simple (no product rule), and it is numerically stable.
+
+\pt{(c)} Here, $\log\theta^4(1-\theta)^6=4\log\theta+6\log(1-\theta)$: the exponents become coefficients, so it is easy to differentiate.
+In general: (1) log turns a product over $n$ points into a sum; (2) a product of many probabilities below 1 underflows to 0, and a sum of logs doesn't; (3) log is strictly increasing, so the argmax is unchanged.
+
+%-------------------------------------------------
+\section{MLE and KDE I}
+
+\pt{(a)} Rayleigh MLE.
+\begin{align*}
+\ell(\theta)&=\log L=\sum_{i=1}^n\Big[\log x_i-2\log\theta-\frac{x_i^2}{2\theta^2}\Big]=\sum\log x_i-2n\log\theta-\frac{1}{2\theta^2}\sum x_i^2\\
+\frac{d\ell}{d\theta}&=-\frac{2n}{\theta}+\frac{\sum x_i^2}{\theta^3}\qquad\Big(\tfrac{d}{d\theta}\big[-\tfrac12\theta^{-2}\big]=\theta^{-3}\Big)\\
+0&=-\frac{2n}{\theta}+\frac{\sum x_i^2}{\theta^3}\;\xrightarrow{\times\theta^3}\;2n\theta^2=\sum x_i^2
+\;\Rightarrow\;\rs{\hat\theta=\sqrt{\frac{\sum_{i=1}^n x_i^2}{2n}}}\quad(\theta>0)
+\end{align*}
+
+\pt{(b)} $\sum x_i^2=1+25+9+36+64=135$, \ $2n=10$: \quad $\hat\theta=\sqrt{13.5}\ans{3.674}$
+
+\pt{(c)} $n=3,\ \sigma=1$:
+\[
+\rs{p(x)=\frac13\cdot\frac{1}{\sqrt{2\pi}}\Big[e^{-\frac{(x-1)^2}{2}}+e^{-\frac{(x-2)^2}{2}}+e^{-\frac{(x-5)^2}{2}}\Big]}
+\]
+
+%-------------------------------------------------
+\section{Sampling I}
+
+\pt{(a)} Set $y=F(x)$ and solve:
+\[
+y=1-e^{-x^2/2\theta^2}\;\Rightarrow\;\ln(1-y)=-\frac{x^2}{2\theta^2}\;\Rightarrow\;x=\sqrt{-2\theta^2\ln(1-y)}=\sqrt{-8\ln0.8}=\sqrt{1.785}\ans{1.336}
+\]
+
+\pt{(b)} $\theta=2,\ x'=5$:
+\[
+p(5)=\tfrac54e^{-25/8}=1.25(0.04394)=0.0549,\qquad kq(5)=3\cdot\tfrac16e^{-5/6}=0.5(0.4346)=0.2173
+\]
+\[
+P(\text{accept})=\frac{p(x')}{k\,q(x')}=\frac{0.0549}{0.2173}\ans{0.253}
+\]
+($k=3$ is valid: $\max_x p(x)/q(x)\approx2.61<3$.)
+
+\pt{(c)} (Code in the notebook.) $\theta=2$, proposal $q=\text{Exp}(\text{scale}=6)$, $k=3$.
+Draw $x'\sim q$ and $u\sim U(0,1)$; keep $x'$ if $u\,k\,q(x')<p(x')$; repeat until 10{,}000 samples are kept; average them.
+Estimate $\approx\rs{2.507}$ with the notebook's seed (it varies slightly with the seed), true mean $\sqrt{\theta^2\pi/2}=\sqrt{2\pi}=\rs{2.507}$. Close, and the gap shrinks with more samples.
+
+%-------------------------------------------------
+\section{Sampling II}
+
+\pt{(a)} Rescale to $[0,3]$: $x=3u=(0.6,\ 0.9)$. Then $f(0.6)=2.3$ and $f(0.9)=2.45$.
+\[
+\int_0^3(0.5x+2)\,dx\approx(3-0)\cdot\frac{2.3+2.45}{2}=3(2.375)\ans{7.125}\qquad(\text{exact: }8.25)
+\]
+
+\pt{(b)} CDF: $F(x)=\int_0^x(t+0.5)\,dt=\frac{x^2}{2}+\frac{x}{2}$ \ (check $F(1)=1$). Set $F(x)=u$:
+\[
+x^2+x-2u=0\;\Rightarrow\;x=\frac{-1+\sqrt{1+8u}}{2}\quad(\text{keep }+\text{, since the other root is negative})
+\]
+\[
+u=0.2:\ \frac{-1+\sqrt{2.6}}{2}\ans{0.306}\qquad\qquad u=0.3:\ \frac{-1+\sqrt{3.4}}{2}\ans{0.422}
+\]
+
+%-------------------------------------------------
+\section{MLE and KDE II (coding)}
+
+Gaussian NLL gradients: $\ \partial_\mu=-\frac{1}{\sigma^2}\sum(x_i-\mu),\quad \partial_\sigma=\frac{n}{\sigma}-\frac{1}{\sigma^3}\sum(x_i-\mu)^2$.
+
+Code and plots are in the notebook.
+
+\pt{(a)} Start at $\mu=\sigma=1$ and repeat $\mu\leftarrow\mu-\eta\,\partial_\mu/n$, $\ \sigma\leftarrow\sigma-\eta\,\partial_\sigma/n$ with $\eta=0.1$ for 5000 steps.
+Converges to $\hat\mu=\rs{12.837}$, $\hat\sigma=\rs{4.031}$ ($n=43$), the closed form $\bar x$ and $\sqrt{\frac1n\sum(x_i-\bar x)^2}$.
+Plot $N(\hat\mu,\hat\sigma^2)$ over a density histogram of the data.
+
+\pt{(b)} $p(x)=\frac1{43}\sum_{i=1}^{43}N(x;\,x_i,\,1)$, plotted over the same density histogram.
+It peaks sharply around 13 to 16 and has small bumps near 0 to 2.
+
+\pt{(c)} \rs{\text{KDE fits better.}} Popularity is strongly left-skewed (skewness $\approx-2.0$): 34 of 43 tracks sit between 12.4 and 16.5, with a few near 0 to 2.
+The symmetric Gaussian puts mass above the maximum (16.5) and is too low at the real peak. The KDE follows the peak and the low tail
+(log-likelihood $\approx-96$ vs.\ $-121$).
+
+%-------------------------------------------------
+\section{Density Estimation from Figures}
+
+\pt{(a) Figure A.} \rs{\text{Exponential}}: non-negative waiting times, tallest bar at 0, decaying right tail.
+\ $\hat\lambda=1/\bar x=1/4.0\ans{0.25}$, so $p(x)=0.25e^{-0.25x}$.
+
+\pt{(b) Table B.} \rs{\text{Poisson}}: small whole-number counts per fixed interval (one weekday).
+\[
+\hat\lambda=\bar x=\frac{0(5)+1(6)+2(5)+3(2)+4(2)}{20}=\frac{30}{20}\ans{1.5}
+\]
+
+\pt{(c) Figure C.} \rs{\text{Uniform}}: flats spread evenly over a bounded path, with no clustering.
+The MLE is the data min and max: $\hat a=\rs{0.4}$, $\hat b=\rs{9.7}$, so $p(x)=\frac{1}{9.3}\ans{0.108}$ on $[0.4,\,9.7]$.
+
+\pt{(d) Figure D.} \textit{Gaussian:} $\hat\mu=240/8=30$, $\hat\sigma=20$, front factor $\frac{1}{20\sqrt{2\pi}}=\frac{0.399}{20}=0.01995$.
+\[
+p(10)=0.01995\,e^{-20^2/800}=0.01995\,e^{-0.5}\ans{0.012}\qquad p(30)=0.01995\,e^{0}\ans{0.020}
+\]
+\textit{KDE, $\sigma=2$:} $p(x)=\frac18\sum_i\frac{0.399}{2}e^{-(x-x_i)^2/8}$. Points 18 or more away contribute $\approx0$.
+\[
+p(10)=\tfrac18(0.1995)\big(e^{-0.5}+1+1+e^{-0.5}\big)=\tfrac18(0.1995)(3.214)\ans{0.080}\qquad p(30)\approx\tfrac18(0.1995)e^{-40.5}\ans{0.000}
+\]
+\rs{\text{KDE is better}}: the data has two clusters. The Gaussian is highest at 30, where no one commutes, and low at 10, where four people do.
+
+\pt{(e)} $\sigma=20$, with each cluster treated as 4 points at 10 and 4 points at 50. The front factor is again 0.01995.
+\begin{align*}
+p(10)&=\tfrac18(0.01995)\big(4e^{0}+4e^{-40^2/800}\big)=\tfrac18(0.01995)(4+4(0.135))=\tfrac18(0.01995)(4.54)\ans{0.011}\\
+p(30)&=\tfrac18(0.01995)\big(8e^{-20^2/800}\big)=\tfrac18(0.01995)(8)(0.607)\ans{0.012}
+\end{align*}
+\rs{\sigma=2\text{ is better.}} With $\sigma=20$ the bumps merge into one hump: the density at 30 (no data) exceeds the density at 10 (four points).
+It over-smooths and behaves almost like the single Gaussian in (d).
+
+\end{document}

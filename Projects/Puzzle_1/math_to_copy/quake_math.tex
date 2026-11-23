@@ -1,0 +1,30 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+
+\textbf{Vignesh Saravanakumar \quad DS 4400 \quad Puzzle 1: Earthquake}
+
+\textbf{1. Model}
+\[ d_i(w)=\|w-x_i\|_2,\qquad t_i=\frac{d_i(w)}{v}+\varepsilon_i,\quad \varepsilon_i\sim N(0,\sigma^2) \]
+
+\textbf{2. MLE $\Rightarrow$ least squares}
+\[ \log p(t\mid w)=-\tfrac{n}{2}\log(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_i\Big(\frac{d_i(w)}{v}-t_i\Big)^2 \]
+\[ \text{maximize} \iff \text{minimize}\ \ F(w)=\frac1n\sum_{i=1}^n\big(d_i(w)-r_i\big)^2,\qquad r_i=v\,t_i \ \ (\times v^2\text{, same minimizer}) \]
+
+\textbf{3. Gradient}
+\[ \nabla_w d_i=\frac{w-x_i}{d_i}\qquad (w\neq x_i) \]
+\[ \nabla F(w)=\frac2n\sum_{i=1}^n (d_i-r_i)\frac{w-x_i}{d_i}=\frac2n\sum_{i=1}^n\Big(1-\frac{r_i}{d_i}\Big)(w-x_i) \]
+
+\textbf{4. Gradient descent}
+\[ w^{(k+1)}=w^{(k)}-\eta\,\nabla F(w^{(k)}) \]
+
+\textbf{5. Multiple starts ($F$ not convex)}
+\[ w^{(0)}\in\{\bar x\}\cup\{x_i+(1,1)\},\qquad \hat w=\arg\min_{\text{runs}}F(w^{(K)}) \]
+
+\textbf{6. Evaluation}
+\[ \text{miss}=\|\hat w-w^*\|_2=\sqrt{2\cdot\texttt{evaluate}(\hat w)} \]
+
+\end{document}
