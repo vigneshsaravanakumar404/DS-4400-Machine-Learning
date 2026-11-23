@@ -1,0 +1,381 @@
+<title>Exam 2 Note Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  chtml: { scale: 1.05 },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+/* Layout: one 8.5x11 sheet mirrored on screen. Top band = distribution table, then 3 columns in exam order. */
+:root {
+  --bg: #eceff4;
+  --paper: #ffffff;
+  --ink: #1c2331;
+  --muted: #5a6373;
+  --rule: #d3d9e3;
+  --pencil: #2a54c4;
+  --redpen: #bf3128;
+  --tint: #f3f6fb;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --paper: #1a2029; --ink: #e3e7ee; --muted: #9aa3b3;
+    --rule: #2d3542; --pencil: #84a2f2; --redpen: #f08076; --tint: #212833;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --paper: #1a2029; --ink: #e3e7ee; --muted: #9aa3b3;
+  --rule: #2d3542; --pencil: #84a2f2; --redpen: #f08076; --tint: #212833;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 20px;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* intro + map */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; align-items: start; }
+.intro p { margin: 6px 0 0; max-width: 68ch; }
+.intro ol { margin: 10px 0 0; padding-left: 20px; max-width: 68ch; }
+.intro li { margin: 3px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.legend b { color: var(--redpen); }
+.map {
+  aspect-ratio: 8.5 / 11;
+  width: 100%;
+  max-width: 250px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule), 0 8px 24px -14px rgba(20, 30, 50, .35);
+  padding: 8px;
+  display: grid;
+  grid-template-rows: 22fr 78fr;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.15;
+}
+.map .band, .map .col > div {
+  border: 1px dashed var(--pencil);
+  color: var(--pencil);
+  padding: 3px 4px;
+  display: flex; flex-direction: column; justify-content: center;
+  min-width: 0; min-height: 0; overflow: hidden; overflow-wrap: anywhere;
+}
+.map .band { background: var(--tint); }
+.map .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.map .col { display: flex; flex-direction: column; gap: 5px; }
+.map b { font-weight: 600; }
+.map small { color: var(--muted); font-size: 9px; }
+.map-cap { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; text-align: center; }
+
+/* sheet */
+.sheet { display: grid; gap: 14px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.col { display: grid; gap: 14px; min-width: 0; }
+.col-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 2px;
+}
+.box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 12px 14px 12px;
+  min-width: 0;
+}
+.box-head { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 8px; }
+.tag {
+  font-family: var(--mono); font-weight: 600; font-size: 12px;
+  color: var(--paper); background: var(--pencil);
+  min-width: 22px; text-align: center; padding: 1px 5px;
+}
+.box-head h2 { font-size: 17px; font-weight: 700; flex: 1; min-width: 0; }
+.budget { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.done { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.done input { accent-color: var(--pencil); margin: 0; }
+.box.copied { opacity: .55; }
+.box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.box li { padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.box li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.star { color: var(--redpen); font-weight: 600; }
+.warn { color: var(--redpen); }
+.k { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--pencil); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--rule); padding: 5px 7px; text-align: left; vertical-align: middle; }
+th { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+td:first-child { font-family: var(--display); font-weight: 700; white-space: nowrap; }
+.phi td:first-child, .phi th { font-family: var(--mono); }
+.phi td, .phi th { text-align: center; padding: 4px 3px; }
+.note { font-size: 14px; margin-top: 8px; display: grid; gap: 4px; }
+mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
+
+@media (max-width: 980px) {
+  .cols3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .map { max-width: 220px; }
+  h1 { font-size: 25px; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="intro">
+      <h1>Exam 2 Note Sheet</h1>
+      <p>This page is laid out like your one-sided 8.5 × 11 sheet. Copy box A across the top of the page, then three columns below it, in the order of the exam. The map shows where each box goes and about how many handwritten lines it takes.</p>
+      <ol>
+        <li>Lightly pencil the top band (about the top fifth of the page) and two column lines.</li>
+        <li>Copy box <b>A</b> first. It is the biggest box and every section uses it.</li>
+        <li>Copy the columns top to bottom: B–F, then G–I, then J–L.</li>
+        <li>Short on room? Keep the <span class="star">★</span> lines and cut the rest.</li>
+        <li>Each bullet is one handwritten line. Copy the symbols, not the formatting: no need to redraw the table borders or the · separators.</li>
+      </ol>
+      <div class="legend"><span><b>★</b> write first</span><span><span class="warn">red</span> = common mistake</span><span>≈ lines = space to leave</span></div>
+    </div>
+    <figure style="margin:0">
+      <div class="map" aria-label="Page layout map">
+        <div class="band"><b>A · Distribution table</b><small>full width · ≈11 lines</small></div>
+        <div class="cols">
+          <div class="col">
+            <div style="flex:6"><b>B</b> Prob I<small>≈6</small></div>
+            <div style="flex:6"><b>C</b> Prob II<small>≈6</small></div>
+            <div style="flex:4"><b>D</b> Discrete<small>≈4</small></div>
+            <div style="flex:4"><b>E</b> Continuous<small>≈4</small></div>
+            <div style="flex:3"><b>F</b> Bayes<small>≈3</small></div>
+          </div>
+          <div class="col">
+            <div style="flex:6"><b>G</b> Statistics<small>≈6</small></div>
+            <div style="flex:4"><b>H</b> Optimization<small>≈4</small></div>
+            <div style="flex:11"><b>I</b> MLE &amp; KDE<small>≈11</small></div>
+          </div>
+          <div class="col">
+            <div style="flex:8"><b>J</b> Sampling<small>≈8</small></div>
+            <div style="flex:6"><b>K</b> Figures<small>≈6</small></div>
+            <div style="flex:5"><b>L</b> Helpers<small>≈5</small></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="map-cap">your sheet, one side</figcaption>
+    </figure>
+  </header>
+
+  <main class="sheet">
+    <!-- A -->
+    <section class="box" data-box="A">
+      <div class="box-head"><span class="tag">A</span><h2><span class="star">★</span> Distribution table</h2><span class="budget">top band · ≈11 lines</span></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Dist</th><th>p(x), support</th><th>E</th><th>V</th><th>MLE</th><th>CDF F(x)</th><th>Inversion x = F⁻¹(y)</th></tr></thead>
+          <tbody>
+            <tr><td>Bern(θ)</td><td>\(\theta^x(1-\theta)^{1-x},\ x\in\{0,1\}\)</td><td>\(\theta\)</td><td>\(\theta(1-\theta)\)</td><td>\(\sum x/n\)</td><td></td><td></td></tr>
+            <tr><td>Cat(θᵢ)</td><td>\(\prod\theta_i^{x_i},\ \sum\theta_i=1\)</td><td>\(\sum v_i\theta_i\)</td><td></td><td>\(\text{count}_i/n\)</td><td></td><td></td></tr>
+            <tr><td>Unif-d(d)</td><td>\(1/d\)</td><td>\(\dfrac{d+1}{2}\)</td><td>\(\dfrac{d^2-1}{12}\)</td><td></td><td></td><td></td></tr>
+            <tr><td>Pois(θ)</td><td>\(\dfrac{\theta^x e^{-\theta}}{x!},\ x=0,1,2,\dots\)</td><td>\(\theta\)</td><td>\(\theta\)</td><td>\(\bar x\)</td><td></td><td></td></tr>
+            <tr><td>Geom(p)</td><td>\((1-p)^{k-1}p,\ k\ge1\)</td><td>\(1/p\)</td><td>\(\dfrac{1-p}{p^2}\)</td><td>\(1/\bar x\)</td><td></td><td></td></tr>
+            <tr><td>Unif(a,b)</td><td>\(\dfrac{1}{b-a},\ a\le x\le b\)</td><td>\(\dfrac{a+b}{2}\)</td><td>\(\dfrac{(b-a)^2}{12}\)</td><td>min, max</td><td>\(\dfrac{x-a}{b-a}\)</td><td>\(a+(b-a)y\)</td></tr>
+            <tr><td>Exp(θ)</td><td>\(\theta e^{-\theta x},\ x\ge0\)</td><td>\(1/\theta\)</td><td>\(1/\theta^2\)</td><td>\(1/\bar x\)</td><td>\(1-e^{-\theta x}\)</td><td>\(\dfrac{-\ln(1-y)}{\theta}\)</td></tr>
+            <tr><td>N(μ,σ²)</td><td>\(\dfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td><td>\(\bar x;\ \dfrac1n\sum(x-\bar x)^2\)</td><td>\(\Phi\!\left(\dfrac{x-\mu}{\sigma}\right)\)</td><td>\(\mu+\sigma z\)</td></tr>
+            <tr><td>Rayleigh(θ)</td><td>\(\dfrac{x}{\theta^2}e^{-x^2/2\theta^2},\ x\ge0\)</td><td>\(\theta\sqrt{\pi/2}\)</td><td></td><td>\(\sqrt{\sum x^2/2n}\)</td><td>\(1-e^{-x^2/2\theta^2}\)</td><td>\(\theta\sqrt{-2\ln(1-y)}\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <div><span class="k">PICK</span> 2 outcomes → Bern · k labels → Cat · k equally likely → Unif-d · count per interval → Pois · tries until success → Geom · flat range → Unif · waiting time → Exp · bell → Normal</div>
+        <div class="warn"><span class="k" style="color:inherit">WATCH</span> Geom counting failures only: \(E=(1-p)/p\), state your convention · Exp rate \(\theta = 1/\text{mean}\) (PPV2 calls it λ)</div>
+      </div>
+    </section>
+
+    <div class="cols3">
+      <!-- column 1 -->
+      <div class="col">
+        <div class="col-label">Column 1</div>
+        <section class="box" data-box="B">
+          <div class="box-head"><span class="tag">B</span><h2>Probability I</h2><span class="budget">≈6 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> Valid PDF: \(p\ge0,\ \int p=1\). Find c: set \(\int c\,g(x)\,dx=1\). <span class="warn">p(x) can be &gt; 1. \(P(X=x)=0\), so &lt; = ≤.</span></li>
+            <li>\(P(a\le X\le b)=\int_a^b p\,dx\), support only · \(P(X&gt;c)=1-P(X\le c)\)</li>
+            <li><span class="star">★</span> \(E[X]=\int x\,p\) · \(E[X^2]=\int x^2p\) · \(V=E[X^2]-E[X]^2\) · discrete: Σ</li>
+            <li>\(F(x)=\int_{lo}^{x}p\) · median: \(F(m)=0.5\) · percentile: \(F^{-1}(\text{area})\)</li>
+            <li>\(\int x^n=\dfrac{x^{n+1}}{n+1}\) · \(\int u\,dv=uv-\int v\,du\) · \(\int_0^\infty xe^{-\theta x}=\dfrac1{\theta^2}\), \(\int_0^\infty x^2e^{-\theta x}=\dfrac2{\theta^3}\)</li>
+            <li>Word problem: define X → pick dist → parameter from "on average" → words to inequality → compute</li>
+          </ul>
+        </section>
+        <section class="box" data-box="C">
+          <div class="box-head"><span class="tag">C</span><h2>Probability II</h2><span class="budget">≈6 lines</span></div>
+          <ul>
+            <li>Table: marginal = row/column sum · \(P(X=x\mid Y=y)=\text{cell}/P(Y=y)\)</li>
+            <li><span class="star">★</span> Independent ⇔ \(p(x,y)=p(x)p(y)\) for <b>every</b> cell. One failing cell ⇒ dependent.</li>
+            <li>Continuous: \(p(x)=\int p(x,y)\,dy\) over y's support · check \(\int p(x)\,dx=1\)</li>
+            <li>\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\) → double integral over A∩B ÷ integral over B</li>
+            <li>Independent if \(p(x,y)=g(x)h(y)\) on a rectangle</li>
+            <li>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\) · \(A\subset B\Rightarrow P(A\mid B)=\dfrac{P(A)}{P(B)}\) · IID: \(p(x_1..x_n)=\prod p(x_i)\)</li>
+          </ul>
+        </section>
+        <section class="box" data-box="D">
+          <div class="box-head"><span class="tag">D</span><h2>Discrete</h2><span class="budget">≈4 lines</span></div>
+          <ul>
+            <li>Name it: distribution + one-sentence reason (use PICK in A)</li>
+            <li><span class="star">★</span> Pois: \(P(0)=e^{-\theta}\), \(P(\ge1)=1-e^{-\theta}\) · <span class="warn">rescale θ to the interval (6/hr = 3 per 30 min)</span></li>
+            <li>"A or B" in one trial: add θ's · independent trials: multiply, \(P(\text{neither})=(1-p)^2\)</li>
+            <li>"At least one" = 1 − P(none)</li>
+          </ul>
+        </section>
+        <section class="box" data-box="E">
+          <div class="box-head"><span class="tag">E</span><h2>Continuous</h2><span class="budget">≈4 lines</span></div>
+          <ul>
+            <li>Uniform: P = (interval length)/(b − a)</li>
+            <li><span class="star">★</span> Exp: \(P(X&gt;c)=\int_c^\infty\theta e^{-\theta x}dx=e^{-\theta c}\) · memoryless: \(P(X&gt;s+t\mid X&gt;s)=P(X&gt;t)\)</li>
+            <li><span class="star">★</span> Normal: \(z=\dfrac{x-\mu}{\sigma}\), \(P(a&lt;X&lt;b)=\Phi(z_b)-\Phi(z_a)\), \(\Phi(-z)=1-\Phi(z)\) · Φ table in L</li>
+            <li>Percentile \(x=\mu+z\sigma\) (90th: μ + 1.28σ) · 68/95/99.7% within 1/2/3σ</li>
+          </ul>
+        </section>
+        <section class="box" data-box="F">
+          <div class="box-head"><span class="tag">F</span><h2>Bayes</h2><span class="budget">≈3 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> \(p(x\mid y)=\dfrac{p(y\mid x)\,p(x)}{p(y)}\) · \(p(y)=\sum_i p(y\mid x_i)\,p(x_i)\)</li>
+            <li>Tree: multiply along each branch (joint) → add branches with the event (p(y)) → divide</li>
+            <li>Complement: \(p(\text{not }f\mid e)=1-p(f\mid e)\)</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- column 2 -->
+      <div class="col">
+        <div class="col-label">Column 2</div>
+        <section class="box" data-box="G">
+          <div class="box-head"><span class="tag">G</span><h2>Statistics</h2><span class="budget">≈6 lines</span></div>
+          <ul>
+            <li>\(\bar x=\sum x/n\) · <span class="star">★</span> sample \(s^2=\dfrac{\sum(x-\bar x)^2}{n-1}\) · population \(\sigma^2=\dfrac{\sum(x-\mu)^2}{N}\)</li>
+            <li>Why n − 1: \(\bar x\) is estimated from the same data. N when μ is known.</li>
+            <li>Shortcut: \(s^2=\dfrac{\sum x^2-n\bar x^2}{n-1}\)</li>
+            <li><span class="star">★</span> \(E[aX+b]=aE[X]+b\) · \(V(aX+b)=a^2V(X)\) · SD × |a| · the shift b doesn't change spread</li>
+            <li>LLN: \(\bar x\to\mu\) as n grows · CLT: \(\bar X\sim N(\mu,\sigma^2/n)\), \(z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\)</li>
+            <li>Greek = population, Latin = sample · error = bias² + variance + noise</li>
+          </ul>
+        </section>
+        <section class="box" data-box="H">
+          <div class="box-head"><span class="tag">H</span><h2>Optimization tricks</h2><span class="budget">≈4 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> Same optimum: × positive constant, + constant, log, \(\max f=\min -f\)</li>
+            <li><span class="warn">Changes optimum: + a function of θ, × a negative, max → min without negating</span></li>
+            <li>For GD: minimize NLL \(=-\sum\log p\) (software minimizes)</li>
+            <li>Why log: ∏ → Σ, exponents come down, easier derivatives, no underflow</li>
+          </ul>
+        </section>
+        <section class="box" data-box="I">
+          <div class="box-head"><span class="tag">I</span><h2>MLE &amp; KDE (I + II)</h2><span class="budget">≈11 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> Recipe: \(L=\prod p(x_i\mid\theta)\) → \(\ell=\sum\log p\) → \(\dfrac{d\ell}{d\theta}=0\) → solve</li>
+            <li>Bern: \(\ell=\sum x\log\theta+(n-\sum x)\log(1-\theta)\Rightarrow\hat\theta=\sum x/n\)</li>
+            <li>Pois: \(\ell=\sum x\log\theta-n\theta-\sum\log x!\Rightarrow\hat\theta=\bar x\)</li>
+            <li>Exp: \(\ell=n\log\theta-\theta\sum x\Rightarrow\hat\theta=1/\bar x\)</li>
+            <li><span class="star">★</span> Rayleigh: \(\ell=\sum\log x-2n\log\theta-\dfrac{\sum x^2}{2\theta^2}\); \(-\dfrac{2n}{\theta}+\dfrac{\sum x^2}{\theta^3}=0\Rightarrow\hat\theta=\sqrt{\dfrac{\sum x^2}{2n}}\)</li>
+            <li>Gauss: \(\hat\mu=\bar x\), \(\hat\sigma^2=\dfrac1n\sum(x-\bar x)^2\) <span class="warn">(biased: n, not n − 1)</span></li>
+            <li><span class="star">★</span> KDE: \(\hat p(x)=\dfrac1n\sum_i\dfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-x_i)^2/2\sigma^2}\), one bump per data point</li>
+            <li>Small σ = spiky (overfit) · large σ = smooth (underfit)</li>
+            <li>GD: \(\theta\leftarrow\theta-\eta\nabla\text{NLL}\)</li>
+            <li>Gauss NLL: \(\partial_\mu=-\dfrac{\sum(x-\mu)}{\sigma^2}\), \(\partial_\sigma=\dfrac n\sigma-\dfrac{\sum(x-\mu)^2}{\sigma^3}\)</li>
+            <li>Pick: symmetric, one bump → Gaussian · skewed, multi-modal or hard edge → KDE · higher log-likelihood wins</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- column 3 -->
+      <div class="col">
+        <div class="col-label">Column 3</div>
+        <section class="box" data-box="J">
+          <div class="box-head"><span class="tag">J</span><h2>Sampling (I + II)</h2><span class="budget">≈8 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> Inversion: \(F(x)=\int p\) → set \(y=F(x)\), solve for x → plug in \(y\sim U(0,1)\)</li>
+            <li>Quadratic F: \(x=\dfrac{-B\pm\sqrt{B^2-4AC}}{2A}\), keep the root in the support (e.g. \(p=x+.5\Rightarrow x=\dfrac{-1+\sqrt{1+8y}}{2}\))</li>
+            <li><span class="star">★</span> Rejection: need \(kq(x)\ge p(x)\) everywhere · propose \(x'\sim q\) · accept with prob. \(\dfrac{p(x')}{k\,q(x')}\)</li>
+            <li>Same thing: \(u\sim U(0,kq(x'))\), accept if \(u&lt;p(x')\) · overall acceptance rate = 1/k</li>
+            <li>Monte Carlo: \(E[f(X)]\approx\dfrac1n\sum f(x_i)\), \(x_i\sim p\) (mean of accepted samples ≈ E[X])</li>
+            <li><span class="star">★</span> Integral: \(\int_a^b g\,dx\approx(b-a)\cdot\dfrac1n\sum g(x_i)\), with \(x_i=a+(b-a)u_i\)</li>
+            <li>Importance: \(E_p[f]\approx\dfrac1n\sum f(x_i)\dfrac{p(x_i)}{q(x_i)}\), \(x_i\sim q\)</li>
+            <li>KDE sampling: rejection, or a numeric CDF (cumsum)</li>
+          </ul>
+        </section>
+        <section class="box" data-box="K">
+          <div class="box-head"><span class="tag">K</span><h2>Figures</h2><span class="budget">≈6 lines</span></div>
+          <ul>
+            <li><span class="star">★</span> Decreasing from 0 → Exp, \(\hat\theta=1/\bar x\)</li>
+            <li><span class="star">★</span> Count table → Pois, \(\hat\theta=\dfrac{\sum x\cdot\text{freq}}{\sum\text{freq}}\)</li>
+            <li>Flat → Unif: \(\hat a=\min\), \(\hat b=\max\), \(p=1/(\hat b-\hat a)\)</li>
+            <li>Bell → Gaussian · 2 outcomes → Bern · category bars → Cat · 2 humps or skew → KDE</li>
+            <li>One bump at distance d: \(\dfrac{0.399}{\sigma}e^{-d^2/2\sigma^2}\)</li>
+            <li>Compare models at the given x: which puts density where the data is? If σ ≫ cluster spread, treat each cluster as its center (oversmooths).</li>
+          </ul>
+        </section>
+        <section class="box" data-box="L">
+          <div class="box-head"><span class="tag">L</span><h2>Helpers</h2><span class="budget">≈5 lines</span></div>
+          <div class="tbl">
+            <table class="phi">
+              <tr><th>z</th><td>.5</td><td>1</td><td>1.28</td><td>1.5</td><td>1.645</td><td>1.96</td><td>2</td><td>2.33</td><td>3</td></tr>
+              <tr><th>Φ</th><td>.691</td><td>.841</td><td>.900</td><td>.933</td><td>.950</td><td>.975</td><td>.977</td><td>.990</td><td>.999</td></tr>
+            </table>
+          </div>
+          <ul style="margin-top:8px">
+            <li>\(e^{-d^2/2\sigma^2}\): d = σ → .607 · 2σ → .135 · 3σ → .011 · ≥ 4σ → ≈ 0 · \(1/\sqrt{2\pi}=.399\)</li>
+            <li>\(\log(xy)=\log x+\log y\) · \(\log\dfrac xy=\log x-\log y\) · \(\log x^n=n\log x\) · \(\log e^x=x\)</li>
+            <li>\(\dfrac{d}{d\theta}\log\theta=\dfrac1\theta\) · \(\dfrac{d}{d\theta}\log(1-\theta)=\dfrac{-1}{1-\theta}\) · \(\dfrac{d}{d\theta}\theta^{-2}=-2\theta^{-3}\)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var KEY = "exam2-notesheet-copied";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  document.querySelectorAll(".box[data-box]").forEach(function (box) {
+    var id = box.getAttribute("data-box");
+    var head = box.querySelector(".box-head");
+    var label = document.createElement("label");
+    label.className = "done";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "copied-" + id;
+    cb.checked = !!saved[id];
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode("copied"));
+    head.appendChild(label);
+    box.classList.toggle("copied", cb.checked);
+    cb.addEventListener("change", function () {
+      saved[id] = cb.checked;
+      box.classList.toggle("copied", cb.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
