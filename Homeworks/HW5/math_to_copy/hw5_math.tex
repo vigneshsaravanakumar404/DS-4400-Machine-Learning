@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\ltwo}{\log_2}
+
+\begin{document}
+
+\textbf{Vignesh Saravanakumar \hfill DS 4400 \hfill Homework \#5}
+\hrule
+
+%==================================================================
+\section*{1 \quad Information Theory}
+
+\textbf{Setup.} Row sums give $p(y)$, column sums give $p(x)$, and
+$q_i(y) = p(x{=}i, y)/p(x{=}i)$.
+\[
+p(Y{=}0) = .40,\quad p(Y{=}1) = .60 \qquad
+p(x) = (.20,\ .35,\ .30,\ .15)
+\]
+\[
+\begin{array}{c|cccc}
+ & q_1 & q_2 & q_3 & q_4 \\ \hline
+Y=0 & \tfrac{.05}{.20} = .25 & \tfrac{.10}{.35} = \tfrac27 & \tfrac{.15}{.30} = .5 & \tfrac{.10}{.15} = \tfrac23 \\[2pt]
+Y=1 & \tfrac{.15}{.20} = .75 & \tfrac{.25}{.35} = \tfrac57 & \tfrac{.15}{.30} = .5 & \tfrac{.05}{.15} = \tfrac13
+\end{array}
+\]
+
+\textbf{(a)}
+\[
+H(Y) = -\sum_y p(y)\ltwo p(y) = -\big(.4\ltwo .4 + .6\ltwo .6\big)
+= .4(1.3219) + .6(0.7370) = \boxed{0.9710 \text{ bits}}
+\]
+
+\textbf{(b)} With $p$ as the reference, $H(p, q_i) = -\sum_y p(y)\ltwo q_i(y)$:
+\begin{align*}
+H(p,q_1) &= -\big(.4\ltwo .25 + .6\ltwo .75\big) = .4(2) + .6(0.4150) = \mathbf{1.0490}\\
+H(p,q_2) &= -\big(.4\ltwo \tfrac27 + .6\ltwo \tfrac57\big) = .4(1.8074) + .6(0.4854) = \mathbf{1.0142}\\
+H(p,q_3) &= -\big(.4\ltwo .5 + .6\ltwo .5\big) = .4(1) + .6(1) = \mathbf{1.0000}\\
+H(p,q_4) &= -\big(.4\ltwo \tfrac23 + .6\ltwo \tfrac13\big) = .4(0.5850) + .6(1.5850) = \mathbf{1.1850}
+\end{align*}
+
+\textbf{(c)} $D_{KL}(p\,\|\,q_i) = \sum_y p(y)\ltwo\dfrac{p(y)}{q_i(y)}$
+\begin{align*}
+D_{KL}(p\|q_1) &= .4\ltwo\tfrac{.4}{.25} + .6\ltwo\tfrac{.6}{.75} = .4(0.6781) + .6(-0.3219) = \mathbf{0.0781}\\
+D_{KL}(p\|q_2) &= .4\ltwo\tfrac{.4}{2/7} + .6\ltwo\tfrac{.6}{5/7} = .4(0.4854) + .6(-0.2515) = \mathbf{0.0433}\\
+D_{KL}(p\|q_3) &= .4\ltwo\tfrac{.4}{.5} + .6\ltwo\tfrac{.6}{.5} = .4(-0.3219) + .6(0.2630) = \mathbf{0.0290}\\
+D_{KL}(p\|q_4) &= .4\ltwo\tfrac{.4}{2/3} + .6\ltwo\tfrac{.6}{1/3} = .4(-0.7370) + .6(0.8480) = \mathbf{0.2140}
+\end{align*}
+Check: $D_{KL}(p\|q_i) = H(p,q_i) - H(p)$, e.g.\ $1.0490 - 0.9710 = 0.0781$. \checkmark
+
+\textbf{(d)} $I(X;Y) = H(Y) - H(Y\mid X)$, where $H(Y\mid X) = \sum_x p(x)\,H(q_x)$:
+\[
+H(q_1) = 0.8113,\quad H(q_2) = 0.8631,\quad H(q_3) = 1,\quad H(q_4) = 0.9183
+\]
+\[
+H(Y\mid X) = .20(0.8113) + .35(0.8631) + .30(1) + .15(0.9183) = 0.9021
+\]
+\[
+I(X;Y) = 0.9710 - 0.9021 = \boxed{0.0689 \text{ bits}}
+\]
+
+\textbf{(e)}
+Your crush is most likely to text back on days you send 1 or 2 texts
+($P(\text{reply}) = .75$ and $.71$), and the chance falls to $.50$ at 3 texts
+and $.33$ at 4, so sending more texts goes with fewer replies. The KL
+divergences show the same thing: the 4-text day is furthest from the overall
+reply rate (0.214 bits) and the 3-text day is closest (0.029 bits). Still, the
+mutual information is only 0.069 of the 0.971 bits in $H(Y)$, so knowing how
+many texts you sent removes only about 7\% of the uncertainty about a reply:
+the relationship is real but weak. Since this is observational data, it also
+doesn't show that extra texts \emph{cause} the silence; you might send more
+texts \emph{because} they haven't answered.
+
+%==================================================================
+\section*{2 \quad k-Nearest Neighbors}
+
+\textbf{(a)} Classify each point using the other three (if a point could be its
+own neighbor, $k=1$ would always return its own label at distance 0).
+\[
+d(x_i,x_j) = \sqrt{(x_{i1}-x_{j1})^2 + (x_{i2}-x_{j2})^2}
+\]
+\[
+\begin{array}{c|cccc}
+ & x_1 & x_2 & x_3 & x_4\\ \hline
+x_1 & - & \sqrt2 = 1.41 & \sqrt5 = 2.24 & \sqrt5 = 2.24\\
+x_2 & \sqrt2 = 1.41 & - & \sqrt{13} = 3.61 & \sqrt9 = 3\\
+x_3 & \sqrt5 = 2.24 & \sqrt{13} = 3.61 & - & \sqrt{10} = 3.16\\
+x_4 & \sqrt5 = 2.24 & 3 & \sqrt{10} = 3.16 & -
+\end{array}
+\]
+\[
+\begin{array}{c|c|c|c}
+\text{point} & \text{nearest} & \hat y & y\\ \hline
+x_1 & x_2 & 0 & 1\\
+x_2 & x_1 & 1 & 0\\
+x_3 & x_1 & 1 & 1\\
+x_4 & x_1 & 1 & 0
+\end{array}
+\]
+
+\textbf{(b)} Only $x_3$ is correct: accuracy $= \tfrac14 = \boxed{25\%}$.
+
+\textbf{(c)}
+A small $k$ (like $k=1$) makes each prediction depend on a single neighbor, so
+the decision boundary bends around every training point, noise included. That
+is low bias and high variance, i.e.\ overfitting: with $k=1$, accuracy on the
+training data is a perfect 100\% (every point is its own neighbor), yet here it
+drops to 25\% once each point is held out. A large $k$ averages over many
+neighbors and smooths the boundary; taken to the extreme $k=n$, every point is
+assigned the majority class, which is high bias and underfitting. So $k$ is
+picked in between, using validation (a common starting point is
+$k\approx\sqrt n$), with odd $k$ to avoid ties in binary problems.
+
+%==================================================================
+\section*{3 \quad Logistic Regression}
+
+\textbf{(a)} The inputs are standardized, so each weight is the change in the
+\emph{log-odds} of reef presence for a 1 standard deviation increase in that
+feature, holding the others fixed. Equivalently, $e^{w}$ multiplies the odds.
+\begin{itemize}
+\item $w_0 = -0.6$ (intercept): a region with average pH, temperature and
+turbidity has log-odds $-0.6$, so $P(\text{reef}) = \sigma(-0.6) = 0.35$.
+A typical region is more likely to have no reef.
+\item $w_1 = 1.1$ (pH): $+1$ SD of pH multiplies the odds by $e^{1.1}\approx 3.0$.
+Less acidic water strongly favors reefs, which makes sense because acidic water
+weakens coral's calcium-carbonate skeletons.
+\item $w_2 = 0.5$ (temperature): $+1$ SD multiplies the odds by $e^{0.5}\approx 1.65$.
+Warmer (tropical) water helps, but this is the weakest effect. The model is
+linear, so it can't capture bleaching once water gets too hot.
+\item $w_3 = -1.3$ (turbidity): $+1$ SD multiplies the odds by $e^{-1.3}\approx 0.27$.
+Murkier water strongly lowers the chance of reef because coral's algae need
+sunlight. Since $|w_3|$ is the largest, turbidity is the most influential feature.
+\end{itemize}
+
+\textbf{(b)}
+\[
+w^\top x_1 = (-0.6)(1) + (1.1)(-1) + (0.5)(0.4) + (-1.3)(-0.2)
+= -0.6 - 1.1 + 0.2 + 0.26 = -1.24
+\]
+\[
+f(x_1) = \sigma(-1.24) = \frac{1}{1+e^{1.24}} = \frac{1}{1+3.456} = 0.2244
+\]
+Since $0.2244 < 0.5$, predict $\hat y_1 = 0$: \textbf{no coral reef}.
+
+\textbf{(c)}
+\[
+e_1 = \frac{1 - 0.2244}{\sqrt{0.2244(1-0.2244)}} = \frac{0.7756}{\sqrt{0.1741}}
+= \frac{0.7756}{0.4172} = \boxed{1.859}
+\]
+The residual is positive and fairly large, so the model underestimated this
+region's chance of having coral.
+
+%==================================================================
+\section*{4 \quad Hard-Margin SVM}
+
+\textbf{(a)} Both support vectors sit on the margins:
+\[
+w^\top x_1 + b = -1, \qquad w^\top x_2 + b = +1
+\;\;\Rightarrow\;\; w^\top(x_2 - x_1) = 2
+\]
+From the dual, $w = \sum_i \alpha_i y_i x_i$ with $\sum_i \alpha_i y_i = 0$, so
+$\alpha_1 = \alpha_2 = \alpha$ and $w = \alpha(x_2 - x_1)$:
+\[
+x_2 - x_1 = \begin{bmatrix}-1\\2\end{bmatrix}
+\;\Rightarrow\; \alpha\big((-1)^2 + 2^2\big) = 2
+\;\Rightarrow\; \alpha = \tfrac25
+\;\Rightarrow\; \boxed{w = \begin{bmatrix}-0.4\\0.8\end{bmatrix}}
+\]
+\[
+b = 1 - w^\top x_2 = 1 - (-0.4 + 0.8) = \boxed{0.6}
+\]
+Check: $w^\top x_1 + b = -0.8 - 0.8 + 0.6 = -1$ \checkmark, and the margin is
+$2/\|w\| = 2/\sqrt{0.8} = \sqrt5 = \|x_2 - x_1\|$ \checkmark.
+
+\textbf{(b)}
+\[
+w^\top x_3 + b = (-0.4)(2) + (0.8)(0) + 0.6 = -0.2 < 0
+\;\Rightarrow\; \hat y_3 = -1
+\]
+Predict that your crush \textbf{will not} text back. Because $|{-0.2}| < 1$,
+$x_3$ falls inside the margin, so this is a low-confidence prediction.
+
+\end{document}
