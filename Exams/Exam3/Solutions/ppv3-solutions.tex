@@ -1,0 +1,332 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{given}{HTML}{1D5BB8}
+\definecolor{result}{HTML}{B8322A}
+\newcommand{\rs}[1]{{\color{result}\ensuremath{\boldsymbol{#1}}}}
+\newcommand{\ans}[1]{\ensuremath{\quad\Rightarrow\quad}\rs{#1}}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-2pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\pt}[1]{\par\smallskip\textbf{#1}\enspace}
+
+\begin{document}
+
+{\Large\bfseries DS 4400 Practice Problems Vol.\ III: Solutions}\par
+\vspace{2pt}
+{\small Answers in {\color{result}\textbf{red}}. Rounded to 3 decimals. Entropies in base 2 unless noted. Python parts (Entropy, SVM 2, LDA (c) check) are in \texttt{ppv3-coding-solutions.ipynb}.}
+
+%-------------------------------------------------
+\section{Trees and Forests 1}
+
+\pt{(a)} Divide each count by $n=6$:
+\[
+A:\ \begin{array}{c|cc} & Y{=}0 & Y{=}1\\\hline X\le4 & \tfrac16 & \tfrac16\\ X>4 & \tfrac26 & \tfrac26\end{array}
+\qquad
+B:\ \begin{array}{c|cc} & Y{=}0 & Y{=}1\\\hline X\le7 & \tfrac16 & \tfrac26\\ X>7 & \tfrac26 & \tfrac16\end{array}
+\]
+$H(Y\mid\text{split})=\sum_{s}P(s)\,H(Y\mid s)$:
+\begin{align*}
+H(Y\mid A)&=\tfrac26 H(\tfrac12,\tfrac12)+\tfrac46 H(\tfrac12,\tfrac12)=\tfrac26(1)+\tfrac46(1)\ans{1}\\
+H(Y\mid B)&=\tfrac36 H(\tfrac13,\tfrac23)+\tfrac36 H(\tfrac23,\tfrac13)
+=-\tfrac13\log_2\tfrac13-\tfrac23\log_2\tfrac23=0.528+0.390\ans{0.918}
+\end{align*}
+
+\pt{(b)} $H(Y)=H(\tfrac36,\tfrac36)=1$. \ $IG(A)=1-1=0$, \ $IG(B)=1-0.918=0.082$.
+Split $A$ leaves both branches 50/50, so it tells us nothing.\ans{\text{use split } B} (lower conditional entropy, higher information gain).
+
+\pt{(c)} \textbf{Strength:} a single tree is easy to interpret, handles non-linear boundaries and mixed feature types, and needs no feature scaling.
+\textbf{Weakness:} it has high variance: it overfits, and a small change in the training data can produce a very different tree.
+\textbf{Bagging} fits many deep trees on bootstrap samples and averages (or votes) their predictions, which lowers variance.
+\textbf{Random forests} also choose each split from a random subset of features. This decorrelates the trees, so the average lowers variance even more.
+
+%-------------------------------------------------
+\section{Trees and Forests 2}
+
+\pt{(a)} 4 sold-out days (2, 5, 6, 7) out of 8: \ $H(Y)=-\tfrac12\log_2\tfrac12-\tfrac12\log_2\tfrac12\ans{1}$
+
+\pt{(b)} Use $H(\tfrac14,\tfrac34)=-\tfrac14\log_2\tfrac14-\tfrac34\log_2\tfrac34=0.5+0.311=0.811$.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Split & yes branch ($Y$ values) & no branch ($Y$ values) & $H(Y\mid\text{split})$ & $IG=1-H$\\
+\midrule
+location\_Campus & days 1,3,4,7: $\{0,0,0,1\}$ & days 2,5,6,8: $\{1,1,1,0\}$ & $\tfrac48(0.811)+\tfrac48(0.811)=\rs{0.811}$ & $\rs{0.189}$\\
+location\_Downtown & days 2,5,6,8: $\{1,1,1,0\}$ & days 1,3,4,7: $\{0,0,0,1\}$ & $\tfrac48(0.811)+\tfrac48(0.811)=\rs{0.811}$ & $\rs{0.189}$\\
+temp $\le70$ & 68,58,55,63: $\{1,0,0,0\}$ & 84,75,88,72: $\{0,1,1,1\}$ & $\tfrac48(0.811)+\tfrac48(0.811)=\rs{0.811}$ & $\rs{0.189}$\\
+temp $\le80$ & 68,58,55,75,72,63: $\{1,0,0,1,1,0\}$ & 84,88: $\{0,1\}$ & $\tfrac68(1)+\tfrac28(1)=\rs{1}$ & $\rs{0}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Three splits tie for the largest gain ($0.189$). location\_Campus and location\_Downtown produce the same partition (one is the complement of the other).
+Any of the three tied splits is a valid root\ans{\text{e.g. location\_Campus}}. temp $\le80$ is the worst split (gain 0).
+
+%-------------------------------------------------
+\section{KNN}
+
+\pt{(a)} $d(Q,P)=\sqrt{(x_1-3)^2+(x_2-4)^2}$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Song & $(x_1-3)^2+(x_2-4)^2$ & $d$ & Rank\\\midrule
+G (Party) & $1+0=1$ & 1.000 & 1\\
+A (Study) & $1+1=2$ & 1.414 & 2\\
+C (Study) & $4+4=8$ & 2.828 & 3\\
+B (Study) & $0+9=9$ & 3.000 & 4\\
+D (Party) & $9+4=13$ & 3.606 & 5\\
+E (Party) & $16+1=17$ & 4.123 & 6\\
+F (Party) & $4+16=20$ & 4.472 & 7\\\bottomrule
+\end{tabular}
+\end{center}
+Order: \rs{G,\ A,\ C,\ B,\ D,\ E,\ F}
+
+\pt{(b)} $k=1$: the nearest song is G (Party)\ans{\text{Party}}
+
+\pt{(c)} $k=3$: G (Party), A (Study), C (Study); 2 of the 3 votes are Study\ans{\text{Study}}.
+Yes, the prediction changed: Q's single nearest song is a Party song, but the next two nearest are Study songs and they outvote it.
+
+\pt{(d)} With two classes, $k=2$ can give a 1--1 tie, and then the label comes down to an arbitrary tie-break. It happens here: G (Party) and A (Study) are the 2 nearest. An odd $k$ avoids ties for two classes.
+
+\pt{(e)} Tempo (range of about 120) will dominate the Euclidean distance over energy (range 10), so energy is effectively ignored.
+Standardize (z-score) or min-max scale both features before running K-NN.
+
+%-------------------------------------------------
+\section{Logistic Regression}
+
+$w^T\phi(x)=-3+0.5x_1+2x_2$, \quad $f=\dfrac{1}{1+e^{-w^T\phi}}$.
+
+\pt{(a)} $\phi=[1\ 2\ 0]$: \ $w^T\phi=-3+1+0=-2$, \ $f=\dfrac{1}{1+e^{2}}\ans{0.119}$ \ $<0.5$\ans{\text{not flagged}}
+
+\pt{(b)} $\phi=[1\ 4\ 1]$: \ $w^T\phi=-3+2+2=1$, \ $f=\dfrac{1}{1+e^{-1}}\ans{0.731}$ \ $\ge0.5$\ans{\text{spam }(\hat y=1)}
+
+\pt{(c)} $f\ge0.5\iff w^T\phi\ge0$. With $x_2=0$: \ $-3+0.5x_1\ge0\Rightarrow x_1\ge6$\ans{6\text{ exclamation marks}} \ (at $x_1=6$, $f=0.5$ exactly).
+
+\pt{(d)} Log-odds: $\ln\frac{f}{1-f}=w^T\phi$. Going from $x_2=0$ to $x_2=1$ (all else fixed) adds $w_2=2$ to the log-odds, so the odds are multiplied by $e^{2}\ans{7.389}$.
+
+\pt{(e)} $L=-[y\ln f+(1-y)\ln(1-f)]$ with $y=0$, $f=0.731$: \ $L=-\ln(1-0.731)=-\ln(0.269)\ans{1.313}$
+
+\pt{(f)} Gradient for one sample: $\nabla_w L=(f-y)\,\phi=0.731\,[1\ 4\ 1]^T=[0.731\ \ 2.924\ \ 0.731]^T$.
+\[
+w\leftarrow w-\eta\nabla_wL=\begin{bmatrix}-3\\0.5\\2\end{bmatrix}-0.1\begin{bmatrix}0.731\\2.924\\0.731\end{bmatrix}
+\ans{\begin{bmatrix}-3.073\\0.208\\1.927\end{bmatrix}}
+\]
+New score (unrounded weights): $-3.0731+4(0.20758)+1.92689=-0.316$, \ $f=\dfrac1{1+e^{0.316}}\ans{0.422}$ \ $<0.5$\ans{\text{no longer flagged}}
+
+%-------------------------------------------------
+\section{LDA}
+
+Definitions used: $S_1=(\bar x_1-\bar x_0)(\bar x_1-\bar x_0)^T$ (between-group), \ $S_2=X_0^TC_3X_0+X_1^TC_3X_1$ (within-group).
+(If your notes divide $S_2$ by $n-1=2$, then $S_2^{-1}$ and $Q$ below are multiplied by 2; dividing by $n=3$ multiplies them by 3. $v$ is the same either way.)
+
+\pt{(a)} $C_3=I_3-\tfrac13\mathbf 1\mathbf 1^T\ans{\begin{bmatrix}\phantom{-}\tfrac23&-\tfrac13&-\tfrac13\\-\tfrac13&\phantom{-}\tfrac23&-\tfrac13\\-\tfrac13&-\tfrac13&\phantom{-}\tfrac23\end{bmatrix}}$
+\quad (one $C_3$ works for both groups since $n_0=n_1=3$).
+
+\pt{(b)} Means: $\bar x_0=(0,3)$, $\bar x_1=(3,1)$, so $\bar x_1-\bar x_0=(3,-2)$:
+\[
+S_1=\begin{bmatrix}3\\-2\end{bmatrix}\begin{bmatrix}3&-2\end{bmatrix}\ans{\begin{bmatrix}9&-6\\-6&4\end{bmatrix}}
+\]
+Centered data: $C_3X_0=\begin{bmatrix}-2&-2\\0&0\\2&2\end{bmatrix}$, \ $C_3X_1=\begin{bmatrix}-3&-1\\-1&0\\4&1\end{bmatrix}$:
+\[
+S_2=\begin{bmatrix}8&8\\8&8\end{bmatrix}+\begin{bmatrix}26&7\\7&2\end{bmatrix}\ans{\begin{bmatrix}34&15\\15&10\end{bmatrix}}
+\]
+
+\pt{(c)} $\det S_2=340-225=115$:
+\[
+S_2^{-1}=\frac1{115}\begin{bmatrix}10&-15\\-15&34\end{bmatrix}\ans{\begin{bmatrix}0.087&-0.130\\-0.130&0.296\end{bmatrix}},\qquad
+Q=S_2^{-1}S_1=\frac1{115}\begin{bmatrix}180&-120\\-339&226\end{bmatrix}\ans{\begin{bmatrix}1.565&-1.043\\-2.948&1.965\end{bmatrix}}
+\]
+
+\pt{(d)} $S_1$ has rank 1, so $Q$ has eigenvalues $0$ and $\operatorname{tr}Q=\tfrac{406}{115}=3.530$, and the top eigenvector points along $S_2^{-1}(\bar x_1-\bar x_0)$:
+\[
+S_2^{-1}\begin{bmatrix}3\\-2\end{bmatrix}=\frac1{115}\begin{bmatrix}60\\-113\end{bmatrix},\qquad
+\|(60,-113)\|=\sqrt{16369}=127.941,\qquad v\ans{\begin{bmatrix}0.469\\-0.883\end{bmatrix}}\ (\text{or } -v)
+\]
+
+%-------------------------------------------------
+\section{Clustering}
+
+\pt{(a)} Squared distances to $c_1=A(5,4)$, $c_2=B(4,-4)$, $c_3=C(8,6)$:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Point & to $A$ & to $B$ & to $C$ & Cluster\\\midrule
+A(5,4) & 0 & 65 & 13 & 1\\
+B(4,-4) & 65 & 0 & 116 & 2\\
+C(8,6) & 13 & 116 & 0 & 3\\
+D(2,-2) & 45 & 8 & 100 & 2\\
+E(6,3) & 2 & 53 & 13 & 1\\
+F(3,-3) & 53 & 2 & 106 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+c_1^{(1)}=\tfrac{(5,4)+(6,3)}2\ans{(5.5,\,3.5)},\quad
+c_2^{(1)}=\tfrac{(4,-4)+(2,-2)+(3,-3)}3\ans{(3,\,-3)},\quad
+c_3^{(1)}\ans{(8,\,6)}
+\]
+
+\pt{(b)} \rs{\{A,E\},\ \{B,D,F\},\ \{C\}}. Reassigning to the new centroids gives the same clusters (for example, A's squared distance is $0.5$ to $c_1$ vs.\ $13$ to $c_3$), so k-means has converged.
+
+\pt{(c)}
+\begin{align*}
+\text{Cluster 1: } & (5-5.5)^2+(4-3.5)^2+(6-5.5)^2+(3-3.5)^2=1\\
+\text{Cluster 2: } & (1+1)+(1+1)+0=4,\qquad \text{Cluster 3: } 0\\
+\text{WCSS}&=1+4+0\ans{5}
+\end{align*}
+$k=3$ is defensible: the WCSS is small, and dropping to $k=2$ (merging $C$ into $\{A,E\}$) raises it to $13.333$.
+However, cluster 3 is a single point. The plot shows two natural groups (upper right and lower left), so $k=2$ is arguably the more natural choice.
+
+\pt{(d)} Euclidean distances between all pairs:
+\begin{center}
+\begin{tabular}{c|cccccc}
+ & A & B & C & D & E & F\\\hline
+A & -- & 8.062 & 3.606 & 6.708 & \textbf{1.414} & 7.280\\
+B & & -- & 10.770 & 2.828 & 7.280 & \textbf{1.414}\\
+C & & & -- & 10.000 & 3.606 & 10.296\\
+D & & & & -- & 6.403 & \textbf{1.414}\\
+E & & & & & -- & 6.708\\
+\end{tabular}
+\end{center}
+Start with 6 singleton clusters, and repeatedly merge the closest pair (single linkage):
+\begin{enumerate}
+\item Merge $A,E$ ($1.414$) $\to$ $\{A,E\},B,C,D,F$
+\item Merge $B,F$ ($1.414$) $\to$ $\{A,E\},\{B,F\},C,D$
+\item Merge $D$ into $\{B,F\}$ ($d(D,F)=1.414$) $\to$ $\{A,E\},\{B,D,F\},C$. \ 3 clusters, so stop.
+\end{enumerate}
+Final:\ \rs{\{A,E\},\ \{B,D,F\},\ \{C\}} (complete or average linkage gives the same result: the next merge candidate, $\{A,E\}$--$C$, is at $3.606$).
+This matches the k-means result.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[->,gray] (0,-5)--(0,7) node[above]{$x_2$};
+\draw[->,gray] (-1,0)--(9.5,0) node[right]{$x_1$};
+\foreach \x in {2,4,6,8} \draw[gray] (\x,0.15)--(\x,-0.15) node[below,font=\tiny]{\x};
+\foreach \y in {-4,-2,2,4,6} \draw[gray] (0.15,\y)--(-0.15,\y) node[left,font=\tiny]{\y};
+\foreach \p/\x/\y in {A/5/4,B/4/-4,C/8/6,D/2/-2,E/6/3,F/3/-3}
+  \fill (\x,\y) circle (3pt) node[above right,font=\small]{\p};
+\draw[result,thick,rotate around={-45:(5.5,3.5)}] (5.5,3.5) ellipse (1.6 and 0.9);
+\draw[result,thick,rotate around={-45:(3,-3)}] (3,-3) ellipse (2.4 and 0.9);
+\draw[result,thick] (8,6) circle (0.8);
+\end{tikzpicture}
+\end{center}
+
+%-------------------------------------------------
+\section{SVM 1}
+
+\pt{(a)(i)} $w^Tx+b=3x_1-2x_2+1$:
+\[
+E_1: 3-2+1=2>0\ans{+1},\qquad E_2: 0-4+1=-3<0\ans{-1},\qquad E_3: 3-4+1=\rs{0}
+\]
+$E_3$ has score zero, so it cannot be classified (it lies on the boundary).
+
+\pt{(a)(ii)} $3x_1-2x_2+1=0\Rightarrow 2x_2=3x_1+1$\ans{x_2=1.5x_1+0.5}
+
+\pt{(a)(iii)} $E_3$ lies exactly on the decision boundary (check: $1.5(1)+0.5=2$). Its score is $0$, so the sign rule gives no label.
+It is also inside the margin ($|w^Tx+b|=0<1$), so whatever its true label is, it would be a margin violation in soft-margin training.
+
+\pt{(b)(i)} $X=\begin{bmatrix}2&0\\0&2\end{bmatrix}$, $y=\begin{bmatrix}1\\-1\end{bmatrix}$.
+At $w=0,b=0$ both scores are $y_i(0)=0<1$, so $\mathbf 1_q=\begin{bmatrix}1\\1\end{bmatrix}$ and $\mathbf 1_q\odot y=\begin{bmatrix}1\\-1\end{bmatrix}$.
+\begin{align*}
+w&\leftarrow 0-0.5\left(0-X^T\begin{bmatrix}1\\-1\end{bmatrix}\right)=0.5\begin{bmatrix}2\\-2\end{bmatrix}\ans{\begin{bmatrix}1\\-1\end{bmatrix}}\\
+b&\leftarrow 0-0.5\left(-\mathbf 1_q^Ty\right)=0-0.5(-(1-1))\ans{0}
+\end{align*}
+
+\pt{(b)(ii)} The hard-margin boundary is the perpendicular bisector of $x_1,x_2$, so $w=a(x_1-x_2)=a(2,-2)$, and both points sit on the margins:
+\[
+w^Tx_1+b=4a+b=1,\quad w^Tx_2+b=-4a+b=-1\ \Rightarrow\ b=0,\ a=\tfrac14\ans{w=\begin{bmatrix}0.5\\-0.5\end{bmatrix},\ b=0}
+\]
+Margin width $2/\|w\|=2/0.707=2.828=\|x_1-x_2\|$.
+\textbf{Comparison:} (i) gives the same boundary ($x_2=x_1$), but $\|w\|$ is twice as large, so its margin ($1.414$) is only half as wide.
+\textbf{Second update:} with $w=(1,-1)$, both scores are $y_i(w^Tx_i)=2\ge1$, so $\mathbf 1_q=0$. Only the regularization term acts:
+$w\leftarrow w-0.5w=(0.5,-0.5)$, and $b$ stays $0$. With no margin violations left, shrinking $w$ widens the margin, and this lands exactly on the hard-margin solution.
+
+%-------------------------------------------------
+\section{PCA}
+
+\pt{(a)} $\det(R-\lambda I)=(1-\lambda)^2-0.36=0\Rightarrow 1-\lambda=\pm0.6$\ans{\lambda_1=1.6,\ \lambda_2=0.4}
+\[
+\lambda_1=1.6:\ \begin{bmatrix}-0.6&0.6\\0.6&-0.6\end{bmatrix}v=0\Rightarrow v_1=\tfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}=\rs{\begin{bmatrix}0.707\\0.707\end{bmatrix}},\qquad
+\lambda_2=0.4:\ \begin{bmatrix}0.6&0.6\\0.6&0.6\end{bmatrix}v=0\Rightarrow v_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}=\rs{\begin{bmatrix}0.707\\-0.707\end{bmatrix}}
+\]
+PC1 is $v_1$ (the larger eigenvalue).
+
+\pt{(b)} Total variance $=\operatorname{tr}R=2$. \ PC1: $1.6/2=\rs{0.8}$ (80\%), \ PC2: $0.4/2=\rs{0.2}$ (20\%).
+$80\%<90\%$\ans{\text{no}}
+
+\pt{(c)} $z=\left(\tfrac{14-10}{2},\ \tfrac{15-20}{5}\right)=\rs{(2,\,-1)}$, \quad score $=v_1^Tz=\tfrac{2-1}{\sqrt2}\ans{0.707}$ \ (sign depends on the sign of $v_1$).
+Centering alone is not enough: the PCs were computed from the correlation matrix, i.e.\ on standardized data, so a new point must be transformed the same way.
+Without dividing by $s_j$, the larger-scale feature ($s_2=5$) would dominate the projection.
+
+%-------------------------------------------------
+\section{LDA 2}
+
+\pt{(a)} $S_2^{-1}=\begin{bmatrix}\tfrac14&0\\0&1\end{bmatrix}$, \quad
+$Q=S_2^{-1}S_1=\begin{bmatrix}\tfrac14\cdot4&\tfrac14\cdot4\\1\cdot4&1\cdot4\end{bmatrix}\ans{\begin{bmatrix}1&1\\4&4\end{bmatrix}}$
+\[
+\det(Q-\lambda I)=(1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=0\Rightarrow\lambda=5,\,0
+\]
+$\lambda=5$: \ $\begin{bmatrix}-4&1\\4&-1\end{bmatrix}v=0\Rightarrow v_2=4v_1$, \quad
+$v=\tfrac1{\sqrt{17}}\begin{bmatrix}1\\4\end{bmatrix}\ans{\begin{bmatrix}0.243\\0.970\end{bmatrix}}$
+
+\pt{(b)} \rs{\text{Feature 2}} gets more weight. $S_1$ is symmetric in both features (the mean difference is along $(1,1)$), so the groups are equally far apart in each feature.
+$S_2$ shows that feature 2 has much smaller within-group variance (1 vs.\ 4). The same separation is therefore much larger relative to the spread in feature 2, and $S_2^{-1}$ upweights it.
+
+%-------------------------------------------------
+\section{Clustering 2}
+
+\pt{(a)} Each point goes to its nearest centroid, i.e.\ the boundary is the midpoint between the centroids.
+
+\textbf{Init A} ($0,20$; midpoint 10): \ $\{0,2,4,6\}$, $\{12,20\}$ \ $\to$ \ $c_1=\tfrac{12}4\rs{=3}$, \ $c_2=\tfrac{32}2\rs{=16}$
+
+\textbf{Init B} ($12,20$; midpoint 16): \ $\{0,2,4,6,12\}$, $\{20\}$ \ $\to$ \ $c_1=\tfrac{24}5\rs{=4.8}$, \ $c_2\rs{=20}$
+
+\pt{(b)} A: midpoint of $3,16$ is $9.5$, giving $\{0,2,4,6\}$, $\{12,20\}$ again.
+B: midpoint of $4.8,20$ is $12.4$; $12<12.4$, giving $\{0,2,4,6,12\}$, $\{20\}$ again.
+The assignments don't change, so the centroids don't change\ans{\text{both runs have converged}}
+
+\pt{(c)}
+\begin{align*}
+\text{A: }&(9+1+1+9)+(16+16)\ans{52}\\
+\text{B: }&(4.8^2+2.8^2+0.8^2+1.2^2+7.2^2)+0=23.04+7.84+0.64+1.44+51.84\ans{84.8}
+\end{align*}
+\rs{\text{No.}} Both runs converged, but to different answers. B is stuck in a local minimum with a WCSS 32.8 higher than A's.
+k-means only guarantees that the WCSS stops decreasing, not that it reaches the global minimum, so the result depends on the initialization (use several random starts or k-means++).
+
+%-------------------------------------------------
+\section{Entropy \normalfont\small(Python; natural log, nats)}
+
+\pt{(a)} $H=-\int p\ln p$. The uniform as written ($\tfrac1{150000}$ on $[10000,150000]$) integrates to $0.933$, so we use $[10000,160000]$ to make it a valid density.
+\[
+H(x)=\int_{50000}^\infty e^{-(x-50000)}(x-50000)\,dx\ans{1},\quad
+H(y)=\ln150000\ans{11.918},\quad
+H(z)=\tfrac12\ln(2\pi e\sigma^2)\ans{9.713}
+\]
+
+\pt{(b)} Monte Carlo: $H\approx\frac1n\sum-\ln p(s_i)$ with $s_i\sim p$ ($n=1000$). This gave $1.037$, $11.918$ and $9.728$.
+\rs{\text{Babukar's}} estimate is best (exact), because $-\ln p(y)$ is the same constant for every sample.
+
+\pt{(c)} Ayu: lowest entropy; she gets essentially exactly \$50{,}000. Babukar: highest entropy and highest mean (\$85{,}000), but a 26.7\% chance of earning under \$50{,}000, so he has the most downside, but also the most upside (he beats Chad with probability 0.667).
+\rs{\text{Chad}} should be the most excited: his mean is \$60{,}000, and he has only $P(z<50000)=0.006$ of earning less than Ayu.
+
+%-------------------------------------------------
+\section{SVM 2 \normalfont\small(Python)}
+
+(a) $y$: Rear $=+1$, Front $=-1$. Features are top speed and total torque, with no intercept column. The split is 70/30 (\texttt{random\_state=4400}, 63 train / 28 test), standardized with the training mean and SD.
+(b) The scatterplot shows the classes are linearly separable: Front cars all have a top speed below about 177 MPH, Rear cars above it. Hard-margin SVM fits this case, and the model should be close to 100\% accurate.
+(c) Soft-margin GD ($C=1$, $\eta=0.01$, 1000 epochs) gives $w=(2.627,\,0.521)$, $b=-1.540$, and on the test set
+\rs{\text{accuracy}=\text{precision}=\text{recall}=F_1=1.000}.
+
+\end{document}
