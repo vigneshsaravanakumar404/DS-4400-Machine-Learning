@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{result}{HTML}{B8322A}
+\newcommand{\rs}[1]{{\color{result}\ensuremath{\boldsymbol{#1}}}}
+\newcommand{\ans}[1]{\ensuremath{\quad\Rightarrow\quad}\rs{#1}}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-2pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\pt}[1]{\par\smallskip\textbf{#1}\enspace}
+
+\begin{document}
+
+{\Large\bfseries DS 4400 Homework 6 (canceled, released for study): Solutions}\par
+\vspace{2pt}
+{\small Answers in {\color{result}\textbf{red}}. Rounded to 3 decimals. Entropies in base 2. Python parts (3(c)--(f), 4(c)) are in \texttt{hw6-solutions.ipynb}.}
+
+%-------------------------------------------------
+\section{(1) Soft-Margin SVM}
+
+Soft-margin GD updates: $w\leftarrow w-\eta\big(w-CX^T(\mathbf 1_q\odot y)\big)$, \ $b\leftarrow b-\eta\big(-C\,\mathbf 1_q^Ty\big)$, with one observation.
+
+\pt{(a)} Score: $w^Tx+b=1.8-0.5+0.9+0=2.2$, \ $y(w^Tx+b)=-2.2<1\Rightarrow q=1$.
+\begin{align*}
+w&\leftarrow\begin{bmatrix}1\\1\\1\end{bmatrix}-0.1\left(\begin{bmatrix}1\\1\\1\end{bmatrix}-10(-1)\begin{bmatrix}1.8\\-0.5\\0.9\end{bmatrix}\right)
+=\begin{bmatrix}1\\1\\1\end{bmatrix}-0.1\begin{bmatrix}19\\-4\\10\end{bmatrix}\ans{\begin{bmatrix}-0.9\\1.4\\0\end{bmatrix}}\\
+b&\leftarrow 0-0.1\big(-10(1)(-1)\big)=0-0.1(10)\ans{-1}
+\end{align*}
+
+\pt{(b)} With $w=(-0.9,1.4,0)$, $b=-1$, compute $y_i(w^Tx_i+b)$: $\ge1$ beyond the margin, $(0,1)$ within the margin, $<0$ wrong.
+\begin{align*}
+x_1:&\ -1.62-0.7+0-1=-3.32,\quad y\cdot s=3.32\ge1\ans{\text{correct, beyond the margin}}\\
+x_2:&\ 1.8-1.4+0-1=-0.6,\quad y\cdot s=-0.6<0\ans{\text{incorrectly classified}}\\
+x_3:&\ -0.09+1.68+0-1=0.59,\quad 0<y\cdot s=0.59<1\ans{\text{correct, within the margin}}
+\end{align*}
+
+%-------------------------------------------------
+\section{(2) Trees by Hand}
+
+\pt{(a)} $H(Y\mid X)=\sum_x P(x)\,H(Y\mid X=x)$, with $P(Y\mid X=x)=p(x,y)/p(x)$.
+\begin{align*}
+X_1:\ &P(X_1{=}0)=0.4,\ Y\mid0=(\tfrac{.1}{.4},\tfrac{.3}{.4})=(0.25,0.75),\ H=-.25\log_2.25-.75\log_2.75=0.5+0.311=0.811\\
+&P(X_1{=}1)=0.6,\ Y\mid1=(\tfrac13,\tfrac23),\ H=-\tfrac13\log_2\tfrac13-\tfrac23\log_2\tfrac23=0.528+0.390=0.918\\
+&H(Y\mid X_1)=0.4(0.811)+0.6(0.918)\ans{0.875}\\
+X_2:\ &P(X_2{=}0)=0.4,\ Y\mid0=(0.5,0.5),\ H=1;\quad
+P(X_2{=}1)=0.6,\ Y\mid1=(\tfrac16,\tfrac56),\ H=-\tfrac16\log_2\tfrac16-\tfrac56\log_2\tfrac56=0.431+0.219=0.650\\
+&H(Y\mid X_2)=0.4(1)+0.6(0.650)\ans{0.790}
+\end{align*}
+
+\pt{(b)} $P(Y{=}1)=.3+.4=.7$: \ $H(Y)=-.3\log_2.3-.7\log_2.7=0.521+0.360=0.881$. \ $IG(X_1)=0.881-0.875=0.006$, \ $IG(X_2)=0.881-0.790=0.091$.
+$X_2$ has the lower conditional entropy (higher gain)\ans{\text{split on } X_2 \text{ (meme)}}
+
+%-------------------------------------------------
+\section{(3) Trees in Python}
+
+\pt{(a)} $P(Y{=}1)=\tfrac{1183}{1589}=0.744$, \ $P(Y{=}0)=\tfrac{406}{1589}=0.256$:
+\[
+H(Y)=-0.744\log_2 0.744-0.256\log_2 0.256=0.317+0.503\ans{0.820}
+\]
+
+\pt{(b)}
+\begin{align*}
+X_1:\ &P(X_1{=}0)=\tfrac{434}{1589}=0.273,\ Y\mid0=(\tfrac{188}{434},\tfrac{246}{434})=(0.433,0.567),\ H=0.987\\
+&P(X_1{=}1)=\tfrac{1155}{1589}=0.727,\ Y\mid1=(\tfrac{218}{1155},\tfrac{937}{1155})=(0.189,0.811),\ H=0.699\\
+&H(Y\mid X_1)=0.273(0.987)+0.727(0.699)\ans{0.778}\\
+X_2:\ &P(X_2{=}0)=\tfrac{657}{1589}=0.413,\ Y\mid0=(0.327,0.673),\ H=0.912\\
+&P(X_2{=}1)=\tfrac{932}{1589}=0.587,\ Y\mid1=(0.205,0.795),\ H=0.732\\
+&H(Y\mid X_2)=0.413(0.912)+0.587(0.732)\ans{0.806}
+\end{align*}
+$IG(X_1)=0.820-0.778=0.042>IG(X_2)=0.820-0.806=0.014$\ans{\text{``Respected'' } (X_1) \text{ is more informative}}
+
+\pt{(c)--(f)} \textit{Pending: these parts need \texttt{rmp\_df.csv} from Canvas, which isn't in the repo yet. The code will be added to the notebook and run once the file is placed in \texttt{Homeworks/HW6/}.}
+
+%-------------------------------------------------
+\section{(4) Measures of Dependency}
+
+\pt{(a)} Sample covariance $\frac1{n-1}\sum(x_i-\bar x)(y_i-\bar y)$ (this is the version that matches the given SDs). With $\bar X_1=\bar X_2=0$, $y_i-\bar y=y_i+1=(0,-2,-3,-1,1,5)$:
+\begin{align*}
+\textstyle\sum X_1(y+1)&=(-5)(0)+(-3)(-2)+(-1)(-3)+(1)(-1)+(3)(1)+(5)(5)=36,\quad Cov(X_1,Y)=\tfrac{36}5\ans{7.2}\\
+\textstyle\sum X_2(y+1)&=(-1)(0)+(2)(-2)+(2)(-3)+(0)(-1)+(-1)(1)+(-2)(5)=-21,\quad Cov(X_2,Y)=\tfrac{-21}5\ans{-4.2}
+\end{align*}
+
+\pt{(b)}
+\[
+Cor(X_1,Y)=\frac{7.2}{3.74(2.83)}=\frac{7.2}{10.584}\ans{0.680},\qquad
+Cor(X_2,Y)=\frac{-4.2}{1.67(2.83)}=\frac{-4.2}{4.726}\ans{-0.889}
+\]
+(Using unrounded SDs, Python gives $0.680$ and $-0.887$.)
+$X_1$ has a moderately strong positive linear relationship with $Y$ ($Y$ tends to rise as $X_1$ rises).
+$X_2$ has a strong negative linear relationship ($Y$ tends to fall as $X_2$ rises).
+Since $|{-0.889}|>|0.680|$, $X_2$ is the stronger linear predictor of $Y$.
+
+\pt{(c)} (Python) \ $NMI(X_1;Y)=\rs{1.000}$, \ $NMI(X_2;Y)=\rs{0.852}$.
+\rs{\text{They disagree}}: NMI ranks $X_1$ higher, correlation ranks $X_2$ higher.
+NMI treats every distinct value as its own category. $X_1$ and $Y$ each have 6 unique values, so knowing $X_1$ identifies the row, and therefore $Y$, exactly, which gives NMI $=1$.
+$X_2$ repeats values ($2$ and $-1$ twice each), so it cannot pin down $Y$.
+NMI measures any (including non-linear) dependence between labels, while correlation only measures linear trend. With $n=6$ unique numeric values, the NMI of 1 is an artifact of the small sample rather than evidence of a stronger relationship.
+
+\pt{(d)} Pearson correlation $Cor(X,Y)=\frac{Cov(X,Y)}{SD(X)SD(Y)}\in[-1,1]$ measures the strength and direction of the \emph{linear} relationship between two numeric variables.
+The sign gives the direction, $|r|$ says how tightly the points follow a straight line ($\pm1$ means perfectly on a line, $0$ means no linear trend), and it does not depend on units or scale.
+\textbf{Useful:} height vs.\ weight of adults rises roughly linearly, and $r\approx0.7$ summarizes that well.
+\textbf{Fails:} $X$ uniform on $[-1,1]$ and $Y=X^2$. $Y$ is completely determined by $X$, yet $Cov(X,Y)=E[X^3]-E[X]E[X^2]=0$, so $r=0$. Correlation misses non-linear (here U-shaped) dependence.
+
+%-------------------------------------------------
+\section{(5) PCA}
+
+\pt{(a)} $\nabla_vL=2Sv-2\lambda v=0\Rightarrow Sv=\lambda v$, so the PCs are the eigenvectors of $S$, and $v^TSv=\lambda$ is the variance captured.
+\[
+\det(S-\lambda I)=(4-\lambda)(1-\lambda)-4=\lambda^2-5\lambda=0\ \Rightarrow\ \lambda=\frac{5\pm\sqrt{25-0}}2\ans{\lambda_1=5,\ \lambda_2=0}
+\]
+\[
+\lambda_1=5:\ \begin{bmatrix}-1&-2\\-2&-4\end{bmatrix}v=0\Rightarrow v_1=-2v_2,\quad v_1=\tfrac1{\sqrt5}\begin{bmatrix}2\\-1\end{bmatrix}\ans{\begin{bmatrix}0.894\\-0.447\end{bmatrix}}
+\]
+\[
+\lambda_2=0:\ \begin{bmatrix}4&-2\\-2&1\end{bmatrix}v=0\Rightarrow v_2=2v_1,\quad v_2=\tfrac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix}\ans{\begin{bmatrix}0.447\\0.894\end{bmatrix}}
+\]
+PC1 is $v_1=(0.894,-0.447)$ (largest eigenvalue); the sign of each vector is arbitrary.
+
+\pt{(b)} Total variance $=\lambda_1+\lambda_2=\operatorname{tr}S=5$. \ PC1: $5/5\ans{1\ (100\%)}$, \ PC2: $0/5\ans{0\ (0\%)}$.
+($\det S=0$: the two features are perfectly negatively correlated, $r=-2/\sqrt{4\cdot1}=-1$, so the data lie on a line.)
+
+\pt{(c)} $z=v_1^Tx=\tfrac1{\sqrt5}(2\cdot3-1\cdot6)=\tfrac{0}{\sqrt5}\ans{0}$, \ i.e.\ the projected point is $z\,v_1=\rs{(0,0)}$.
+$x=(3,6)$ is a multiple of $v_2$, so it is orthogonal to PC1 and projects to the origin.
+
+\pt{(d)} Example: a hospital records 20{,}000 gene-expression levels for each of 200 patients and wants to predict whether a tumor is malignant.
+With far more features than observations, and many genes that are highly correlated with each other, regression or classification overfits and is unstable.
+After standardizing the genes, PCA replaces them with a few uncorrelated components (for example, the first 10 PCs might explain 85\% of the variance), each a weighted combination of co-expressed genes.
+Feeding those scores into logistic regression removes the multicollinearity and much of the noise, and plotting PC1 against PC2 shows whether malignant and benign samples separate.
+The trade-off is interpretability: each PC mixes many genes, so the model is harder to explain than one built on a few original features.
+
+\end{document}
