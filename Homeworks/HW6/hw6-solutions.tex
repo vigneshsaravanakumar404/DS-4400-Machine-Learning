@@ -81,7 +81,36 @@ X_2:\ &P(X_2{=}0)=\tfrac{657}{1589}=0.413,\ Y\mid0=(0.327,0.673),\ H=0.912\\
 \end{align*}
 $IG(X_1)=0.820-0.778=0.042>IG(X_2)=0.820-0.806=0.014$\ans{\text{``Respected'' } (X_1) \text{ is more informative}}
 
-\pt{(c)--(f)} \textit{Pending: these parts need \texttt{rmp\_df.csv} from Canvas, which isn't in the repo yet. The code will be added to the notebook and run once the file is placed in \texttt{Homeworks/HW6/}.}
+\pt{(c)} 80/10/10 split: \texttt{train\_test\_split} with 20\% held out, then that half-and-half into validation/test (both \texttt{random\_state=4400}), giving 1271 / 159 / 159. Entropy trees, validation results:
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+Max depth & Precision & Recall & Accuracy & F1\\\midrule
+2 & 0.799 & 0.966 & 0.792 & \textbf{0.875}\\
+3 & 0.804 & 0.933 & 0.780 & 0.864\\
+4 & 0.807 & 0.950 & 0.792 & 0.873\\\bottomrule
+\end{tabular}
+\end{center}
+Depths 2 and 4 tie on accuracy, and depth 2 has the higher F1 and is simpler\ans{\text{max depth }2}, \ test accuracy\ans{0.849}.
+Full-data tree: the root is \texttt{student\_difficult} $\le4.5$; the left branch splits on \texttt{respected}, the right on \texttt{so\_many\_papers}. It predicts ``No'' only when difficulty $=5$.
+Importances: difficulty $0.717$, respected $0.248$, so\_many\_papers $0.035$, and $0$ for every other feature.
+
+\pt{(d)} The tree is only a modest model. Its test accuracy ($0.849$) beats always predicting ``Yes'' ($0.799$ on this test set) by about 5 points, and its high recall comes from predicting ``Yes'' almost everywhere.
+In effect it is one rule (difficulty $=5\Rightarrow$ No). Both children of the \texttt{respected} split predict Yes, and both children of the \texttt{so\_many\_papers} split predict No, so $0.283$ of the importance comes from splits that change no prediction.
+The importances measure entropy reduction, not predictive use, so only difficulty's importance is really meaningful here. The zeros don't mean the other features are useless, only that the greedy tree never picked them.
+It could be improved by tuning other settings (min samples per leaf, class weights for the 74/26 imbalance) or by using an ensemble.
+\textbf{Random forest advantage:} averaging many trees grown on bootstrap samples with random feature subsets lowers variance, so it is less sensitive to the training sample, and importance is spread across correlated features.
+
+\pt{(e)} Random forest (depth 2, entropy) test accuracy\ans{0.799} vs.\ $0.849$ for the single tree, so it is \rs{\text{worse}}.
+It predicts ``Yes'' for all 159 test reviews, which gives exactly the baseline accuracy.
+This is not very surprising. The tree's gain comes from one strong rule, but each depth-2 forest tree picks its splits from random feature subsets, so most trees never isolate difficulty $=5$ (31 of 100 split on it). On a 74\% ``Yes'' target the averaged probability of ``No'' stays below 0.5 even for difficulty-5 reviews ($0.31$--$0.47$).
+Forests reduce the variance of deep trees, but depth-2 trees are high-bias, so the forest should get deeper trees (tuned on validation) rather than the single tree's depth.
+
+\pt{(f)} Full-data forest importances: difficulty $0.297$, tough\_grader $0.131$, respected $0.106$, gives\_good\_feedback $0.065$, inspirational $0.054$, graded\_by\_few\_things $0.047$, amazing\_lectures $0.047$, \dots
+\rs{\text{They differ}}: difficulty is still first but far less dominant ($0.297$ vs.\ $0.717$), and many features that had $0$ in the tree now have weight.
+This means the features overlap (for example, tough\_grader is moderately correlated with difficulty, $r=0.34$). A greedy tree uses one and zeros out the rest, while random feature subsets let each one contribute. The order after difficulty (tough\_grader vs.\ respected) changes with the forest's random seed.
+Importances have no sign, but the correlations with $Y$ give the direction: difficulty $-0.37$, tough\_grader $-0.23$, respected $+0.25$, feedback $+0.17$.
+So the ranking makes sense: students would take again professors who are not too difficult or tough in grading, who are respected, and who give good feedback.
 
 %-------------------------------------------------
 \section{(4) Measures of Dependency}
