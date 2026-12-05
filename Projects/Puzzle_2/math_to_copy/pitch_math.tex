@@ -1,0 +1,62 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+
+\textbf{Vignesh Saravanakumar \quad DS 4400 \quad Puzzle 2: Pitch Budget}
+
+\textbf{1. Setup}
+\[ (x_i,y_i),\ i=1,\dots,n \ \text{(angle, spin kept together)} \]
+\[ \text{bins } B_1,\dots,B_{10},\qquad c_k=\#\{i:x_i\in B_k\},\qquad \textstyle\sum_k c_k=n \]
+\[ p_k=P(x\in B_k)\ \text{(all 100{,}000 angles)},\qquad q_k=\text{estimate from the sample} \]
+
+\textbf{2. Bin probabilities: MLE, then smoothing}
+\[ \log L(q)=\sum_k c_k\log q_k,\qquad \text{s.t. }\sum_k q_k=1 \]
+\[ \frac{\partial}{\partial q_k}\Big[\sum_j c_j\log q_j-\lambda\big(\textstyle\sum_j q_j-1\big)\Big]=\frac{c_k}{q_k}-\lambda=0\ \Rightarrow\ q_k=\frac{c_k}{\lambda},\quad \sum_k q_k=1\Rightarrow\lambda=n,\quad \hat q_k=\frac{c_k}{n} \]
+\[ c_k=0,\ p_k>0\ \Rightarrow\ p_k\log\frac{p_k}{0}=\infty\qquad\Longrightarrow\qquad q_k=\frac{c_k+1}{n+10},\quad \sum_k q_k=\frac{n+10}{n+10}=1 \]
+
+\textbf{3. KL divergence (natural log)}
+\[ D(p\|q)=H(p,q)-H(p)=-\sum_k p_k\log q_k+\sum_k p_k\log p_k=\sum_k p_k\log\frac{p_k}{q_k} \]
+\[ \log t\le t-1\ \Rightarrow\ -D(p\|q)=\sum_k p_k\log\frac{q_k}{p_k}\le\sum_k p_k\Big(\frac{q_k}{p_k}-1\Big)=1-1=0 \]
+\[ D(p\|q)\ge 0,\qquad D(p\|q)=0\iff q_k=p_k\ \forall k\ \ \text{(sample bins angles exactly like the full data)} \]
+Small check: $p=(0.5,0.3,0.2),\ q=(0.4,0.4,0.2)$
+\[ D=0.5\log\tfrac{0.5}{0.4}+0.3\log\tfrac{0.3}{0.4}+0.2\log1=0.5(0.2231)+0.3(-0.2877)+0=0.0253 \]
+
+\textbf{4. How big must $n$ be? (second-order Taylor)}
+\[ q_k=p_k(1+\delta_k),\quad \delta_k=\frac{q_k-p_k}{p_k},\qquad \sum_k p_k\delta_k=\sum_k(q_k-p_k)=1-1=0 \]
+\[ D(p\|q)=-\sum_k p_k\log(1+\delta_k),\qquad \log(1+\delta)\approx\delta-\tfrac{\delta^2}{2} \]
+\[ D(p\|q)\approx-\sum_k p_k\delta_k+\frac12\sum_k p_k\delta_k^2=0+\frac12\sum_k\frac{(q_k-p_k)^2}{p_k} \]
+Check on the small example: $\tfrac12\big(\tfrac{0.1^2}{0.5}+\tfrac{0.1^2}{0.3}+0\big)=\tfrac12(0.0200+0.0333)=0.0267\approx0.0253$.
+\[ q_k\approx\frac{c_k}{n}:\qquad 2n\,D(p\|q)\approx n\sum_k\frac{(c_k/n-p_k)^2}{p_k}=\sum_k\frac{(c_k-np_k)^2}{np_k}\ \sim\ \chi^2_{K-1}=\chi^2_9 \]
+\[ E[D]\approx\frac{9}{2n},\qquad P\big(D\le0.02\big)\approx P\big(\chi^2_9\le 2n(0.02)\big)=P\big(\chi^2_9\le0.04\,n\big) \]
+\[ P\ge0.90\iff 0.04\,n\ge\chi^2_{9,\,0.90}=14.68\iff n\ge\frac{14.68}{0.04}=367 \]
+Depends only on $n$ (not on the spin model). Development: $n=350\to0.88$, $n=400\to0.96$.
+
+\textbf{5. Leaf prediction = mean spin}
+\[ \min_c\ \sum_{i\in L}(y_i-c)^2:\qquad \frac{d}{dc}=-2\sum_{i\in L}(y_i-c)=0\ \Rightarrow\ c=\frac{1}{|L|}\sum_{i\in L}y_i=\bar y_L \]
+\[ \text{SSE}(L)=\sum_{i\in L}(y_i-\bar y_L)^2,\qquad \text{one leaf (baseline): predict }\bar y\text{ everywhere} \]
+
+\textbf{6. Best split (co-op tree, regression version)}
+\[ L(t)=\{i:x_i\le t\},\quad R(t)=\{i:x_i>t\},\qquad t^*=\arg\min_t\ \big[\text{SSE}(L(t))+\text{SSE}(R(t))\big] \]
+\[ t\in\Big\{\tfrac{x_{(j)}+x_{(j+1)}}{2}\Big\}_{j=1}^{n-1}\quad\text{(only midpoints of sorted angles change the leaves)} \]
+Worked example: $x=(10,20,30,40)$, $y=(23000,22800,21400,21000)$, no split: $\bar y=22050$,
+\[ \text{SSE}=950^2+750^2+650^2+1050^2=2{,}990{,}000 \]
+\[ t=15:\ \ L=\{23000\},\ \bar y_R=21733.3 \]
+\[ \qquad 0+(1066.7^2+333.3^2+733.3^2)=1{,}786{,}667 \]
+\[ t=25:\ \ \bar y_L=22900,\ \bar y_R=21200 \]
+\[ \qquad (100^2+100^2)+(200^2+200^2)=100{,}000 \]
+\[ t=35:\ \ \bar y_L=22400,\ R=\{21000\} \]
+\[ \qquad (600^2+400^2+1000^2)+0=1{,}520{,}000 \]
+\[ t^*=25,\qquad \hat y(x)=\begin{cases}22900 & x\le25\\ 21200 & x>25\end{cases} \]
+Repeat inside each branch (depth 3 $\Rightarrow\le 8$ leaves), each leaf $\ge20$ pitches.
+
+\textbf{7. Evaluation}
+\[ \text{RMSE}=\sqrt{\tfrac1m\textstyle\sum_{j=1}^m(y_j-\hat y_j)^2},\qquad \text{ratio}=\frac{\text{RMSE}}{\text{RMSE}_{\text{ref}}}\quad(\text{ref = line fit on all 70{,}000}) \]
+\[ \text{success}=\mathbf{1}\big[D(p\|q)\le0.02\big]\cdot\mathbf{1}\big[\text{ratio}\le1.10\big] \]
+\[ n_{\text{sub}}=\min\{n\ \text{tested}:\ \text{success rate}\ge0.90\ \text{on development}\}=400 \]
+\[ \text{Final (100 draws): }\hat\pi=0.96,\qquad \text{SE}=\sqrt{\frac{0.96(0.04)}{100}}=0.0196 \]
+\[ 0.96\pm1.96(0.0196)=(0.92,\ 1.00) \]
+
+\end{document}
