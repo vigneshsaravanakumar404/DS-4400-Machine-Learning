@@ -11,36 +11,48 @@
 \[ (x_i,y_i),\ i=1,\dots,n \ \text{(angle, spin kept together)} \]
 \[ \text{bins } B_1,\dots,B_{10},\qquad c_k=\#\{i:x_i\in B_k\},\qquad \textstyle\sum_k c_k=n \]
 \[ p_k=P(x\in B_k)\ \text{(all 100{,}000 angles)},\qquad q_k=\text{estimate from the sample} \]
+Sampling model: $n\ll 70{,}000$, so I treat $(c_1,\dots,c_{10})\approx\text{Multinomial}(n,p)$.
 
 \textbf{2. Bin probabilities: MLE, then smoothing}
-\[ \log L(q)=\sum_k c_k\log q_k,\qquad \text{s.t. }\sum_k q_k=1 \]
+\[ \ell(q)=\log L(q)=\sum_k c_k\log q_k,\qquad \text{s.t. }\sum_k q_k=1 \]
 \[ \frac{\partial}{\partial q_k}\Big[\sum_j c_j\log q_j-\lambda\big(\textstyle\sum_j q_j-1\big)\Big]=\frac{c_k}{q_k}-\lambda=0\ \Rightarrow\ q_k=\frac{c_k}{\lambda},\quad \sum_k q_k=1\Rightarrow\lambda=n,\quad \hat q_k=\frac{c_k}{n} \]
-\[ c_k=0,\ p_k>0\ \Rightarrow\ p_k\log\frac{p_k}{0}=\infty\qquad\Longrightarrow\qquad q_k=\frac{c_k+1}{n+10},\quad \sum_k q_k=\frac{n+10}{n+10}=1 \]
+\[ c_k=0,\ p_k>0\ \Rightarrow\ p_k\log\frac{p_k}{0}=\infty \]
+Choice (supplied \texttt{smoothed\_histogram}): add a pseudo-count $\alpha>0$ to every bin,
+\[ q_k=\frac{c_k+\alpha}{n+10\alpha}>0,\qquad \sum_k q_k=\frac{n+10\alpha}{n+10\alpha}=1,\qquad \alpha\in\{0.25,\,0.5,\,1\}\ \text{chosen on development} \]
 
 \textbf{3. KL divergence (natural log)}
 \[ D(p\|q)=H(p,q)-H(p)=-\sum_k p_k\log q_k+\sum_k p_k\log p_k=\sum_k p_k\log\frac{p_k}{q_k} \]
 \[ \log t\le t-1\ \Rightarrow\ -D(p\|q)=\sum_k p_k\log\frac{q_k}{p_k}\le\sum_k p_k\Big(\frac{q_k}{p_k}-1\Big)=1-1=0 \]
-\[ D(p\|q)\ge 0,\qquad D(p\|q)=0\iff q_k=p_k\ \forall k\ \ \text{(sample bins angles exactly like the full data)} \]
+\[ D(p\|q)\ge 0;\quad \text{equality in }\log t\le t-1\text{ only at }t=1\ \Rightarrow\ D(p\|q)=0\iff q_k=p_k\ \forall k \]
+So $D=0$ means the sample bins the angles in exactly the same proportions as the full data.
+
 Small check: $p=(0.5,0.3,0.2),\ q=(0.4,0.4,0.2)$
 \[ D=0.5\log\tfrac{0.5}{0.4}+0.3\log\tfrac{0.3}{0.4}+0.2\log1=0.5(0.2231)+0.3(-0.2877)+0=0.0253 \]
 
 \textbf{4. How big must $n$ be? (second-order Taylor)}
 \[ q_k=p_k(1+\delta_k),\quad \delta_k=\frac{q_k-p_k}{p_k},\qquad \sum_k p_k\delta_k=\sum_k(q_k-p_k)=1-1=0 \]
-\[ D(p\|q)=-\sum_k p_k\log(1+\delta_k),\qquad \log(1+\delta)\approx\delta-\tfrac{\delta^2}{2} \]
+\[ D(p\|q)=-\sum_k p_k\log(1+\delta_k),\qquad \log(1+\delta)\approx\delta-\tfrac{\delta^2}{2}\quad(\text{small }\delta) \]
 \[ D(p\|q)\approx-\sum_k p_k\delta_k+\frac12\sum_k p_k\delta_k^2=0+\frac12\sum_k\frac{(q_k-p_k)^2}{p_k} \]
 Check on the small example: $\tfrac12\big(\tfrac{0.1^2}{0.5}+\tfrac{0.1^2}{0.3}+0\big)=\tfrac12(0.0200+0.0333)=0.0267\approx0.0253$.
-\[ q_k\approx\frac{c_k}{n}:\qquad 2n\,D(p\|q)\approx n\sum_k\frac{(c_k/n-p_k)^2}{p_k}=\sum_k\frac{(c_k-np_k)^2}{np_k}\ \sim\ \chi^2_{K-1}=\chi^2_9 \]
+\[ q_k-p_k=\frac{(c_k-np_k)+\alpha(1-10p_k)}{n+10\alpha} \]
+\[ \text{sampling noise }O(1/\sqrt n),\qquad \text{smoothing shift }O(1/n) \]
+\[ \text{drop the shift:}\quad 2n\,D(p\|q)\approx n\sum_k\frac{(c_k/n-p_k)^2}{p_k}=\sum_k\frac{(c_k-np_k)^2}{np_k}\ \approx\ \chi^2_{K-1}=\chi^2_9 \]
+Caveat: this needs $np_k$ large. The two outer bins ($x\le0$, $x>80$) get about 0--1 pitches, so $\delta_k$ is not small there, but their $p_k\log(p_k/q_k)\approx0$ once $q_k>0$. The $\chi^2_9$ result is approximate and driven by the eight large bins; I check it against development (notebook, step 2).
 \[ E[D]\approx\frac{9}{2n},\qquad P\big(D\le0.02\big)\approx P\big(\chi^2_9\le 2n(0.02)\big)=P\big(\chi^2_9\le0.04\,n\big) \]
-\[ P\ge0.90\iff 0.04\,n\ge\chi^2_{9,\,0.90}=14.68\iff n\ge\frac{14.68}{0.04}=367 \]
-Depends only on $n$ (not on the spin model). Development: $n=350\to0.88$, $n=400\to0.96$.
+\[ P\ge0.90\iff 0.04\,n\ge\chi^2_{9,\,0.90}=14.684\ \ (\text{90th percentile of }\chi^2_9) \]
+\[ \iff n\ge\frac{14.684}{0.04}=367.1\ \Rightarrow\ n\approx368 \]
+Depends only on $n$ and $\alpha$, not on the spin model. Development ($\alpha=1$): $n=350\to0.865$ vs theory $0.878$; $n=375\to0.915$ vs $0.909$. A smaller $\alpha$ shifts less mass into the near-empty outer bins: $\alpha=0.25$ gives $0.905$ at $n=350$.
 
 \textbf{5. Leaf prediction = mean spin}
 \[ \min_c\ \sum_{i\in L}(y_i-c)^2:\qquad \frac{d}{dc}=-2\sum_{i\in L}(y_i-c)=0\ \Rightarrow\ c=\frac{1}{|L|}\sum_{i\in L}y_i=\bar y_L \]
+\[ \frac{d^2}{dc^2}=2|L|>0\ \Rightarrow\ \text{minimum} \]
 \[ \text{SSE}(L)=\sum_{i\in L}(y_i-\bar y_L)^2,\qquad \text{one leaf (baseline): predict }\bar y\text{ everywhere} \]
 
 \textbf{6. Best split (co-op tree, regression version)}
-\[ L(t)=\{i:x_i\le t\},\quad R(t)=\{i:x_i>t\},\qquad t^*=\arg\min_t\ \big[\text{SSE}(L(t))+\text{SSE}(R(t))\big] \]
-\[ t\in\Big\{\tfrac{x_{(j)}+x_{(j+1)}}{2}\Big\}_{j=1}^{n-1}\quad\text{(only midpoints of sorted angles change the leaves)} \]
+\[ L(t)=\{i:x_i\le t\},\qquad R(t)=\{i:x_i>t\} \]
+\[ t^*=\arg\min_t\ \big[\text{SSE}(L(t))+\text{SSE}(R(t))\big]=\arg\min_t\ n\cdot\text{MSE}(t) \]
+Any $t$ between two consecutive distinct angles gives the same split, so I test one midpoint per gap: $t\in\big\{\tfrac{x_{(j)}+x_{(j+1)}}{2}\big\}$.
+
 Worked example: $x=(10,20,30,40)$, $y=(23000,22800,21400,21000)$, no split: $\bar y=22050$,
 \[ \text{SSE}=950^2+750^2+650^2+1050^2=2{,}990{,}000 \]
 \[ t=15:\ \ L=\{23000\},\ \bar y_R=21733.3 \]
@@ -55,8 +67,9 @@ Repeat inside each branch (depth 3 $\Rightarrow\le 8$ leaves), each leaf $\ge20$
 \textbf{7. Evaluation}
 \[ \text{RMSE}=\sqrt{\tfrac1m\textstyle\sum_{j=1}^m(y_j-\hat y_j)^2},\qquad \text{ratio}=\frac{\text{RMSE}}{\text{RMSE}_{\text{ref}}}\quad(\text{ref = line fit on all 70{,}000}) \]
 \[ \text{success}=\mathbf{1}\big[D(p\|q)\le0.02\big]\cdot\mathbf{1}\big[\text{ratio}\le1.10\big] \]
-\[ n_{\text{sub}}=\min\{n\ \text{tested}:\ \text{success rate}\ge0.90\ \text{on development}\}=400 \]
-\[ \text{Final (100 draws): }\hat\pi=0.96,\qquad \text{SE}=\sqrt{\frac{0.96(0.04)}{100}}=0.0196 \]
-\[ 0.96\pm1.96(0.0196)=(0.92,\ 1.00) \]
+\[ n_{\text{sub}}=\min\{n\ \text{tested}:\ \text{success rate}\ge0.90\ \text{on development}\}=350 \]
+\[ (\alpha=0.25:\ \text{rate }0.905,\ \text{SE}=\sqrt{0.905(0.095)/200}=0.021) \]
+Final: $w=94$ successes in $m=100$ draws, $\hat\pi=0.94$. Wilson 95\% interval ($z=1.96$, better than $\hat\pi\pm z\,\text{SE}$ near 0 or 1):
+\[ \frac{\hat\pi+\frac{z^2}{2m}}{1+\frac{z^2}{m}}\pm\frac{z\sqrt{\frac{\hat\pi(1-\hat\pi)}{m}+\frac{z^2}{4m^2}}}{1+\frac{z^2}{m}}=\frac{0.9592}{1.0384}\pm\frac{1.96(0.02569)}{1.0384}=0.924\pm0.048=(0.88,\ 0.97) \]
 
 \end{document}
