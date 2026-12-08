@@ -25,7 +25,7 @@
 
 {\Large\bfseries DS 4400 Homework 6 (canceled, released for study): Solutions}\par
 \vspace{2pt}
-{\small Answers in {\color{result}\textbf{red}}. Rounded to 3 decimals. Entropies in base 2. Python parts (3(c)--(f), 4(c)) are in \texttt{hw6-solutions.ipynb}.}
+{\small Answers in {\color{result}\textbf{red}}. Rounded to 3 decimals. Entropies in base 2. The Python parts (3(c)--(f), 4(c)) and the long written answers (4(d), 5(d)) are in \texttt{hw6-solutions.ipynb}.}
 
 %-------------------------------------------------
 \section{(1) Soft-Margin SVM}
@@ -81,37 +81,6 @@ X_2:\ &P(X_2{=}0)=\tfrac{657}{1589}=0.413,\ Y\mid0=(0.327,0.673),\ H=0.912\\
 \end{align*}
 $IG(X_1)=0.820-0.778=0.042>IG(X_2)=0.820-0.806=0.014$\ans{\text{``Respected'' } (X_1) \text{ is more informative}}
 
-\pt{(c)} 80/10/10 split: \texttt{train\_test\_split} with 20\% held out, then that half-and-half into validation/test (both \texttt{random\_state=4400}), giving 1271 / 159 / 159. Entropy trees, validation results:
-\begin{center}\small
-\begin{tabular}{ccccc}
-\toprule
-Max depth & Precision & Recall & Accuracy & F1\\\midrule
-2 & 0.799 & 0.966 & 0.792 & \textbf{0.875}\\
-3 & 0.804 & 0.933 & 0.780 & 0.864\\
-4 & 0.807 & 0.950 & 0.792 & 0.873\\\bottomrule
-\end{tabular}
-\end{center}
-Depths 2 and 4 tie on accuracy, and depth 2 has the higher F1 and is simpler\ans{\text{max depth }2}, \ test accuracy\ans{0.849}.
-Full-data tree: the root is \texttt{student\_difficult} $\le4.5$; the left branch splits on \texttt{respected}, the right on \texttt{so\_many\_papers}. It predicts ``No'' only when difficulty $=5$.
-Importances: difficulty $0.717$, respected $0.248$, so\_many\_papers $0.035$, and $0$ for every other feature.
-
-\pt{(d)} The tree is only a modest model. Its test accuracy ($0.849$) beats always predicting ``Yes'' ($0.799$ on this test set) by about 5 points, and its high recall comes from predicting ``Yes'' almost everywhere.
-In effect it is one rule (difficulty $=5\Rightarrow$ No). Both children of the \texttt{respected} split predict Yes, and both children of the \texttt{so\_many\_papers} split predict No, so $0.283$ of the importance comes from splits that change no prediction.
-The importances measure entropy reduction, not predictive use, so only difficulty's importance is really meaningful here. The zeros don't mean the other features are useless, only that the greedy tree never picked them.
-It could be improved by tuning other settings (min samples per leaf, class weights for the 74/26 imbalance) or by using an ensemble.
-\textbf{Random forest advantage:} averaging many trees grown on bootstrap samples with random feature subsets lowers variance, so it is less sensitive to the training sample, and importance is spread across correlated features.
-
-\pt{(e)} Random forest (depth 2, entropy) test accuracy\ans{0.799} vs.\ $0.849$ for the single tree, so it is \rs{\text{worse}}.
-It predicts ``Yes'' for all 159 test reviews, which gives exactly the baseline accuracy.
-This is not very surprising. The tree's gain comes from one strong rule, but each depth-2 forest tree picks its splits from random feature subsets, so most trees never isolate difficulty $=5$ (31 of 100 split on it). On a 74\% ``Yes'' target the averaged probability of ``No'' stays below 0.5 even for difficulty-5 reviews ($0.31$--$0.47$).
-Forests reduce the variance of deep trees, but depth-2 trees are high-bias, so the forest should get deeper trees (tuned on validation) rather than the single tree's depth.
-
-\pt{(f)} Full-data forest importances: difficulty $0.297$, tough\_grader $0.131$, respected $0.106$, gives\_good\_feedback $0.065$, inspirational $0.054$, graded\_by\_few\_things $0.047$, amazing\_lectures $0.047$, \dots
-\rs{\text{They differ}}: difficulty is still first but far less dominant ($0.297$ vs.\ $0.717$), and many features that had $0$ in the tree now have weight.
-This means the features overlap (for example, tough\_grader is moderately correlated with difficulty, $r=0.34$). A greedy tree uses one and zeros out the rest, while random feature subsets let each one contribute. The order after difficulty (tough\_grader vs.\ respected) changes with the forest's random seed.
-Importances have no sign, but the correlations with $Y$ give the direction: difficulty $-0.37$, tough\_grader $-0.23$, respected $+0.25$, feedback $+0.17$.
-So the ranking makes sense: students would take again professors who are not too difficult or tough in grading, who are respected, and who give good feedback.
-
 %-------------------------------------------------
 \section{(4) Measures of Dependency}
 
@@ -130,17 +99,6 @@ Cor(X_2,Y)=\frac{-4.2}{1.67(2.83)}=\frac{-4.2}{4.726}\ans{-0.889}
 $X_1$ has a moderately strong positive linear relationship with $Y$ ($Y$ tends to rise as $X_1$ rises).
 $X_2$ has a strong negative linear relationship ($Y$ tends to fall as $X_2$ rises).
 Since $|{-0.889}|>|0.680|$, $X_2$ is the stronger linear predictor of $Y$.
-
-\pt{(c)} (Python) \ $NMI(X_1;Y)=\rs{1.000}$, \ $NMI(X_2;Y)=\rs{0.852}$.
-\rs{\text{They disagree}}: NMI ranks $X_1$ higher, correlation ranks $X_2$ higher.
-NMI treats every distinct value as its own category. $X_1$ and $Y$ each have 6 unique values, so knowing $X_1$ identifies the row, and therefore $Y$, exactly, which gives NMI $=1$.
-$X_2$ repeats values ($2$ and $-1$ twice each), so it cannot pin down $Y$.
-NMI measures any (including non-linear) dependence between labels, while correlation only measures linear trend. With $n=6$ unique numeric values, the NMI of 1 is an artifact of the small sample rather than evidence of a stronger relationship.
-
-\pt{(d)} Pearson correlation $Cor(X,Y)=\frac{Cov(X,Y)}{SD(X)SD(Y)}\in[-1,1]$ measures the strength and direction of the \emph{linear} relationship between two numeric variables.
-The sign gives the direction, $|r|$ says how tightly the points follow a straight line ($\pm1$ means perfectly on a line, $0$ means no linear trend), and it does not depend on units or scale.
-\textbf{Useful:} height vs.\ weight of adults rises roughly linearly, and $r\approx0.7$ summarizes that well.
-\textbf{Fails:} $X$ uniform on $[-1,1]$ and $Y=X^2$. $Y$ is completely determined by $X$, yet $Cov(X,Y)=E[X^3]-E[X]E[X^2]=0$, so $r=0$. Correlation misses non-linear (here U-shaped) dependence.
 
 %-------------------------------------------------
 \section{(5) PCA}
@@ -162,11 +120,5 @@ PC1 is $v_1=(0.894,-0.447)$ (largest eigenvalue); the sign of each vector is arb
 
 \pt{(c)} $z=v_1^Tx=\tfrac1{\sqrt5}(2\cdot3-1\cdot6)=\tfrac{0}{\sqrt5}\ans{0}$, \ i.e.\ the projected point is $z\,v_1=\rs{(0,0)}$.
 $x=(3,6)$ is a multiple of $v_2$, so it is orthogonal to PC1 and projects to the origin.
-
-\pt{(d)} Example: a hospital records 20{,}000 gene-expression levels for each of 200 patients and wants to predict whether a tumor is malignant.
-With far more features than observations, and many genes that are highly correlated with each other, regression or classification overfits and is unstable.
-After standardizing the genes, PCA replaces them with a few uncorrelated components (for example, the first 10 PCs might explain 85\% of the variance), each a weighted combination of co-expressed genes.
-Feeding those scores into logistic regression removes the multicollinearity and much of the noise, and plotting PC1 against PC2 shows whether malignant and benign samples separate.
-The trade-off is interpretability: each PC mixes many genes, so the model is harder to explain than one built on a few original features.
 
 \end{document}
