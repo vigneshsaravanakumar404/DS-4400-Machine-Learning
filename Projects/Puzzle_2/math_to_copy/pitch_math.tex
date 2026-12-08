@@ -41,7 +41,7 @@ Caveat: this needs $np_k$ large. The two outer bins ($x\le0$, $x>80$) get about 
 \[ E[D]\approx\frac{9}{2n},\qquad P\big(D\le0.02\big)\approx P\big(\chi^2_9\le 2n(0.02)\big)=P\big(\chi^2_9\le0.04\,n\big) \]
 \[ P\ge0.90\iff 0.04\,n\ge\chi^2_{9,\,0.90}=14.684\ \ (\text{90th percentile of }\chi^2_9) \]
 \[ \iff n\ge\frac{14.684}{0.04}=367.1\ \Rightarrow\ n\ge368 \]
-The $\chi^2$ approximation depends only on $n$ (not on the spin model). $\alpha$ acts through the dropped $O(1/n)$ shift, so its effect shows up on development. KL goal on development ($\alpha=1$): $n=350\to0.870$ vs theory $0.878$; $n=375\to0.915$ vs $0.909$. A smaller $\alpha$ puts less mass into the near-empty outer bins: $\alpha=0.25$ beats the prediction (joint $0.905$ at $n=350$; $\alpha=0.5$ gives $0.900$, a tie within noise).
+The $\chi^2$ approximation depends only on $n$ (not on the spin model). $\alpha$ acts through the dropped $O(1/n)$ shift, so its effect shows up on development. KL goal on development ($\alpha=1$): $n=350\to0.870$ vs theory $0.878$; $n=375\to0.915$ vs $0.909$. A smaller $\alpha$ puts less mass into the near-empty outer bins: $\alpha=0.25$ beats the prediction (KL goal $0.910$ vs theory $0.878$ at $n=350$). Joint success at $n=350$: $0.905$ for $\alpha=0.25$ and $0.900$ for $\alpha=0.5$, a tie within noise.
 
 \textbf{5. Leaf prediction = mean spin}
 \[ \min_c\ \sum_{i\in L}(y_i-c)^2:\qquad \frac{d}{dc}=-2\sum_{i\in L}(y_i-c)=0\ \Rightarrow\ c=\frac{1}{|L|}\sum_{i\in L}y_i=\bar y_L \]
