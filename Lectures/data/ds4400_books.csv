@@ -1,0 +1,58 @@
+book_title,author_name,publish_year,page_count,genres,in_series,average_rating,ratings_count,language,maturity_rating
+The False Prince,Jennifer A. Nielsen,2012,311,Juvenile Fiction,FALSE,5,8,en,NOT_MATURE
+A Storm of Swords,George R. R. Martin,2002,1009,Fiction,TRUE,,,en,NOT_MATURE
+The Apothecary,Maile Meloy,2011,338,Juvenile Fiction,FALSE,3.5,2,en,NOT_MATURE
+Oryx and Crake,Margaret Atwood,2010,401,Fiction,FALSE,4.5,2,en,NOT_MATURE
+Harry Potter and the Half-Blood Prince,J. K. Rowling,2005,607,Hogwarts School of Witchcraft and Wizardry (Imaginary organization),TRUE,5,1,en,NOT_MATURE
+The Hobbit,J. R. R. Tolkien,2009,329,Fiction,FALSE,4.5,101,en,NOT_MATURE
+Throne of Glass,Sarah J. Maas,2020,435,Fiction,TRUE,4,1,en,NOT_MATURE
+The Paper Menagerie and Other Stories,Ken Liu,2016,464,Fiction,FALSE,,,en,NOT_MATURE
+Scythe,Neal Shusterman,2016,448,Juvenile Fiction,FALSE,3.5,4,en,NOT_MATURE
+The Thursday Murder Club,Richard Osman,2020,370,Fiction,FALSE,3.5,2,en,NOT_MATURE
+Rick Riordan PERCY JACKSON & the OLYMPIANS Series Set Book 1-5,Rick Riordan,2022,0,,FALSE,,,en,NOT_MATURE
+Top Ten Ghost Stories,Michael Cox,2001,224,"Children's stories, English",FALSE,,,en,NOT_MATURE
+The Alchemist - 10th Anniversary Edition,Paulo Coelho,2009,196,Business & Economics,FALSE,4.5,185,en,NOT_MATURE
+The Hunger Games,Suzanne Collins,2012,0,Contests,TRUE,,,en,NOT_MATURE
+The City of Ember,Jeanne DuPrau,2003,290,Juvenile Fiction,FALSE,4.5,13,en,NOT_MATURE
+The Legend Trilogy Boxed Set,Marie Lu,2013,50,Juvenile Fiction,TRUE,,,en,NOT_MATURE
+Stay True,Hua Hsu,2023,209,Biography & Autobiography,FALSE,,,en,NOT_MATURE
+Shadow Slave,Guiltythree,2022,614,Fiction,FALSE,5,1,en,MATURE
+F. Scott Fitzgerald: The Great Gatsby,F. Scott Fitzgerald,1991,300,Fiction,FALSE,,,en,NOT_MATURE
+My Friends by by Fredrik Backman,Fredrik Backman,2025,0,Fiction,FALSE,,,en,NOT_MATURE
+The Way We Live Now,Anthony Trollope,1994,1192,Fiction,FALSE,,,en,NOT_MATURE
+An American Marriage,Tayari Jones,2018,321,Fiction,FALSE,,,en,NOT_MATURE
+Jeff Kinney Diary of a Wimpy Kid 1-24 Books Boxed Set,Jeff Kinney,2022,0,Fiction,TRUE,,,en,NOT_MATURE
+The Song of Achilles,Madeline Miller,2012,370,Fiction,FALSE,1,1,en,NOT_MATURE
+The Call of the Wild,Jack London,1903,238,Gold discoveries|Bienestar|Lobos|Descubrimiento de oro|Crítica e interpretación,FALSE,,,en,NOT_MATURE
+The One Thing,Gary Keller,2013,0,Success,FALSE,,,en,NOT_MATURE
+Dune (Movie Tie-In),Frank Herbert,2021,897,Fiction,FALSE,,,en,NOT_MATURE
+Artemis,Andy Weir,2017,322,Fiction,TRUE,,,en,NOT_MATURE
+The Almanack of Naval Ravikant,Eric Jorgenson,2025,190,Business & Economics,FALSE,,,en,NOT_MATURE
+Warriors #1: Into the Wild,Erin Hunter,2009,147,Juvenile Fiction,TRUE,5,11,en,NOT_MATURE
+The Body,Stephen King,2018,196,Fiction,FALSE,,,en,NOT_MATURE
+The Four-Pack Revolution,Chael Sonnen,2017,245,Health & Fitness,FALSE,,,en,NOT_MATURE
+The Three-Body Problem,Cixin Liu,2014,400,Fiction,TRUE,5,3,en,NOT_MATURE
+Strange Houses,Uketsu,2025,135,Fiction,FALSE,,,en,NOT_MATURE
+The Dutch House,Ann Patchett,2019,0,NOVEL|American literature|nyt:combined-print-and-e-book-fiction=2019-10-13|New York Times bestseller|New York Times reviewed,FALSE,,,en,NOT_MATURE
+Flowers for Algernon,Daniel Keyes,1966,274,institutionalization|dementia|phenylketonuria|award:nebula_award=novel|Brain,FALSE,,,en,NOT_MATURE
+Abigail,Magda Szabo,2020,353,Fiction,FALSE,,,en,NOT_MATURE
+One of Us Is Lying (TV Series Tie-In Edition),Karen M. McManus,2021,417,Young Adult Fiction,FALSE,,,en,NOT_MATURE
+1984 : George Orwell's 1984: A Dystopian Masterpiece,George Orwell,2021,249,Fiction,FALSE,,,en,NOT_MATURE
+The Silent Patient,Alex Michaelides,2019,323,Fiction,FALSE,4,10,en,NOT_MATURE
+Of Mice and Men,John Steinbeck,1994,148,Fiction,FALSE,3.5,183,en,NOT_MATURE
+Nausea,Jean-Paul Sartre,2007,196,Fiction,FALSE,4.5,4,en,NOT_MATURE
+Martyr! (National Book Award Finalist),Kaveh Akbar,2024,353,Fiction,FALSE,,,en,NOT_MATURE
+The Hate U Give,Angie Thomas,2017,447,Young Adult Fiction,FALSE,4.5,45,en,NOT_MATURE
+The Forever War,Joe Haldeman,2010,256,Aging,FALSE,,,en,NOT_MATURE
+The Lord Of The Rings,J.R.R. Tolkien,2012,1267,Fiction,FALSE,4.5,60,en,NOT_MATURE
+Wonder,R. J. Palacio,2017,362,Juvenile Fiction,FALSE,4,6,en,NOT_MATURE
+Atomic Habits (Tamil),James Clear,2023,306,Self-Help,FALSE,,,ta,NOT_MATURE
+Ender's Game,Orson Scott Card,2017,448,Fiction,TRUE,5,3,en,NOT_MATURE
+Crying in H Mart,Michelle Zauner,2021,257,Biography & Autobiography,FALSE,,,en,NOT_MATURE
+Wings of Fire: The Dark Secret: A Graphic Novel (Wings of Fire Graphic Novel #4),Tui T. Sutherland,2020,227,Juvenile Fiction,TRUE,5,3,en,NOT_MATURE
+The Chiffon Trenches,Andre Leon Talley,2020,332,Biography & Autobiography,FALSE,,,en,NOT_MATURE
+Sunrise on the Reaping,Suzanne Collins,2025,0,Contests,FALSE,,,en,NOT_MATURE
+Babel,R. F Kuang,2023,0,Fiction,FALSE,,,en,NOT_MATURE
+Boulder,Eva Baltasar,2026,0,"queer|Love, fiction",FALSE,,,de,NOT_MATURE
+Turtles All the Way Down,John Green,2017,306,Young Adult Fiction,FALSE,,,en,NOT_MATURE
+The Maze Runner,James Dashner,2009,401,Young Adult Fiction,TRUE,5,1,en,NOT_MATURE
