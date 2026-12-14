@@ -2,3 +2,7 @@ __pycache__/
 .playwright-mcp/
 Homeworks/HW5/hw5_Vignesh_Saravanakumar.zip
 Homeworks/HW6/hw6_Vignesh_Saravanakumar.zip
+
+# Unused Puzzle 2 option data
+Projects/Puzzle_2/pet/*.npy
+__pycache__/
