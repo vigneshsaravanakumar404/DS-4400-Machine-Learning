@@ -1,8 +1,16 @@
+# Python / Jupyter
 __pycache__/
-.playwright-mcp/
-Homeworks/HW5/hw5_Vignesh_Saravanakumar.zip
-Homeworks/HW6/hw6_Vignesh_Saravanakumar.zip
+.ipynb_checkpoints/
+.venv/
 
-# Unused Puzzle 2 option data
-Projects/Puzzle_2/pet/*.npy
-__pycache__/
+# Tool output
+.playwright-mcp/
+
+# Submission zips (contents are already in the repo)
+Homeworks/*/hw*_Vignesh_Saravanakumar.zip
+
+# Unused Puzzle 2 option data (large image arrays from the course zip)
+Projects/Puzzle02-pitch-budget/options/pet/*.npy
+
+# Lecture 17 dataset over GitHub's 100 MB file limit (download from Canvas)
+Lectures/data/fontenerber.npy
