@@ -1,0 +1,40 @@
+category,item,score,out_of,percent,weight,source,folder
+Homework,Homework 0 — Calculus,106,100,106.0,15,Gradescope,Homeworks/HW00-calculus
+Homework,Homework 1 — Linear algebra & matrix calculus,77.5,100,77.5,15,Gradescope,Homeworks/HW01-linear-algebra-matrix-calculus
+Homework,Homework 2 — Gradient descent & regression,97.5,100,97.5,15,Gradescope,Homeworks/HW02-gradient-descent-regression
+Homework,Homework 3 — Probability & statistics,95,100,95.0,15,Gradescope,Homeworks/HW03-probability-statistics
+Homework,"Homework 4 — Distributions, MLE, KDE, sampling",99,100,99.0,15,Gradescope,Homeworks/HW04-distributions-mle
+Homework,Homework 5 — Information theory & classification,100,100,100.0,15,Gradescope,Homeworks/HW05-classification
+Homework,"Homework 6 — SVM, trees, forests, NMI, PCA",100,100,100.0,15,Gradescope,Homeworks/HW06-trees-forests-nmi
+Puzzles,Puzzle 1 — Earthquake,105,100,105.0,20,Gradescope,Projects/Puzzle01-earthquake
+Puzzles,Puzzle 2 — Pitch Budget,,100,,20,pending,Projects/Puzzle02-pitch-budget
+Exams,Exam 1,85.25,100,85.2,60,Gradescope,Exams/Exam01
+Exams,Exam 2,95,100,95.0,60,Gradescope,Exams/Exam02
+Exams,Exam 3,,100,,60,pending,Exams/Exam03
+ICA,ICA 1,2,2,100.0,5,Gradescope,
+ICA,ICA 2,2,2,100.0,5,Gradescope,
+ICA,ICA 3,2,2,100.0,5,Gradescope,
+ICA,ICA 4,0,2,0.0,5,Gradescope,
+ICA,ICA 5,2,2,100.0,5,Gradescope,
+ICA,ICA 6,2,2,100.0,5,Gradescope,
+ICA,ICA 7,2,2,100.0,5,Gradescope,
+ICA,ICA 8,2,2,100.0,5,Gradescope,
+ICA,ICA 9,1,2,50.0,5,Gradescope,
+ICA,ICA 10,2,2,100.0,5,Gradescope,
+ICA,ICA 11,2,2,100.0,5,Gradescope,
+ICA,ICA 12,2,2,100.0,5,Gradescope,
+ICA,ICA 13,0,2,0.0,5,Gradescope,
+ICA,ICA 14,0,2,0.0,5,Gradescope,
+ICA,ICA 15,0,2,0.0,5,Gradescope,
+ICA,ICA 16,2,2,100.0,5,Gradescope,
+ICA,ICA 17,2,2,100.0,5,Gradescope,
+ICA,ICA 18,2,2,100.0,5,Gradescope,
+ICA,ICA 19,0,2,0.0,5,Gradescope,
+Practice & extra credit,ICA total (Canvas),5,5,100.0,,Canvas,
+Practice & extra credit,Extra ICA credit,1.75,,,,Canvas,
+Practice & extra credit,PPV 1,1,1,100.0,,Gradescope,Exams/Exam01/PPV1-practice
+Practice & extra credit,PPV 2,0,1,0.0,,Gradescope,Exams/Exam02/PPV2-practice
+Practice & extra credit,PPV 3,,1,,,pending,Exams/Exam03/PPV3-practice
+Practice & extra credit,Exam 1 Corrections,0,0,,,Gradescope,Exams/Exam01
+Practice & extra credit,Getting to Know You,1,1,100.0,,Gradescope,
+Practice & extra credit,Google ML Fairness Badge,,0.1,,,pending,
