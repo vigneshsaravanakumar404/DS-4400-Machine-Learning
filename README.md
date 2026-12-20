@@ -21,7 +21,7 @@
 | :-------------------------- | :---------- |
 | **Semester**                | Fall 2026 |
 | **Instructor**              | Eric Gerber |
-| **Grade Earned**            | In progress |
+| **Grade Earned**            | A |
 | **Languages / Tools**       | Python (NumPy, pandas, scikit-learn, autograd), Jupyter Notebook, LaTeX |
 | **Textbook**                | None required; lecture slides and notebooks in [`Lectures/`](Lectures/) |
 
